@@ -8,10 +8,47 @@
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#0A0E13",
     "ios": {
-      "bundleIdentifier": "app.pitchpro.mobile"
+      "bundleIdentifier": "app.pitchpro.mobile",
+      "infoPlist": {
+        "CFBundleDocumentTypes": [
+          {
+            "CFBundleTypeName": "PitchPro backup",
+            "LSItemContentTypes": ["app.pitchpro.backup"],
+            "CFBundleTypeRole": "Viewer"
+          }
+        ],
+        "UTExportedTypeDeclarations": [
+          {
+            "UTTypeIdentifier": "app.pitchpro.backup",
+            "UTTypeDescription": "PitchPro backup",
+            "UTTypeConformsTo": ["public.data"],
+            "UTTypeTagSpecification": {
+              "public.filename-extension": ["pitchpro"],
+              "public.mime-type": "application/vnd.pitchpro.backup"
+            }
+          }
+        ]
+      }
     },
     "android": {
-      "package": "app.pitchpro.mobile"
+      "package": "app.pitchpro.mobile",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "category": ["DEFAULT", "BROWSABLE"],
+          "data": [
+            {
+              "scheme": "content",
+              "mimeType": "application/vnd.pitchpro.backup"
+            },
+            {
+              "scheme": "file",
+              "host": "*",
+              "pathPattern": ".*\\\\.pitchpro"
+            }
+          ]
+        }
+      ]
     },
     "plugins": [
       "expo-router",
@@ -21,6 +58,16 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#0A0E13"
+        }
+      ],
+      "expo-sqlite",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a player photo or team logo.",
+          "microphonePermission": false,
+          "cameraPermission": false
         }
       ]
     ]

@@ -1,4 +1,4 @@
 {
   "extends": ["expo/tsconfig.base", "../../tsconfig.base.json"],
-  "include": ["app", "src", "expo-env.d.ts", ".expo/types/**/*.ts"]
+  "include": ["app", "src", "expo-env.d.ts", ".expo/types/**/*.ts", "test"]
 }

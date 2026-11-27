@@ -1,0 +1,119 @@
+import { createContext, useContext, useEffect, useState, type PropsWithChildren } from 'react';
+import { AppState } from 'react-native';
+import { openDatabaseSync, addDatabaseChangeListener } from 'expo-sqlite';
+import { drizzle } from 'drizzle-orm/expo-sqlite';
+import * as SecureStore from 'expo-secure-store';
+import { getRandomBytes } from 'expo-crypto';
+import { v7 } from 'uuid';
+import { migrate, type Connection } from './storage';
+import * as schema from './schema';
+import { SquadRepository } from './squad';
+import { autoBackup } from '../backup/files';
+import { Page, Label, Chip, Skeleton } from '../components/Controls';
+const newId = () => v7({ random: getRandomBytes(16) });
+function open() {
+  const sql = openDatabaseSync('pitchpro.db', { enableChangeListener: true });
+  const db: Connection = {
+    exec: (q) => sql.execSync(q),
+    all: (q, ...v) => sql.getAllSync(q, ...v),
+    run: (q, ...v) => {
+      sql.runSync(q, ...v);
+    },
+    transaction<T>(fn: () => T) {
+      let result: T;
+      sql.withTransactionSync(() => {
+        result = fn();
+      });
+      return result!;
+    },
+  };
+  try {
+    migrate(db);
+    let device = SecureStore.getItem('pitchpro.device');
+    if (!device) {
+      device = newId();
+      SecureStore.setItem('pitchpro.device', device);
+    }
+    return { repo: new SquadRepository(db, device, newId), orm: drizzle(sql, { schema }), sql };
+  } catch (e) {
+    sql.closeSync();
+    throw e;
+  }
+}
+const Context = createContext<ReturnType<typeof open> | null>(null);
+export function DatabaseProvider({ children }: PropsWithChildren) {
+  const [store, setStore] = useState<ReturnType<typeof open> | null>(null),
+    [error, setError] = useState(''),
+    [attempt, retry] = useState(0);
+  useEffect(() => {
+    let local: ReturnType<typeof open>;
+    try {
+      local = open();
+      setStore(local);
+    } catch (e) {
+      setError(String(e));
+      return;
+    }
+    let timer: ReturnType<typeof setTimeout>;
+    const schedule = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        void autoBackup(local.repo).catch((e) =>
+          local.repo.db.run(
+            'insert or replace into settings(key,value) values(?,?)',
+            'backupError',
+            String(e),
+          ),
+        );
+      }, 350);
+    };
+    schedule();
+    const changes = addDatabaseChangeListener((e) => {
+      if (
+        [
+          'players',
+          'teams',
+          'matches',
+          'team_match_results',
+          'team_players',
+          'player_aliases',
+        ].includes(e.tableName)
+      )
+        schedule();
+    });
+    const app = AppState.addEventListener('change', (s) => {
+      if (s === 'active') schedule();
+    });
+    return () => {
+      app.remove();
+      changes.remove();
+      clearTimeout(timer);
+      local.sql.closeSync();
+    };
+  }, [attempt]);
+  if (error)
+    return (
+      <Page>
+        <Label>Could not open local data. {error}</Label>
+        <Chip
+          label="Retry"
+          onPress={() => {
+            setError('');
+            retry((a) => a + 1);
+          }}
+        />
+      </Page>
+    );
+  if (!store)
+    return (
+      <Page>
+        <Skeleton />
+      </Page>
+    );
+  return <Context.Provider value={store}>{children}</Context.Provider>;
+}
+export function useLocal() {
+  const store = useContext(Context);
+  if (!store) throw Error('Local database unavailable');
+  return store;
+}

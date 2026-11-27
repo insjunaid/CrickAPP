@@ -1,3 +1,4 @@
+import { BackupReminder } from '../../src/components/BackupReminder';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { tokens, type ThemeName } from 'ui';
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: colors.bg }]}>
       <ScrollView contentContainerStyle={styles.content}>
+        <BackupReminder />
         <View style={styles.masthead}>
           <View accessible={false} style={[styles.crease, { backgroundColor: colors.primary }]} />
           <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>
