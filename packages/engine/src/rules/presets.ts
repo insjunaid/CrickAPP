@@ -1,0 +1,37 @@
+import type { MatchRules } from 'shared';
+export const ICC_STANDARD: MatchRules = {
+  ballsPerOver: 6,
+  maxOversPerBowler: 4,
+  allowConsecutiveOvers: false,
+  allowQuotaFallback: false,
+  wideRuns: 1,
+  noBallRuns: 1,
+  wideRebowl: true,
+  noBallRebowl: true,
+  freeHitOnNoBall: true,
+  lbwAllowed: true,
+  byesAllowed: true,
+  legByesAllowed: true,
+  lastManStanding: false,
+  singleBatting: false,
+  retireAtRuns: null,
+  retireAtBalls: null,
+  newBatterOnStrikeAfterCatch: true,
+  penaltyRunsValue: 5,
+  tieBreaker: 'TIE',
+  superOverWickets: 2,
+  countSuperOverInCareerStats: false,
+  customDismissals: [],
+  powerplayOvers: null,
+  trialBall: false,
+  bowlOutAttempts: 5,
+};
+export const GULLY: MatchRules = {
+  ...ICC_STANDARD,
+  lbwAllowed: false,
+  allowConsecutiveOvers: true,
+  allowQuotaFallback: true,
+  maxOversPerBowler: null,
+  lastManStanding: true,
+};
+export const BOX_CRICKET: MatchRules = { ...GULLY, lastManStanding: false, retireAtRuns: 25 };

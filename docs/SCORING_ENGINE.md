@@ -223,3 +223,12 @@ formatOvers(legalBalls, ballsPerOver): string   // 27 balls, 6 bpo → "4.3"
 - Unit tests per rule + every `EC-xxx` in EDGE_CASES.md
 - **Golden fixtures:** complete real matches as event JSON + expected scorecards (write at least: a 20-over ICC match, a 6-over gully match with a common player, a single-batting match, a tied match with a super over, a match with reduced overs, a match with retired hurt + last man standing)
 - Property tests (fast-check): random valid event streams → invariants hold (team runs == sum of batter runs + extras + penalties; bowler runs + byes + legbyes + penalties == team runs; legal balls ≤ quota; undo(n) then redo(n) == original state)
+
+## Phase 1 event contract clarifications
+The executable config and envelope schemas are in `packages/shared/src/match-config.ts` and `match-event.ts`. Config includes `commonPlayers[]` with `homeTeamId`. A player's home side retains eligibility when a cross-team flag is off. IDs use UUID v7 and event sequence numbers start at one.
+
+- `DISMISS_WITHOUT_DELIVERY { batterId, end, kind: 'TIMED_OUT' }` dismisses an incoming batter at a vacant end. Use RETIRE for a retirement.
+- `BOWL_OUT_ATTEMPT { teamId, bowlerId, hit }` records one attempt. The chasing side takes the first attempt. Set the initial attempts per side with `rules.bowlOutAttempts`.
+- `rules.allowQuotaFallback` permits a warned over-quota selection after consecutive-over relaxation is exhausted. A custom dismissal can opt into a free hit with `allowedOnFreeHit`.
+- Run-outs use the dismissed player's identity and the broken end, including when the batters crossed without completing a run. On a wide free hit apply both dismissal restrictions.
+- EDIT_EVENT can replace a BALL or NEW_OVER payload. A REOPEN_MATCH authorizes a correction on a finished match. Persist the append-only log and call replay on restore. The returned state's match field contains the scoring projection and its events accessor retains the audit history.

@@ -1,0 +1,353 @@
+{
+  "source": "Independently scored illustrative match. The delivery ledger specifies the batter, partner, bowler and runs for each ball.",
+  "names": {
+    "01800000-0000-7000-8000-00000000000a": "Reds",
+    "01800000-0000-7000-8000-00000000000b": "R",
+    "01800000-0000-7000-8000-00000000000c": "S",
+    "01800000-0000-7000-8000-00000000000d": "Blues",
+    "01800000-0000-7000-8000-00000000000e": "X",
+    "01800000-0000-7000-8000-00000000000f": "Y"
+  },
+  "config": {
+    "matchId": "01800000-0000-7000-8000-000000000384",
+    "format": "SINGLE_BATTING",
+    "oversPerInnings": 1,
+    "rules": {
+      "ballsPerOver": 6,
+      "maxOversPerBowler": 4,
+      "allowConsecutiveOvers": false,
+      "allowQuotaFallback": false,
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowl": true,
+      "noBallRebowl": true,
+      "freeHitOnNoBall": true,
+      "lbwAllowed": true,
+      "byesAllowed": true,
+      "legByesAllowed": true,
+      "lastManStanding": false,
+      "singleBatting": true,
+      "retireAtRuns": null,
+      "retireAtBalls": null,
+      "newBatterOnStrikeAfterCatch": true,
+      "penaltyRunsValue": 5,
+      "tieBreaker": "TIE",
+      "superOverWickets": 2,
+      "countSuperOverInCareerStats": false,
+      "customDismissals": [],
+      "powerplayOvers": null,
+      "trialBall": false,
+      "bowlOutAttempts": 5
+    },
+    "teams": [
+      {
+        "teamId": "01800000-0000-7000-8000-00000000000a",
+        "squad": [
+          {
+            "playerId": "01800000-0000-7000-8000-00000000000b"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-00000000000c"
+          }
+        ]
+      },
+      {
+        "teamId": "01800000-0000-7000-8000-00000000000d",
+        "squad": [
+          {
+            "playerId": "01800000-0000-7000-8000-00000000000e"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-00000000000f"
+          }
+        ]
+      }
+    ],
+    "commonPlayers": [],
+    "venueType": "GROUND",
+    "ballType": "LEATHER"
+  },
+  "events": [
+    {
+      "id": "01800000-0000-7000-8000-000000002711",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 1,
+      "type": "TOSS",
+      "payload": {
+        "winnerTeamId": "01800000-0000-7000-8000-00000000000a",
+        "decision": "BAT"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000001
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002712",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 2,
+      "type": "INNINGS_START",
+      "payload": {
+        "battingTeamId": "01800000-0000-7000-8000-00000000000a",
+        "strikerId": "01800000-0000-7000-8000-00000000000b",
+        "nonStrikerId": null,
+        "bowlerId": "01800000-0000-7000-8000-00000000000e",
+        "isSuperOver": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000002
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002713",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 3,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000003
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002714",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 4,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "BOWLED",
+          "outBatterId": "01800000-0000-7000-8000-00000000000b"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000004
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002715",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 5,
+      "type": "BATTER_IN",
+      "payload": {
+        "batterId": "01800000-0000-7000-8000-00000000000c",
+        "end": "STRIKER"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000005
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002716",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 6,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000006
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002717",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 7,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "BOWLED",
+          "outBatterId": "01800000-0000-7000-8000-00000000000c"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000007
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002718",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 8,
+      "type": "INNINGS_START",
+      "payload": {
+        "battingTeamId": "01800000-0000-7000-8000-00000000000d",
+        "strikerId": "01800000-0000-7000-8000-00000000000e",
+        "nonStrikerId": null,
+        "bowlerId": "01800000-0000-7000-8000-00000000000b",
+        "isSuperOver": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000008
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002719",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 9,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000009
+    }
+  ],
+  "expectedScorecard": [
+    {
+      "teamId": "01800000-0000-7000-8000-00000000000a",
+      "superOver": false,
+      "runs": 3,
+      "wickets": 2,
+      "overs": "0.4",
+      "extras": {
+        "w": 0,
+        "nb": 0,
+        "b": 0,
+        "lb": 0,
+        "pen": 0
+      },
+      "batting": [
+        {
+          "id": "01800000-0000-7000-8000-00000000000b",
+          "runs": 1,
+          "balls": 2,
+          "fours": 0,
+          "sixes": 0,
+          "strikeRate": 50,
+          "dismissal": "b 01800000-0000-7000-8000-00000000000e"
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000000c",
+          "runs": 2,
+          "balls": 2,
+          "fours": 0,
+          "sixes": 0,
+          "strikeRate": 100,
+          "dismissal": "b 01800000-0000-7000-8000-00000000000e"
+        }
+      ],
+      "bowling": [
+        {
+          "id": "01800000-0000-7000-8000-00000000000e",
+          "maidens": 0,
+          "runs": 3,
+          "wickets": 2,
+          "economy": 4.5,
+          "dots": 2,
+          "wides": 0,
+          "noBalls": 0,
+          "overs": "0.4"
+        }
+      ],
+      "fielding": [],
+      "fow": [
+        {
+          "id": "01800000-0000-7000-8000-00000000000b",
+          "runs": 1,
+          "wickets": 1,
+          "balls": 2
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000000c",
+          "runs": 3,
+          "wickets": 2,
+          "balls": 4
+        }
+      ],
+      "partnerships": [
+        {
+          "batters": ["01800000-0000-7000-8000-00000000000b"],
+          "runs": 1,
+          "balls": 2,
+          "contributions": {
+            "01800000-0000-7000-8000-00000000000b": 1
+          }
+        },
+        {
+          "batters": ["01800000-0000-7000-8000-00000000000c"],
+          "runs": 2,
+          "balls": 2,
+          "contributions": {
+            "01800000-0000-7000-8000-00000000000c": 2
+          }
+        }
+      ],
+      "didNotBat": []
+    },
+    {
+      "teamId": "01800000-0000-7000-8000-00000000000d",
+      "superOver": false,
+      "runs": 4,
+      "wickets": 0,
+      "overs": "0.1",
+      "extras": {
+        "w": 0,
+        "nb": 0,
+        "b": 0,
+        "lb": 0,
+        "pen": 0
+      },
+      "batting": [
+        {
+          "id": "01800000-0000-7000-8000-00000000000e",
+          "runs": 4,
+          "balls": 1,
+          "fours": 1,
+          "sixes": 0,
+          "strikeRate": 400,
+          "dismissal": "not out"
+        }
+      ],
+      "bowling": [
+        {
+          "id": "01800000-0000-7000-8000-00000000000b",
+          "maidens": 0,
+          "runs": 4,
+          "wickets": 0,
+          "economy": 24,
+          "dots": 0,
+          "wides": 0,
+          "noBalls": 0,
+          "overs": "0.1"
+        }
+      ],
+      "fielding": [],
+      "fow": [],
+      "partnerships": [
+        {
+          "batters": ["01800000-0000-7000-8000-00000000000e"],
+          "runs": 4,
+          "balls": 1,
+          "contributions": {
+            "01800000-0000-7000-8000-00000000000e": 4
+          }
+        }
+      ],
+      "didNotBat": ["01800000-0000-7000-8000-00000000000f"]
+    }
+  ],
+  "expectedResult": {
+    "kind": "WICKETS",
+    "margin": 2,
+    "ballsLeft": 5
+  }
+}

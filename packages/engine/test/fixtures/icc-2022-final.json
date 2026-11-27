@@ -1,0 +1,5410 @@
+{
+  "source": "Pakistan v England, 13 Nov 2022, Melbourne. Adapted from Cricsheet match 1298179, https://cricsheet.org/downloads/icc_mens_t20_world_cup_json.zip. Contains information from Cricsheet, made available under the Open Data Commons Attribution License v1.0, https://opendatacommons.org/licenses/by/1-0/. Balls faced follow PitchPro section 6.",
+  "names": {
+    "01800000-0000-7000-8000-00000000000a": "Pakistan",
+    "01800000-0000-7000-8000-00000000000b": "Mohammad Rizwan",
+    "01800000-0000-7000-8000-00000000000c": "Babar Azam",
+    "01800000-0000-7000-8000-00000000000d": "Mohammad Haris",
+    "01800000-0000-7000-8000-00000000000e": "Shan Masood",
+    "01800000-0000-7000-8000-00000000000f": "Iftikhar Ahmed",
+    "01800000-0000-7000-8000-000000000010": "Shadab Khan",
+    "01800000-0000-7000-8000-000000000011": "Mohammad Nawaz",
+    "01800000-0000-7000-8000-000000000012": "Mohammad Wasim",
+    "01800000-0000-7000-8000-000000000013": "Shaheen Shah Afridi",
+    "01800000-0000-7000-8000-000000000014": "Haris Rauf",
+    "01800000-0000-7000-8000-000000000015": "Naseem Shah",
+    "01800000-0000-7000-8000-000000000016": "England",
+    "01800000-0000-7000-8000-000000000017": "JC Buttler",
+    "01800000-0000-7000-8000-000000000018": "AD Hales",
+    "01800000-0000-7000-8000-000000000019": "PD Salt",
+    "01800000-0000-7000-8000-00000000001a": "BA Stokes",
+    "01800000-0000-7000-8000-00000000001b": "HC Brook",
+    "01800000-0000-7000-8000-00000000001c": "MM Ali",
+    "01800000-0000-7000-8000-00000000001d": "LS Livingstone",
+    "01800000-0000-7000-8000-00000000001e": "SM Curran",
+    "01800000-0000-7000-8000-00000000001f": "CR Woakes",
+    "01800000-0000-7000-8000-000000000020": "CJ Jordan",
+    "01800000-0000-7000-8000-000000000021": "AU Rashid"
+  },
+  "config": {
+    "matchId": "01800000-0000-7000-8000-000000000384",
+    "format": "LIMITED_OVERS",
+    "oversPerInnings": 20,
+    "rules": {
+      "ballsPerOver": 6,
+      "maxOversPerBowler": 4,
+      "allowConsecutiveOvers": false,
+      "allowQuotaFallback": false,
+      "wideRuns": 1,
+      "noBallRuns": 1,
+      "wideRebowl": true,
+      "noBallRebowl": true,
+      "freeHitOnNoBall": true,
+      "lbwAllowed": true,
+      "byesAllowed": true,
+      "legByesAllowed": true,
+      "lastManStanding": false,
+      "singleBatting": false,
+      "retireAtRuns": null,
+      "retireAtBalls": null,
+      "newBatterOnStrikeAfterCatch": true,
+      "penaltyRunsValue": 5,
+      "tieBreaker": "TIE",
+      "superOverWickets": 2,
+      "countSuperOverInCareerStats": false,
+      "customDismissals": [],
+      "powerplayOvers": null,
+      "trialBall": false,
+      "bowlOutAttempts": 5
+    },
+    "teams": [
+      {
+        "teamId": "01800000-0000-7000-8000-00000000000a",
+        "squad": [
+          {
+            "playerId": "01800000-0000-7000-8000-00000000000b",
+            "isKeeper": true
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-00000000000c"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-00000000000d"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-00000000000e"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-00000000000f"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-000000000010"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-000000000011"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-000000000012"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-000000000013"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-000000000014"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-000000000015"
+          }
+        ]
+      },
+      {
+        "teamId": "01800000-0000-7000-8000-000000000016",
+        "squad": [
+          {
+            "playerId": "01800000-0000-7000-8000-000000000017",
+            "isKeeper": true
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-000000000018"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-000000000019"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-00000000001a"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-00000000001b"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-00000000001c"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-00000000001d"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-00000000001e"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-00000000001f"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-000000000020"
+          },
+          {
+            "playerId": "01800000-0000-7000-8000-000000000021"
+          }
+        ]
+      }
+    ],
+    "commonPlayers": [],
+    "venueType": "GROUND",
+    "ballType": "LEATHER"
+  },
+  "events": [
+    {
+      "id": "01800000-0000-7000-8000-000000002711",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 1,
+      "type": "TOSS",
+      "payload": {
+        "winnerTeamId": "01800000-0000-7000-8000-000000000016",
+        "decision": "BOWL"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000001
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002712",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 2,
+      "type": "INNINGS_START",
+      "payload": {
+        "battingTeamId": "01800000-0000-7000-8000-00000000000a",
+        "strikerId": "01800000-0000-7000-8000-00000000000b",
+        "nonStrikerId": "01800000-0000-7000-8000-00000000000c",
+        "bowlerId": "01800000-0000-7000-8000-00000000001a",
+        "isSuperOver": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000002
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002713",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 3,
+      "type": "BALL",
+      "payload": {
+        "delivery": "NO_BALL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000003
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002714",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 4,
+      "type": "BALL",
+      "payload": {
+        "delivery": "WIDE",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000004
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002715",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 5,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000005
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002716",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 6,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000006
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002717",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 7,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000007
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002718",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 8,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000008
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002719",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 9,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000009
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000271a",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 10,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 3,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000010
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000271b",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 11,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-00000000001f"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000011
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000271c",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 12,
+      "type": "BALL",
+      "payload": {
+        "delivery": "WIDE",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000012
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000271d",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 13,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000013
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000271e",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 14,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000014
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000271f",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 15,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000015
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002720",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 16,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000016
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002721",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 17,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000017
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002722",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 18,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000018
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002723",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 19,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-00000000001e"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000019
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002724",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 20,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000020
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002725",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 21,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000021
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002726",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 22,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000022
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002727",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 23,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000023
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002728",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 24,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000024
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002729",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 25,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000025
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000272a",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 26,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-00000000001f"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000026
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000272b",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 27,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 6,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000027
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000272c",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 28,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000028
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000272d",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 29,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000029
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000272e",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 30,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000030
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000272f",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 31,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000031
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002730",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 32,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 3,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000032
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002731",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 33,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-00000000001e"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000033
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002732",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 34,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000034
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002733",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 35,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "BOWLED",
+          "outBatterId": "01800000-0000-7000-8000-00000000000b"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000035
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002734",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 36,
+      "type": "BATTER_IN",
+      "payload": {
+        "batterId": "01800000-0000-7000-8000-00000000000d",
+        "end": "STRIKER"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000036
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002735",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 37,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000037
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002736",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 38,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000038
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002737",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 39,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000039
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002738",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 40,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000040
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002739",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 41,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-00000000001f"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000041
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000273a",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 42,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000042
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000273b",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 43,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000043
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000273c",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 44,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000044
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000273d",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 45,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000045
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000273e",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 46,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000046
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000273f",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 47,
+      "type": "BALL",
+      "payload": {
+        "delivery": "WIDE",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000047
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002740",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 48,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000048
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002741",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 49,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-00000000001a"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000049
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002742",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 50,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000050
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002743",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 51,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000051
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002744",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 52,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000052
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002745",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 53,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000053
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002746",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 54,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000054
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002747",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 55,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000055
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002748",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 56,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000021"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000056
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002749",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 57,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "CAUGHT",
+          "outBatterId": "01800000-0000-7000-8000-00000000000d",
+          "fielderId": "01800000-0000-7000-8000-00000000001a"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000057
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000274a",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 58,
+      "type": "BATTER_IN",
+      "payload": {
+        "batterId": "01800000-0000-7000-8000-00000000000e",
+        "end": "STRIKER"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000058
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000274b",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 59,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000059
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000274c",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 60,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000060
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000274d",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 61,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000061
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000274e",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 62,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000062
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000274f",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 63,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000063
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002750",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 64,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000020"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000064
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002751",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 65,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000065
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002752",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 66,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000066
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002753",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 67,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000067
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002754",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 68,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000068
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002755",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 69,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000069
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002756",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 70,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000070
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002757",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 71,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000021"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000071
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002758",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 72,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000072
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002759",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 73,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000073
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000275a",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 74,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000074
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000275b",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 75,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000075
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000275c",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 76,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000076
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000275d",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 77,
+      "type": "BALL",
+      "payload": {
+        "delivery": "WIDE",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000077
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000275e",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 78,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000078
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000275f",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 79,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-00000000001d"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000079
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002760",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 80,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000080
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002761",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 81,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000081
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002762",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 82,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000082
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002763",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 83,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000083
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002764",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 84,
+      "type": "BALL",
+      "payload": {
+        "delivery": "WIDE",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000084
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002765",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 85,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 6,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000085
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002766",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 86,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000086
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002767",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 87,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000021"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000087
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002768",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 88,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "CAUGHT",
+          "outBatterId": "01800000-0000-7000-8000-00000000000c",
+          "fielderId": "01800000-0000-7000-8000-000000000021"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000088
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002769",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 89,
+      "type": "BATTER_IN",
+      "payload": {
+        "batterId": "01800000-0000-7000-8000-00000000000f",
+        "end": "STRIKER"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000089
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000276a",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 90,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000090
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000276b",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 91,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000091
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000276c",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 92,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000092
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000276d",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 93,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000093
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000276e",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 94,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000094
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000276f",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 95,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-00000000001a"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000095
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002770",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 96,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 1,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000096
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002771",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 97,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "CAUGHT",
+          "outBatterId": "01800000-0000-7000-8000-00000000000f",
+          "fielderId": "01800000-0000-7000-8000-000000000017"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000097
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002772",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 98,
+      "type": "BATTER_IN",
+      "payload": {
+        "batterId": "01800000-0000-7000-8000-000000000010",
+        "end": "STRIKER"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000098
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002773",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 99,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000099
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002774",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 100,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000100
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002775",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 101,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000101
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002776",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 102,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000102
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002777",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 103,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000021"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000103
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002778",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 104,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000104
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002779",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 105,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000105
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000277a",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 106,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000106
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000277b",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 107,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000107
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000277c",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 108,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000108
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000277d",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 109,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000109
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000277e",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 110,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000020"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000110
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000277f",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 111,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000111
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002780",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 112,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000112
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002781",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 113,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000113
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002782",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 114,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000114
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002783",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 115,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000115
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002784",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 116,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000116
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002785",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 117,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-00000000001a"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000117
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002786",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 118,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000118
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002787",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 119,
+      "type": "BALL",
+      "payload": {
+        "delivery": "WIDE",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000119
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002788",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 120,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000120
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002789",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 121,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000121
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000278a",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 122,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000122
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000278b",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 123,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 3,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000123
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000278c",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 124,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000124
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000278d",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 125,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-00000000001e"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000125
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000278e",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 126,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000126
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000278f",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 127,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000127
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002790",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 128,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "CAUGHT",
+          "outBatterId": "01800000-0000-7000-8000-00000000000e",
+          "fielderId": "01800000-0000-7000-8000-00000000001d"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000128
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002791",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 129,
+      "type": "BATTER_IN",
+      "payload": {
+        "batterId": "01800000-0000-7000-8000-000000000011",
+        "end": "STRIKER"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000129
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002792",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 130,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000130
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002793",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 131,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000131
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002794",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 132,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000132
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002795",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 133,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000020"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000133
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002796",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 134,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000134
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002797",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 135,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "CAUGHT",
+          "outBatterId": "01800000-0000-7000-8000-000000000010",
+          "fielderId": "01800000-0000-7000-8000-00000000001f"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000135
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002798",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 136,
+      "type": "BATTER_IN",
+      "payload": {
+        "batterId": "01800000-0000-7000-8000-000000000012",
+        "end": "STRIKER"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000136
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002799",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 137,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000137
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000279a",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 138,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 3,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000138
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000279b",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 139,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000139
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000279c",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 140,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000140
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000279d",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 141,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-00000000001e"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000141
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000279e",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 142,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000142
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000279f",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 143,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000143
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027a0",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 144,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "CAUGHT",
+          "outBatterId": "01800000-0000-7000-8000-000000000011",
+          "fielderId": "01800000-0000-7000-8000-00000000001d"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000144
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027a1",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 145,
+      "type": "BATTER_IN",
+      "payload": {
+        "batterId": "01800000-0000-7000-8000-000000000013",
+        "end": "STRIKER"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000145
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027a2",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 146,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000146
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027a3",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 147,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000147
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027a4",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 148,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000148
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027a5",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 149,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000020"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000149
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027a6",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 150,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000150
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027a7",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 151,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000151
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027a8",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 152,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "CAUGHT",
+          "outBatterId": "01800000-0000-7000-8000-000000000012",
+          "fielderId": "01800000-0000-7000-8000-00000000001d"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000152
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027a9",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 153,
+      "type": "BATTER_IN",
+      "payload": {
+        "batterId": "01800000-0000-7000-8000-000000000014",
+        "end": "STRIKER"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000153
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027aa",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 154,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000154
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027ab",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 155,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000155
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027ac",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 156,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 1,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000156
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027ad",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 157,
+      "type": "INNINGS_START",
+      "payload": {
+        "battingTeamId": "01800000-0000-7000-8000-000000000016",
+        "strikerId": "01800000-0000-7000-8000-000000000017",
+        "nonStrikerId": "01800000-0000-7000-8000-000000000018",
+        "bowlerId": "01800000-0000-7000-8000-000000000013",
+        "isSuperOver": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000157
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027ae",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 158,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 3,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000158
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027af",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 159,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000159
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027b0",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 160,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000160
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027b1",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 161,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000161
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027b2",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 162,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000162
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027b3",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 163,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "BOWLED",
+          "outBatterId": "01800000-0000-7000-8000-000000000018"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000163
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027b4",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 164,
+      "type": "BATTER_IN",
+      "payload": {
+        "batterId": "01800000-0000-7000-8000-000000000019",
+        "end": "NON_STRIKER"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000164
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027b5",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 165,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000015"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000165
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027b6",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 166,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000166
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027b7",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 167,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000167
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027b8",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 168,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000168
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027b9",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 169,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000169
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027ba",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 170,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000170
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027bb",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 171,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000171
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027bc",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 172,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000013"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000172
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027bd",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 173,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000173
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027be",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 174,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 1,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000174
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027bf",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 175,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000175
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027c0",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 176,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000176
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027c1",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 177,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000177
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027c2",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 178,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000178
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027c3",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 179,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000014"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000179
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027c4",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 180,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000180
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027c5",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 181,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000181
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027c6",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 182,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "CAUGHT",
+          "outBatterId": "01800000-0000-7000-8000-000000000019",
+          "fielderId": "01800000-0000-7000-8000-00000000000f"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000182
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027c7",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 183,
+      "type": "BATTER_IN",
+      "payload": {
+        "batterId": "01800000-0000-7000-8000-00000000001a",
+        "end": "STRIKER"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000183
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027c8",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 184,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000184
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027c9",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 185,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000185
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027ca",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 186,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000186
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027cb",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 187,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000015"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000187
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027cc",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 188,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000188
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027cd",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 189,
+      "type": "BALL",
+      "payload": {
+        "delivery": "WIDE",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 4,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000189
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027ce",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 190,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000190
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027cf",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 191,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000191
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027d0",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 192,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 6,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000192
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027d1",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 193,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000193
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027d2",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 194,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000194
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027d3",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 195,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000014"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000195
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027d4",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 196,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000196
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027d5",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 197,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000197
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027d6",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 198,
+      "type": "BALL",
+      "payload": {
+        "delivery": "WIDE",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000198
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027d7",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 199,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "CAUGHT",
+          "outBatterId": "01800000-0000-7000-8000-000000000017",
+          "fielderId": "01800000-0000-7000-8000-00000000000b"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000199
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027d8",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 200,
+      "type": "BATTER_IN",
+      "payload": {
+        "batterId": "01800000-0000-7000-8000-00000000001b",
+        "end": "STRIKER"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000200
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027d9",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 201,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000201
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027da",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 202,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000202
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027db",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 203,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000203
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027dc",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 204,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000010"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000204
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027dd",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 205,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000205
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027de",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 206,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000206
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027df",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 207,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000207
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027e0",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 208,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000208
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027e1",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 209,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000209
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027e2",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 210,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000210
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027e3",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 211,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000012"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000211
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027e4",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 212,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000212
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027e5",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 213,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000213
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027e6",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 214,
+      "type": "BALL",
+      "payload": {
+        "delivery": "WIDE",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000214
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027e7",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 215,
+      "type": "BALL",
+      "payload": {
+        "delivery": "WIDE",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000215
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027e8",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 216,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000216
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027e9",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 217,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000217
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027ea",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 218,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000218
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027eb",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 219,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000219
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027ec",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 220,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000010"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000220
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027ed",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 221,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000221
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027ee",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 222,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000222
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027ef",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 223,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000223
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027f0",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 224,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000224
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027f1",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 225,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000225
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027f2",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 226,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000226
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027f3",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 227,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000012"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000227
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027f4",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 228,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000228
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027f5",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 229,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000229
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027f6",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 230,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000230
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027f7",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 231,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000231
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027f8",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 232,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000232
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027f9",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 233,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000233
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027fa",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 234,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000010"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000234
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027fb",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 235,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000235
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027fc",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 236,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000236
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027fd",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 237,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000237
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027fe",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 238,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000238
+    },
+    {
+      "id": "01800000-0000-7000-8000-0000000027ff",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 239,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000239
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002800",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 240,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000240
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002801",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 241,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000015"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000241
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002802",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 242,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000242
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002803",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 243,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000243
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002804",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 244,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 3,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000244
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002805",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 245,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000245
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002806",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 246,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000246
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002807",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 247,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000247
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002808",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 248,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000010"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000248
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002809",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 249,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000249
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000280a",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 250,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000250
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000280b",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 251,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "CAUGHT",
+          "outBatterId": "01800000-0000-7000-8000-00000000001b",
+          "fielderId": "01800000-0000-7000-8000-000000000013"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000251
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000280c",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 252,
+      "type": "BATTER_IN",
+      "payload": {
+        "batterId": "01800000-0000-7000-8000-00000000001c",
+        "end": "STRIKER"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000252
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000280d",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 253,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000253
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000280e",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 254,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000254
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000280f",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 255,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000255
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002810",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 256,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000015"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000256
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002811",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 257,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000257
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002812",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 258,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000258
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002813",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 259,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000259
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002814",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 260,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000260
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002815",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 261,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000261
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002816",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 262,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000262
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002817",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 263,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000014"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000263
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002818",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 264,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000264
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002819",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 265,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000265
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000281a",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 266,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000266
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000281b",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 267,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000267
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000281c",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 268,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000268
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000281d",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 269,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000269
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000281e",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 270,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000013"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000270
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000281f",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 271,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000271
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002820",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 272,
+      "type": "CHANGE_BOWLER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-00000000000f",
+        "reason": "INJURY"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000272
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002821",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 273,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000273
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002822",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 274,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000274
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002823",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 275,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000275
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002824",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 276,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000276
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002825",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 277,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 6,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000277
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002826",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 278,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000012"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000278
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002827",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 279,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000279
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002828",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 280,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000280
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002829",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 281,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000281
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000282a",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 282,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000282
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000282b",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 283,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000283
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000282c",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 284,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000284
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000282d",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 285,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000014"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000285
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000282e",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 286,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000286
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000282f",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 287,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000287
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002830",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 288,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 2,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000288
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002831",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 289,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000289
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002832",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 290,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000290
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002833",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 291,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000291
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002834",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 292,
+      "type": "NEW_OVER",
+      "payload": {
+        "bowlerId": "01800000-0000-7000-8000-000000000012"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000292
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002835",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 293,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000293
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002836",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 294,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false,
+        "wicket": {
+          "kind": "BOWLED",
+          "outBatterId": "01800000-0000-7000-8000-00000000001c"
+        }
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000294
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002837",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 295,
+      "type": "BATTER_IN",
+      "payload": {
+        "batterId": "01800000-0000-7000-8000-00000000001d",
+        "end": "STRIKER"
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000295
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002838",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 296,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000296
+    },
+    {
+      "id": "01800000-0000-7000-8000-000000002839",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 297,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 4,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": true
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000297
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000283a",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 298,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 0,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000298
+    },
+    {
+      "id": "01800000-0000-7000-8000-00000000283b",
+      "matchId": "01800000-0000-7000-8000-000000000384",
+      "seq": 299,
+      "type": "BALL",
+      "payload": {
+        "delivery": "LEGAL",
+        "batRuns": 1,
+        "byes": 0,
+        "legByes": 0,
+        "wideRunsRan": 0,
+        "isBoundary": false
+      },
+      "deviceId": "01800000-0000-7000-8000-0000000003e7",
+      "createdAt": 1668300000299
+    }
+  ],
+  "expectedScorecard": [
+    {
+      "teamId": "01800000-0000-7000-8000-00000000000a",
+      "superOver": false,
+      "runs": 137,
+      "wickets": 8,
+      "overs": "20.0",
+      "extras": {
+        "w": 6,
+        "nb": 1,
+        "b": 1,
+        "lb": 1,
+        "pen": 0
+      },
+      "batting": [
+        {
+          "id": "01800000-0000-7000-8000-00000000000b",
+          "runs": 15,
+          "balls": 14,
+          "fours": 0,
+          "sixes": 1,
+          "strikeRate": 107.14285714285714,
+          "dismissal": "b 01800000-0000-7000-8000-00000000001e"
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000000c",
+          "runs": 32,
+          "balls": 28,
+          "fours": 2,
+          "sixes": 0,
+          "strikeRate": 114.28571428571429,
+          "dismissal": "c 01800000-0000-7000-8000-000000000021 b 01800000-0000-7000-8000-000000000021"
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000000d",
+          "runs": 8,
+          "balls": 12,
+          "fours": 1,
+          "sixes": 0,
+          "strikeRate": 66.66666666666667,
+          "dismissal": "c 01800000-0000-7000-8000-00000000001a b 01800000-0000-7000-8000-000000000021"
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000000e",
+          "runs": 38,
+          "balls": 28,
+          "fours": 2,
+          "sixes": 1,
+          "strikeRate": 135.71428571428572,
+          "dismissal": "c 01800000-0000-7000-8000-00000000001d b 01800000-0000-7000-8000-00000000001e"
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000000f",
+          "runs": 0,
+          "balls": 6,
+          "fours": 0,
+          "sixes": 0,
+          "strikeRate": 0,
+          "dismissal": "c 01800000-0000-7000-8000-000000000017 b 01800000-0000-7000-8000-00000000001a"
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000010",
+          "runs": 20,
+          "balls": 14,
+          "fours": 2,
+          "sixes": 0,
+          "strikeRate": 142.85714285714286,
+          "dismissal": "c 01800000-0000-7000-8000-00000000001f b 01800000-0000-7000-8000-000000000020"
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000011",
+          "runs": 5,
+          "balls": 7,
+          "fours": 0,
+          "sixes": 0,
+          "strikeRate": 71.42857142857143,
+          "dismissal": "c 01800000-0000-7000-8000-00000000001d b 01800000-0000-7000-8000-00000000001e"
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000012",
+          "runs": 4,
+          "balls": 8,
+          "fours": 0,
+          "sixes": 0,
+          "strikeRate": 50,
+          "dismissal": "c 01800000-0000-7000-8000-00000000001d b 01800000-0000-7000-8000-000000000020"
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000013",
+          "runs": 5,
+          "balls": 3,
+          "fours": 1,
+          "sixes": 0,
+          "strikeRate": 166.66666666666666,
+          "dismissal": "not out"
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000014",
+          "runs": 1,
+          "balls": 1,
+          "fours": 0,
+          "sixes": 0,
+          "strikeRate": 100,
+          "dismissal": "not out"
+        }
+      ],
+      "bowling": [
+        {
+          "id": "01800000-0000-7000-8000-00000000001a",
+          "maidens": 0,
+          "runs": 32,
+          "wickets": 1,
+          "economy": 8,
+          "dots": 5,
+          "wides": 2,
+          "noBalls": 1,
+          "overs": "4.0"
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000001f",
+          "maidens": 0,
+          "runs": 26,
+          "wickets": 0,
+          "economy": 8.666666666666666,
+          "dots": 7,
+          "wides": 2,
+          "noBalls": 0,
+          "overs": "3.0"
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000001e",
+          "maidens": 0,
+          "runs": 12,
+          "wickets": 3,
+          "economy": 3,
+          "dots": 15,
+          "wides": 0,
+          "noBalls": 0,
+          "overs": "4.0"
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000021",
+          "maidens": 1,
+          "runs": 22,
+          "wickets": 2,
+          "economy": 5.5,
+          "dots": 10,
+          "wides": 1,
+          "noBalls": 0,
+          "overs": "4.0"
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000020",
+          "maidens": 0,
+          "runs": 27,
+          "wickets": 2,
+          "economy": 6.75,
+          "dots": 8,
+          "wides": 0,
+          "noBalls": 0,
+          "overs": "4.0"
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000001d",
+          "maidens": 0,
+          "runs": 16,
+          "wickets": 0,
+          "economy": 16,
+          "dots": 1,
+          "wides": 1,
+          "noBalls": 0,
+          "overs": "1.0"
+        }
+      ],
+      "fielding": [
+        {
+          "id": "01800000-0000-7000-8000-00000000001a",
+          "kind": "CATCH",
+          "keeper": false,
+          "asSub": false
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000021",
+          "kind": "CATCH",
+          "keeper": false,
+          "asSub": false
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000017",
+          "kind": "CATCH",
+          "keeper": true,
+          "asSub": false
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000001d",
+          "kind": "CATCH",
+          "keeper": false,
+          "asSub": false
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000001f",
+          "kind": "CATCH",
+          "keeper": false,
+          "asSub": false
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000001d",
+          "kind": "CATCH",
+          "keeper": false,
+          "asSub": false
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000001d",
+          "kind": "CATCH",
+          "keeper": false,
+          "asSub": false
+        }
+      ],
+      "fow": [
+        {
+          "id": "01800000-0000-7000-8000-00000000000b",
+          "runs": 29,
+          "wickets": 1,
+          "balls": 26
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000000d",
+          "runs": 45,
+          "wickets": 2,
+          "balls": 43
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000000c",
+          "runs": 84,
+          "wickets": 3,
+          "balls": 67
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000000f",
+          "runs": 85,
+          "wickets": 4,
+          "balls": 74
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000000e",
+          "runs": 121,
+          "wickets": 5,
+          "balls": 99
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000010",
+          "runs": 123,
+          "wickets": 6,
+          "balls": 104
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000011",
+          "runs": 129,
+          "wickets": 7,
+          "balls": 111
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000012",
+          "runs": 131,
+          "wickets": 8,
+          "balls": 117
+        }
+      ],
+      "partnerships": [
+        {
+          "batters": [
+            "01800000-0000-7000-8000-00000000000b",
+            "01800000-0000-7000-8000-00000000000c"
+          ],
+          "runs": 29,
+          "balls": 26,
+          "contributions": {
+            "01800000-0000-7000-8000-00000000000b": 15,
+            "01800000-0000-7000-8000-00000000000c": 11
+          }
+        },
+        {
+          "batters": [
+            "01800000-0000-7000-8000-00000000000d",
+            "01800000-0000-7000-8000-00000000000c"
+          ],
+          "runs": 16,
+          "balls": 17,
+          "contributions": {
+            "01800000-0000-7000-8000-00000000000d": 8,
+            "01800000-0000-7000-8000-00000000000c": 7
+          }
+        },
+        {
+          "batters": [
+            "01800000-0000-7000-8000-00000000000e",
+            "01800000-0000-7000-8000-00000000000c"
+          ],
+          "runs": 39,
+          "balls": 24,
+          "contributions": {
+            "01800000-0000-7000-8000-00000000000e": 23,
+            "01800000-0000-7000-8000-00000000000c": 14
+          }
+        },
+        {
+          "batters": [
+            "01800000-0000-7000-8000-00000000000f",
+            "01800000-0000-7000-8000-00000000000e"
+          ],
+          "runs": 1,
+          "balls": 7,
+          "contributions": {
+            "01800000-0000-7000-8000-00000000000f": 0,
+            "01800000-0000-7000-8000-00000000000e": 0
+          }
+        },
+        {
+          "batters": [
+            "01800000-0000-7000-8000-000000000010",
+            "01800000-0000-7000-8000-00000000000e"
+          ],
+          "runs": 36,
+          "balls": 25,
+          "contributions": {
+            "01800000-0000-7000-8000-000000000010": 20,
+            "01800000-0000-7000-8000-00000000000e": 15
+          }
+        },
+        {
+          "batters": [
+            "01800000-0000-7000-8000-000000000011",
+            "01800000-0000-7000-8000-000000000010"
+          ],
+          "runs": 2,
+          "balls": 5,
+          "contributions": {
+            "01800000-0000-7000-8000-000000000011": 2,
+            "01800000-0000-7000-8000-000000000010": 0
+          }
+        },
+        {
+          "batters": [
+            "01800000-0000-7000-8000-000000000012",
+            "01800000-0000-7000-8000-000000000011"
+          ],
+          "runs": 6,
+          "balls": 7,
+          "contributions": {
+            "01800000-0000-7000-8000-000000000012": 3,
+            "01800000-0000-7000-8000-000000000011": 3
+          }
+        },
+        {
+          "batters": [
+            "01800000-0000-7000-8000-000000000013",
+            "01800000-0000-7000-8000-000000000012"
+          ],
+          "runs": 2,
+          "balls": 6,
+          "contributions": {
+            "01800000-0000-7000-8000-000000000013": 1,
+            "01800000-0000-7000-8000-000000000012": 1
+          }
+        },
+        {
+          "batters": [
+            "01800000-0000-7000-8000-000000000014",
+            "01800000-0000-7000-8000-000000000013"
+          ],
+          "runs": 6,
+          "balls": 3,
+          "contributions": {
+            "01800000-0000-7000-8000-000000000014": 1,
+            "01800000-0000-7000-8000-000000000013": 4
+          }
+        }
+      ],
+      "didNotBat": ["01800000-0000-7000-8000-000000000015"]
+    },
+    {
+      "teamId": "01800000-0000-7000-8000-000000000016",
+      "superOver": false,
+      "runs": 138,
+      "wickets": 5,
+      "overs": "19.0",
+      "extras": {
+        "w": 8,
+        "nb": 0,
+        "b": 0,
+        "lb": 1,
+        "pen": 0
+      },
+      "batting": [
+        {
+          "id": "01800000-0000-7000-8000-000000000017",
+          "runs": 26,
+          "balls": 17,
+          "fours": 3,
+          "sixes": 1,
+          "strikeRate": 152.94117647058823,
+          "dismissal": "c 01800000-0000-7000-8000-00000000000b b 01800000-0000-7000-8000-000000000014"
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000018",
+          "runs": 1,
+          "balls": 2,
+          "fours": 0,
+          "sixes": 0,
+          "strikeRate": 50,
+          "dismissal": "b 01800000-0000-7000-8000-000000000013"
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000019",
+          "runs": 10,
+          "balls": 9,
+          "fours": 2,
+          "sixes": 0,
+          "strikeRate": 111.11111111111111,
+          "dismissal": "c 01800000-0000-7000-8000-00000000000f b 01800000-0000-7000-8000-000000000014"
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000001a",
+          "runs": 52,
+          "balls": 49,
+          "fours": 5,
+          "sixes": 1,
+          "strikeRate": 106.12244897959184,
+          "dismissal": "not out"
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000001b",
+          "runs": 20,
+          "balls": 23,
+          "fours": 1,
+          "sixes": 0,
+          "strikeRate": 86.95652173913044,
+          "dismissal": "c 01800000-0000-7000-8000-000000000013 b 01800000-0000-7000-8000-000000000010"
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000001c",
+          "runs": 19,
+          "balls": 13,
+          "fours": 3,
+          "sixes": 0,
+          "strikeRate": 146.15384615384616,
+          "dismissal": "b 01800000-0000-7000-8000-000000000012"
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000001d",
+          "runs": 1,
+          "balls": 1,
+          "fours": 0,
+          "sixes": 0,
+          "strikeRate": 100,
+          "dismissal": "not out"
+        }
+      ],
+      "bowling": [
+        {
+          "id": "01800000-0000-7000-8000-000000000013",
+          "maidens": 0,
+          "runs": 13,
+          "wickets": 1,
+          "economy": 6,
+          "dots": 5,
+          "wides": 0,
+          "noBalls": 0,
+          "overs": "2.1"
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000015",
+          "maidens": 0,
+          "runs": 30,
+          "wickets": 0,
+          "economy": 7.5,
+          "dots": 15,
+          "wides": 1,
+          "noBalls": 0,
+          "overs": "4.0"
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000014",
+          "maidens": 0,
+          "runs": 23,
+          "wickets": 2,
+          "economy": 5.75,
+          "dots": 13,
+          "wides": 1,
+          "noBalls": 0,
+          "overs": "4.0"
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000010",
+          "maidens": 0,
+          "runs": 20,
+          "wickets": 1,
+          "economy": 5,
+          "dots": 10,
+          "wides": 0,
+          "noBalls": 0,
+          "overs": "4.0"
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000012",
+          "maidens": 0,
+          "runs": 38,
+          "wickets": 1,
+          "economy": 9.5,
+          "dots": 5,
+          "wides": 2,
+          "noBalls": 0,
+          "overs": "4.0"
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000000f",
+          "maidens": 0,
+          "runs": 13,
+          "wickets": 0,
+          "economy": 15.6,
+          "dots": 0,
+          "wides": 0,
+          "noBalls": 0,
+          "overs": "0.5"
+        }
+      ],
+      "fielding": [
+        {
+          "id": "01800000-0000-7000-8000-00000000000f",
+          "kind": "CATCH",
+          "keeper": false,
+          "asSub": false
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000000b",
+          "kind": "CATCH",
+          "keeper": true,
+          "asSub": false
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000013",
+          "kind": "CATCH",
+          "keeper": false,
+          "asSub": false
+        }
+      ],
+      "fow": [
+        {
+          "id": "01800000-0000-7000-8000-000000000018",
+          "runs": 7,
+          "wickets": 1,
+          "balls": 6
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000019",
+          "runs": 32,
+          "wickets": 2,
+          "balls": 21
+        },
+        {
+          "id": "01800000-0000-7000-8000-000000000017",
+          "runs": 45,
+          "wickets": 3,
+          "balls": 33
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000001b",
+          "runs": 84,
+          "wickets": 4,
+          "balls": 75
+        },
+        {
+          "id": "01800000-0000-7000-8000-00000000001c",
+          "runs": 132,
+          "wickets": 5,
+          "balls": 110
+        }
+      ],
+      "partnerships": [
+        {
+          "batters": [
+            "01800000-0000-7000-8000-000000000017",
+            "01800000-0000-7000-8000-000000000018"
+          ],
+          "runs": 7,
+          "balls": 6,
+          "contributions": {
+            "01800000-0000-7000-8000-000000000017": 6,
+            "01800000-0000-7000-8000-000000000018": 1
+          }
+        },
+        {
+          "batters": [
+            "01800000-0000-7000-8000-000000000017",
+            "01800000-0000-7000-8000-000000000019"
+          ],
+          "runs": 25,
+          "balls": 15,
+          "contributions": {
+            "01800000-0000-7000-8000-000000000017": 14,
+            "01800000-0000-7000-8000-000000000019": 10
+          }
+        },
+        {
+          "batters": [
+            "01800000-0000-7000-8000-00000000001a",
+            "01800000-0000-7000-8000-000000000017"
+          ],
+          "runs": 13,
+          "balls": 12,
+          "contributions": {
+            "01800000-0000-7000-8000-00000000001a": 1,
+            "01800000-0000-7000-8000-000000000017": 6
+          }
+        },
+        {
+          "batters": [
+            "01800000-0000-7000-8000-00000000001b",
+            "01800000-0000-7000-8000-00000000001a"
+          ],
+          "runs": 39,
+          "balls": 42,
+          "contributions": {
+            "01800000-0000-7000-8000-00000000001b": 20,
+            "01800000-0000-7000-8000-00000000001a": 17
+          }
+        },
+        {
+          "batters": [
+            "01800000-0000-7000-8000-00000000001c",
+            "01800000-0000-7000-8000-00000000001a"
+          ],
+          "runs": 48,
+          "balls": 35,
+          "contributions": {
+            "01800000-0000-7000-8000-00000000001c": 19,
+            "01800000-0000-7000-8000-00000000001a": 29
+          }
+        },
+        {
+          "batters": [
+            "01800000-0000-7000-8000-00000000001d",
+            "01800000-0000-7000-8000-00000000001a"
+          ],
+          "runs": 6,
+          "balls": 4,
+          "contributions": {
+            "01800000-0000-7000-8000-00000000001d": 1,
+            "01800000-0000-7000-8000-00000000001a": 5
+          }
+        }
+      ],
+      "didNotBat": [
+        "01800000-0000-7000-8000-00000000001e",
+        "01800000-0000-7000-8000-00000000001f",
+        "01800000-0000-7000-8000-000000000020",
+        "01800000-0000-7000-8000-000000000021"
+      ]
+    }
+  ],
+  "expectedResult": {
+    "kind": "WICKETS",
+    "margin": 5,
+    "ballsLeft": 6
+  }
+}
