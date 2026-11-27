@@ -1,0 +1,12 @@
+node_modules
+**/node_modules
+**/.turbo
+**/.expo
+**/android
+**/ios
+**/dist
+**/coverage
+**/expo-env.d.ts
+pnpm-lock.yaml
+*.md
+docs

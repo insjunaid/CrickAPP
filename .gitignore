@@ -1,0 +1,12 @@
+node_modules/
+.turbo/
+.expo/
+dist/
+coverage/
+*.tsbuildinfo
+apps/mobile/android/
+apps/mobile/ios/
+expo-env.d.ts
+.env
+.env.local
+*.log
