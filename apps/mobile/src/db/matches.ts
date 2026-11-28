@@ -74,6 +74,23 @@ export function startMatch(
       now,
       repo.device,
     );
+    if (cfg.fixtureId) {
+      const linked = repo.db.all<{ id: string }>(
+        'select id from fixtures where id=? and tournament_id=? and team_a_id=? and team_b_id=? and match_id is null and deleted_at is null',
+        cfg.fixtureId,
+        cfg.tournamentId ?? null,
+        cfg.teams[0].teamId,
+        cfg.teams[1].teamId,
+      );
+      if (!linked.length) throw Error('This fixture is no longer available.');
+      repo.db.run(
+        'update fixtures set match_id=?,updated_at=?,version=version+1,device_id=? where id=?',
+        cfg.matchId,
+        now,
+        repo.device,
+        cfg.fixtureId,
+      );
+    }
     for (const team of cfg.teams)
       for (const p of team.squad) {
         const common = cfg.commonPlayers.find((c) => c.playerId === p.playerId);

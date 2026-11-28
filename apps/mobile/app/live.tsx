@@ -1,10 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import * as Haptics from 'expo-haptics';
 import { Alert, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useKeepAwake } from 'expo-keep-awake';
 import {
   inningsPlan,
+  contextBeforeBall,
+  laterUndoTargets,
   available,
   canReturn,
   bowlers,
@@ -108,7 +111,17 @@ function Live({ initial }: { initial: MatchState }) {
       latest.current = next;
       setState(next);
       error('');
-      open('');
+      const command = cmds.at(-1);
+      const before = nextPrompts(state),
+        after = nextPrompts(next);
+      if (after.includes('NEED_NEW_BOWLER') && !before.includes('NEED_NEW_BOWLER'))
+        open('Next bowler');
+      else open('');
+      if (after.includes('MATCH_COMPLETE') && !before.includes('MATCH_COMPLETE'))
+        void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      else if (command?.type === 'BALL' && command.payload.wicket)
+        void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+      else if (command?.type !== 'BALL') void Haptics.selectionAsync();
       modify('');
       credit('BAT');
       edit('');
@@ -197,8 +210,13 @@ function Live({ initial }: { initial: MatchState }) {
   const opener = prompts.some((p) =>
     ['NEED_OPENERS', 'INNINGS_BREAK', 'SUPER_OVER_START'].includes(p),
   );
+  const wicketMatch = useMemo(
+    () => (editing ? (contextBeforeBall(state, editing) ?? m) : m),
+    [state, editing, m],
+  );
+  const wicketInnings = wicketMatch.innings.at(-1);
   const needsFielder =
-    m.config.rules.customDismissals.find((d) => d.code === kind)?.needsFielder ??
+    wicketMatch.config.rules.customDismissals.find((d) => d.code === kind)?.needsFielder ??
     ['RUN_OUT', 'CAUGHT', 'STUMPED'].includes(kind);
   const bowlPicker = (mid: boolean) =>
     i &&
@@ -398,6 +416,19 @@ function Live({ initial }: { initial: MatchState }) {
       </ScrollView>
       <Sheet title={sheet} visible={!!sheet} onClose={close}>
         {!!err && <Label>{err}</Label>}
+        {!!err && !!editing && laterUndoTargets(state, editing).length > 0 && (
+          <Chip
+            label="Undo everything after this ball"
+            onPress={() =>
+              commit(
+                ...laterUndoTargets(state, editing).map((targetEventId) => ({
+                  type: 'UNDO' as const,
+                  payload: { targetEventId },
+                })),
+              )
+            }
+          />
+        )}
         {sheet === 'More' && (
           <>
             {[
@@ -462,6 +493,24 @@ function Live({ initial }: { initial: MatchState }) {
           <>
             {mods()}
             {runs()}
+            <Chip
+              label="5+"
+              onPress={() => {
+                amount('5');
+                open('Custom runs');
+              }}
+            />
+            <Chip
+              label="OUT"
+              onPress={() => {
+                dismiss('');
+                field('');
+                amount('0');
+                wicket(wicketInnings?.striker ?? '');
+                setEnd('STRIKER');
+                open('Wicket');
+              }}
+            />
           </>
         )}
         {sheet === 'Custom runs' && (
@@ -470,27 +519,29 @@ function Live({ initial }: { initial: MatchState }) {
             <Chip label="Record runs" onPress={() => record(ball(Number(qty), mod, source))} />
           </>
         )}
-        {sheet === 'Wicket' && i && (
+        {sheet === 'Wicket' && wicketInnings && (
           <>
             <Row>
-              {allowedDismissals(m, i, ball(0, mod, source).delivery).map((k) => (
-                <Chip
-                  key={k}
-                  label={k}
-                  selected={kind === k}
-                  onPress={() => {
-                    dismiss(k);
-                    field('');
-                    wicket(i.striker!);
-                  }}
-                />
-              ))}
+              {allowedDismissals(wicketMatch, wicketInnings, ball(0, mod, source).delivery).map(
+                (k) => (
+                  <Chip
+                    key={k}
+                    label={m.config.rules.customDismissals.find((d) => d.code === k)?.label ?? k}
+                    selected={kind === k}
+                    onPress={() => {
+                      dismiss(k);
+                      field('');
+                      wicket(wicketInnings.striker!);
+                    }}
+                  />
+                ),
+              )}
             </Row>
             {needsFielder && (
               <>
                 <Label>Fielder</Label>
                 <Row>
-                  {eligibleFielders(m, i).map((id) => (
+                  {eligibleFielders(wicketMatch, wicketInnings).map((id) => (
                     <Chip
                       key={id}
                       label={names[id] ?? id}
@@ -505,14 +556,16 @@ function Live({ initial }: { initial: MatchState }) {
               <>
                 <Label>Dismissed batter</Label>
                 <Row>
-                  {crease.map((id) => (
-                    <Chip
-                      key={id}
-                      label={names[id] ?? id}
-                      selected={out === id}
-                      onPress={() => wicket(id)}
-                    />
-                  ))}
+                  {[wicketInnings.striker, wicketInnings.nonStriker]
+                    .filter((id): id is string => !!id)
+                    .map((id) => (
+                      <Chip
+                        key={id}
+                        label={names[id] ?? id}
+                        selected={out === id}
+                        onPress={() => wicket(id)}
+                      />
+                    ))}
                 </Row>
                 <Label>Broken end</Label>
                 <Row>
@@ -539,6 +592,12 @@ function Live({ initial }: { initial: MatchState }) {
                 })
               }
             />
+          </>
+        )}
+        {sheet === 'Next bowler' && (
+          <>
+            <Chip label="Undo" onPress={undo} />
+            {bowlPicker(false)}
           </>
         )}
         {sheet === 'Change bowler' && bowlPicker(true)}

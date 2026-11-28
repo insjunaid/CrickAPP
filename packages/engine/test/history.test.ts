@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
 import {
+  contextBeforeBall,
+  laterUndoTargets,
   historyTargets,
   applyEvent,
   awards,
@@ -203,4 +205,22 @@ it('offers the latest active action and clears redo when scoring branches', () =
   g.undo(second);
   const third = g.ball({ batRuns: 2 });
   expect(historyTargets(g.state)).toEqual({ undo: third, redo: undefined });
+});
+
+it('uses corrected strike and free-hit rules when editing an earlier delivery', () => {
+  const g = new Game();
+  const first = g.ball();
+  const undone = g.ball();
+  g.undo(undone);
+  const delivery = g.ball(),
+    later = g.ball();
+  g.edit(first, { delivery: 'NO_BALL', batRuns: 1 });
+  const before = contextBeforeBall(g.state, delivery)?.innings.at(-1);
+  expect(before).toMatchObject({ striker: b, freeHit: true, balls: 0 });
+  expect(contextBeforeBall(g.state, undone)).toBeUndefined();
+  expect(contextBeforeBall(g.state, uid(999))).toBeUndefined();
+  expect(contextBeforeBall(g.state, g.log[0]!.id)).toBeUndefined();
+  expect(laterUndoTargets(g.state, delivery)).toEqual([later]);
+  expect(laterUndoTargets(g.state, undone)).toEqual([]);
+  expect(laterUndoTargets(g.state, uid(999))).toEqual([]);
 });

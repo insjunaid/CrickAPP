@@ -150,7 +150,7 @@ export function validate(state: MatchState, input: unknown) {
 }
 export const canApply = validate;
 
-export function historyTargets(state: MatchState) {
+function history(state: MatchState) {
   const inactive = new Set<string>(),
     redo: string[] = [];
   for (const e of state.events) {
@@ -162,8 +162,47 @@ export function historyTargets(state: MatchState) {
       redo.pop();
     } else redo.length = 0;
   }
+  return { inactive, redo };
+}
+export function historyTargets(state: MatchState) {
+  const { inactive, redo } = history(state);
   return {
     undo: [...state.events].reverse().find((e) => undoable.has(e.type) && !inactive.has(e.id))?.id,
     redo: redo.at(-1),
   };
+}
+export function laterUndoTargets(state: MatchState, target: string) {
+  const { inactive } = history(state);
+  const index = state.events.findIndex((e) => e.id === target);
+  if (index < 0 || inactive.has(target)) return [];
+  return state.events
+    .slice(index + 1)
+    .reverse()
+    .filter((e) => undoable.has(e.type) && !inactive.has(e.id))
+    .map((e) => e.id);
+}
+export function contextBeforeBall(state: MatchState, target: string): Match | undefined {
+  const { inactive } = history(state);
+  if (inactive.has(target)) return;
+  const edits = new Map(
+    state.events
+      .filter((e) => e.type === 'EDIT_EVENT')
+      .map((e) => [e.payload.targetEventId, e.payload.newPayload]),
+  );
+  const match = fresh(state.initialConfig);
+  for (const event of state.events) {
+    if (event.id === target) return event.type === 'BALL' ? match : undefined;
+    if (
+      inactive.has(event.id) ||
+      event.type === 'UNDO' ||
+      event.type === 'REDO' ||
+      event.type === 'EDIT_EVENT' ||
+      event.type === 'REOPEN_MATCH'
+    )
+      continue;
+    const effective = edits.has(event.id)
+      ? (eventSchema.parse({ ...event, payload: edits.get(event.id) }) as Ordinary)
+      : event;
+    if (fold(match, effective)) return;
+  }
 }

@@ -14,6 +14,16 @@ export default function Setup() {
   const { repo } = useLocal();
   const { rematch } = useLocalSearchParams<{ rematch?: string }>();
   const [previous] = useState(() => (rematch ? loadMatch(repo, rematch).initialConfig : null));
+  const [fixtureId, selectFixture] = useState('');
+  const fixtures = repo.db.all<{
+    id: string;
+    tournament_id: string;
+    team_a_id: string;
+    team_b_id: string;
+  }>(
+    'select f.id,f.tournament_id,f.team_a_id,f.team_b_id from fixtures f join teams a on a.id=f.team_a_id join teams b on b.id=f.team_b_id where f.match_id is null and f.deleted_at is null and a.deleted_at is null and b.deleted_at is null order by f.match_no',
+  );
+  const fixture = fixtures.find((f) => f.id === fixtureId);
   const [matchId] = useState(repo.newId),
     [step, stepTo] = useState(0),
     [err, error] = useState('');
@@ -43,6 +53,7 @@ export default function Setup() {
     names = Object.fromEntries([...players, ...saved].map((x) => [x.id, x.name]));
   const overlaps = squads[0]!.filter((id) => squads[1]!.includes(id));
   const config: MatchConfig = {
+    ...(fixture ? { fixtureId: fixture.id, tournamentId: fixture.tournament_id } : {}),
     matchId,
     format,
     oversPerInnings: Number(overs),
@@ -124,31 +135,54 @@ export default function Setup() {
               key={f}
               label={['Quick match', 'Single batting', 'Super over'][i]!}
               selected={format === f}
-              onPress={() => setFormat(f)}
+              onPress={() => {
+                setFormat(f);
+                selectFixture('');
+              }}
             />
           ))}
+          <Chip label="From tournament" disabled={!fixtures.length} onPress={() => setEdit(true)} />
+          <Sheet title="Tournament fixture" visible={edit} onClose={() => setEdit(false)}>
+            {fixtures.map((f) => (
+              <Chip
+                key={f.id}
+                label={names[f.team_a_id] + ' vs ' + names[f.team_b_id]}
+                onPress={() => {
+                  selectFixture(f.id);
+                  setTeams([f.team_a_id, f.team_b_id]);
+                  setSquads([repo.members(f.team_a_id), repo.members(f.team_b_id)]);
+                  setEdit(false);
+                  stepTo(1);
+                }}
+              />
+            ))}
+          </Sheet>
         </Row>
       )}
       {step === 1 &&
         [0, 1].map((i) => (
           <Row key={i}>
             <Label>Side {i + 1}</Label>
-            {saved.map((t) => (
-              <Chip
-                key={t.id}
-                label={t.name}
-                selected={teams[i] === t.id}
-                onPress={() => changeTeam(i, t.id)}
+            {saved
+              .filter((t) => !fixture || t.id === teams[i])
+              .map((t) => (
+                <Chip
+                  key={t.id}
+                  label={t.name}
+                  selected={teams[i] === t.id}
+                  onPress={() => changeTeam(i, t.id)}
+                />
+              ))}
+            {!fixture && (
+              <Field
+                label={'New team ' + (i + 1)}
+                value={titles[i]!}
+                onChange={(v) => {
+                  changeTeam(i, '');
+                  setTitles(titles.map((t, j) => (i === j ? v : t)));
+                }}
               />
-            ))}
-            <Field
-              label={'New team ' + (i + 1)}
-              value={titles[i]!}
-              onChange={(v) => {
-                changeTeam(i, '');
-                setTitles(titles.map((t, j) => (i === j ? v : t)));
-              }}
-            />
+            )}
           </Row>
         ))}
       {step === 2 && (
