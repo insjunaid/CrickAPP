@@ -1,0 +1,43 @@
+appId: app.pitchpro.mobile
+---
+- tapOn: 'Start match'
+- tapOn: '${FORMAT}'
+- scrollUntilVisible:
+    element: 'Next'
+    direction: DOWN
+    timeout: 30000
+- tapOn: 'Next'
+- scrollUntilVisible:
+    element: 'Next'
+    direction: DOWN
+    timeout: 30000
+- tapOn: 'Next'
+- tapOn: 'Ravi'
+- tapOn: 'Adan'
+- tapOn: 'Team B'
+- tapOn: 'Adan'
+- tapOn: 'Player names, separated by commas'
+- inputText: 'Kiran'
+- hideKeyboard
+- tapOn: 'Add players'
+- scrollUntilVisible:
+    element: 'Next'
+    direction: DOWN
+    timeout: 30000
+- tapOn: 'Next'
+- tapOn: '${OVERS} overs'
+- scrollUntilVisible:
+    element: 'Next'
+    direction: DOWN
+    timeout: 30000
+- tapOn: 'Next'
+- scrollUntilVisible:
+    element: 'Next'
+    direction: DOWN
+    timeout: 30000
+- tapOn: 'Next'
+- scrollUntilVisible:
+    element: 'Start innings'
+    direction: DOWN
+    timeout: 30000
+- tapOn: 'Start innings'

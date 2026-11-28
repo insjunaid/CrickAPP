@@ -149,3 +149,21 @@ export function validate(state: MatchState, input: unknown) {
   return outcome.ok ? { ok: true as const } : outcome;
 }
 export const canApply = validate;
+
+export function historyTargets(state: MatchState) {
+  const inactive = new Set<string>(),
+    redo: string[] = [];
+  for (const e of state.events) {
+    if (e.type === 'UNDO') {
+      inactive.add(e.payload.targetEventId);
+      redo.push(e.payload.targetEventId);
+    } else if (e.type === 'REDO') {
+      inactive.delete(e.payload.targetEventId);
+      redo.pop();
+    } else redo.length = 0;
+  }
+  return {
+    undo: state.events.findLast((e) => undoable.has(e.type) && !inactive.has(e.id))?.id,
+    redo: redo.at(-1),
+  };
+}

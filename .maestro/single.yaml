@@ -1,0 +1,13 @@
+appId: app.pitchpro.mobile
+---
+- runFlow:
+    file: setup.yaml
+    env:
+      FORMAT: 'Single batting'
+      OVERS: '2'
+- tapOn: '6'
+- assertVisible: '6/0 .*'
+- tapOn: 'Home'
+- tapOn: 'Resume · Team A vs Team B'
+- assertVisible: '6/0 .*'
+- tapOn: 'Home'

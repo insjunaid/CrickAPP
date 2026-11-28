@@ -1,0 +1,60 @@
+appId: app.pitchpro.mobile
+---
+- runFlow:
+    file: setup.yaml
+    env:
+      FORMAT: 'Quick match'
+      OVERS: '2'
+- tapOn: 'WD'
+- tapOn: 'OUT'
+- tapOn: 'STUMPED'
+- tapOn: 'Kiran'
+- tapOn: 'Record wicket'
+- assertVisible: '1/1 .*'
+- tapOn: 'Undo'
+- assertVisible: '0/0 .*'
+- tapOn: 'Redo'
+- assertVisible: '1/1 .*'
+- tapOn: 'Undo'
+- tapOn: '1'
+- repeat:
+    times: 5
+    commands:
+      - tapOn: '0'
+- tapOn: 'Kiran · 1.0'
+- tapOn: 'Undo'
+- assertVisible: 'Next bowler'
+- tapOn: 'Undo'
+- assertVisible: '1/0 .*'
+- tapOn: 'Redo'
+- tapOn: 'Kiran · 1.0'
+- tapOn: 'More'
+- tapOn: 'Edit ball'
+- scrollUntilVisible:
+    element: '.*to Ravi, 1'
+    direction: DOWN
+    timeout: 30000
+- tapOn: '.*to Ravi, 1'
+- tapOn: '3'
+- assertVisible: '3/0 .*'
+- repeat:
+    times: 6
+    commands:
+      - tapOn: '0'
+- scrollUntilVisible:
+    element: 'Start innings'
+    direction: DOWN
+    timeout: 30000
+- tapOn: 'Start innings'
+- repeat:
+    times: 6
+    commands:
+      - tapOn: '0'
+- tapOn: 'Ravi · 1.0'
+- repeat:
+    times: 5
+    commands:
+      - tapOn: '0'
+- tapOn: '4'
+- assertVisible: 'Team B won by .*'
+- tapOn: 'Home'

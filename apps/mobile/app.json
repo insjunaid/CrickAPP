@@ -1,6 +1,7 @@
 {
   "expo": {
     "name": "PitchPro",
+    "orientation": "portrait",
     "slug": "pitchpro",
     "version": "0.1.0",
     "platforms": ["android", "ios"],

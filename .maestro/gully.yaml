@@ -1,0 +1,27 @@
+appId: app.pitchpro.mobile
+---
+- runFlow:
+    file: setup.yaml
+    env:
+      FORMAT: 'Quick match'
+      OVERS: '6'
+- repeat:
+    times: 6
+    commands:
+      - tapOn: '0'
+- repeat:
+    times: 5
+    commands:
+      - tapOn: 'Kiran · .*'
+      - repeat:
+          times: 6
+          commands:
+            - tapOn: '0'
+- assertVisible: 'Innings break'
+- scrollUntilVisible:
+    element: 'Start innings'
+    direction: DOWN
+    timeout: 30000
+- tapOn: 'Start innings'
+- tapOn: '1'
+- assertVisible: 'Team B won by .*'

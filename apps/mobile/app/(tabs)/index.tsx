@@ -1,3 +1,7 @@
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { Chip } from '../../src/components/Controls';
+import { useLocal } from '../../src/db/client';
 import { BackupReminder } from '../../src/components/BackupReminder';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -13,6 +17,19 @@ export default function Home() {
     theme: { colors, targets },
     setTheme,
   } = useTheme();
+  const { repo } = useLocal();
+  const [matches, setMatches] = useState<
+    { id: string; title: string; completed_at: number | null }[]
+  >([]);
+  useFocusEffect(
+    useCallback(() => {
+      setMatches(
+        repo.db.all(
+          'select id,title,completed_at from matches where deleted_at is null order by updated_at desc',
+        ),
+      );
+    }, [repo]),
+  );
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: colors.bg }]}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -29,7 +46,17 @@ export default function Home() {
         <View
           style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
         >
-          <Text style={[styles.empty, { color: colors.textMuted }]}>{en.emptyMatches}</Text>
+          {!matches.length && (
+            <Text style={[styles.empty, { color: colors.textMuted }]}>{en.emptyMatches}</Text>
+          )}
+          {matches.map((m) => (
+            <Chip
+              key={m.id}
+              label={(m.completed_at ? 'Result · ' : 'Resume · ') + m.title}
+              onPress={() => router.push({ pathname: '/live', params: { id: m.id } })}
+            />
+          ))}
+          <Chip label="Start match" onPress={() => router.push('/setup')} />
         </View>
         <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>
           {en.appearance}

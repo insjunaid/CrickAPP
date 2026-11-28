@@ -1,0 +1,4 @@
+appId: app.pitchpro.mobile
+---
+- tapOn: 'Home.*'
+- assertVisible: 'Start match'
