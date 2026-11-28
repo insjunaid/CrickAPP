@@ -5,23 +5,48 @@ appId: app.pitchpro.mobile
     env:
       FORMAT: 'Quick match'
       OVERS: '6'
+- tapOn:
+    id: 'score-run-4'
 - repeat:
-    times: 6
+    times: 5
     commands:
-      - tapOn: '0'
+      - tapOn:
+          id: 'score-run-0'
 - repeat:
     times: 5
     commands:
       - tapOn: 'Kiran · .*'
+      - tapOn:
+          id: 'score-run-4'
       - repeat:
-          times: 6
+          times: 5
           commands:
-            - tapOn: '0'
+            - tapOn:
+                id: 'score-run-0'
+- assertVisible: '24/0 .*'
 - assertVisible: 'Innings break'
 - scrollUntilVisible:
     element: 'Start innings'
     direction: DOWN
     timeout: 30000
 - tapOn: 'Start innings'
-- tapOn: '1'
-- assertVisible: 'Team B won by .*'
+- tapOn:
+    id: 'score-run-2'
+- repeat:
+    times: 5
+    commands:
+      - tapOn:
+          id: 'score-run-0'
+- repeat:
+    times: 5
+    commands:
+      - tapOn: 'Ravi · .*'
+      - tapOn:
+          id: 'score-run-2'
+      - repeat:
+          times: 5
+          commands:
+            - tapOn:
+                id: 'score-run-0'
+- assertVisible: '12/0 .*'
+- assertVisible: 'Team A won by 12 runs'

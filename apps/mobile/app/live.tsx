@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as Haptics from 'expo-haptics';
-import { Alert, ScrollView, View } from 'react-native';
+import { Alert, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useKeepAwake } from 'expo-keep-awake';
@@ -27,6 +27,7 @@ import {
 import { useLocal } from '../src/db/client';
 import { loadMatch, appendCommands, type Command } from '../src/db/matches';
 import { useTheme } from '../src/theme/ThemeProvider';
+import { RulesEditor } from '../src/components/RulesEditor';
 import { Openers } from '../src/components/Openers';
 import { Chip, Field, Label, Page, Row, Sheet } from '../src/components/Controls';
 import { ScoreHeader, BallButton } from '../src/components/Scoring';
@@ -80,6 +81,8 @@ function Live({ initial }: { initial: MatchState }) {
     [out, wicket] = useState(''),
     [end, setEnd] = useState<'STRIKER' | 'NON_STRIKER'>('STRIKER'),
     [editing, edit] = useState('');
+  const [rulesDraft, setRulesDraft] = useState(initial.match.config.rules),
+    [targetDraft, setTargetDraft] = useState('');
   const [toast, notify] = useState('');
   useEffect(() => {
     if (toast) {
@@ -105,6 +108,8 @@ function Live({ initial }: { initial: MatchState }) {
   );
   const outcome = resultText(state, names),
     note = commentary(state, names);
+  const honors = outcome ? awards(state) : null;
+  const potm = honors?.breakdown.find((p) => p.id === honors.winners.POTM);
   function commit(...cmds: Command[]) {
     try {
       const next = appendCommands(repo, latest.current, cmds);
@@ -227,7 +232,9 @@ function Live({ initial }: { initial: MatchState }) {
           names[b.playerId] +
           ' · ' +
           (card?.bowling.find((x) => x.id === b.playerId)?.overs ?? '0.0') +
-          (b.reason ? ' · ' + b.reason : '')
+          (b.reason || b.warning
+            ? ' · ' + (b.reason ?? b.warning)!.toLowerCase().replaceAll('_', ' ')
+            : '')
         }
         disabled={!b.eligible}
         onPress={() =>
@@ -260,7 +267,15 @@ function Live({ initial }: { initial: MatchState }) {
         {outcome && (
           <>
             <Label title>{outcome}</Label>
-            <Label>Player of the match · {names[awards(state).winners.POTM ?? ''] ?? '—'}</Label>
+            {potm && (
+              <View style={{ padding: 16, backgroundColor: colors.surface, borderRadius: 16 }}>
+                <Label muted>Player of the match</Label>
+                <Label title>{names[potm.id]}</Label>
+                <Label>
+                  {potm.runs} runs · {potm.wickets} wickets · {potm.points.toFixed(1)} points
+                </Label>
+              </View>
+            )}
             <Chip label="Scorecard" onPress={() => open('Scorecard')} />
             <Chip
               label="Rematch"
@@ -320,14 +335,27 @@ function Live({ initial }: { initial: MatchState }) {
         )}
         {active && i && (
           <>
+            {m.config.rules.trialBall && !i.deliveries.length && (
+              <Label>Trial ball · Start recording after the practice delivery.</Label>
+            )}
             {crease.map((id) => {
               const b = card?.batting.find((x) => x.id === id);
               return (
-                <Label key={id}>
-                  {names[id]}
-                  {id === i.striker ? ' *' : ''} {b?.runs} ({b?.balls}) · 4s {b?.fours} · 6s{' '}
-                  {b?.sixes}
-                </Label>
+                <Pressable
+                  key={id}
+                  accessibilityRole="button"
+                  disabled={!i.nonStriker}
+                  accessibilityLabel={'Swap strike · ' + names[id]}
+                  onPress={() =>
+                    commit({ type: 'SET_STRIKER', payload: { strikerId: i.nonStriker! } })
+                  }
+                >
+                  <Label>
+                    {names[id]}
+                    {id === i.striker ? ' *' : ''} {b?.runs} ({b?.balls}) · 4s {b?.fours} · 6s{' '}
+                    {b?.sixes}
+                  </Label>
+                </Pressable>
               );
             })}
             <Label>
@@ -346,6 +374,7 @@ function Live({ initial }: { initial: MatchState }) {
                     <Chip
                       key={d.id}
                       label={d.label === '0' ? '•' : d.label}
+                      onLongPress={() => chooseEdit(d.id)}
                       onPress={() => chooseEdit(d.id)}
                       accessibilityLabel={'Edit ball ' + d.over + '.' + d.ball}
                     />
@@ -412,7 +441,12 @@ function Live({ initial }: { initial: MatchState }) {
             )}
           </>
         )}
-        {!!toast && <Label muted>{toast}</Label>}
+        {!!toast && (
+          <Row>
+            <Label muted>{toast}</Label>
+            <Chip label="Undo delivery" onPress={undo} />
+          </Row>
+        )}
       </ScrollView>
       <Sheet title={sheet} visible={!!sheet} onClose={close}>
         {!!err && <Label>{err}</Label>}
@@ -450,6 +484,8 @@ function Live({ initial }: { initial: MatchState }) {
                 label={v}
                 onPress={() => {
                   amount(String(m.config.oversPerInnings));
+                  setTargetDraft('');
+                  setRulesDraft(m.config.rules);
                   open(v);
                 }}
               />
@@ -650,11 +686,38 @@ function Live({ initial }: { initial: MatchState }) {
         {sheet === 'Match settings' && (
           <>
             <Field label="Overs per innings" value={qty} onChange={amount} />
+            {i?.target != null && (
+              <Field
+                label="Revised target (optional)"
+                value={targetDraft}
+                onChange={setTargetDraft}
+              />
+            )}
+            <RulesEditor rules={rulesDraft} change={setRulesDraft} />
             <Chip
-              label="Save overs"
-              onPress={() =>
-                commit({ type: 'CHANGE_OVERS', payload: { oversPerInnings: Number(qty) } })
-              }
+              label="Save settings"
+              onPress={() => {
+                const commands: Command[] = [];
+                const patch = Object.fromEntries(
+                  Object.entries(rulesDraft).filter(
+                    ([k, v]) =>
+                      JSON.stringify(m.config.rules[k as keyof typeof rulesDraft]) !==
+                      JSON.stringify(v),
+                  ),
+                );
+                if (Object.keys(patch).length)
+                  commands.push({ type: 'RULES_CHANGED', payload: { patch } });
+                if (Number(qty) !== m.config.oversPerInnings || targetDraft.trim())
+                  commands.push({
+                    type: 'CHANGE_OVERS',
+                    payload: {
+                      oversPerInnings: Number(qty),
+                      ...(targetDraft.trim() ? { revisedTarget: Number(targetDraft) } : {}),
+                    },
+                  });
+                if (commands.length) commit(...commands);
+                else close();
+              }}
             />
           </>
         )}

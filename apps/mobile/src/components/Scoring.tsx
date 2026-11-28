@@ -60,6 +60,7 @@ export function BallButton({
   } = useTheme();
   return (
     <Pressable
+      testID={'score-run-' + label}
       accessibilityRole="button"
       accessibilityLabel={label}
       disabled={disabled}

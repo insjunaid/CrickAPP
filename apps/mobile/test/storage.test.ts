@@ -279,4 +279,34 @@ it('commits the six-over ledger through scoring commands and resumes from disk',
   expect(result(state)).toMatchObject(fixture.expectedResult);
   expect(local.db.all('select * from match_events')).toHaveLength(fixture.events.length);
   expect(local.db.all('select * from team_match_results')).toHaveLength(2);
+  const last = state.events.at(-1);
+  if (last?.type !== 'BALL') throw Error('Expected a final delivery');
+  const reopen = { type: 'REOPEN_MATCH' as const, payload: {} };
+  expect(() =>
+    appendCommands(local.repo, state, [
+      reopen,
+      {
+        type: 'EDIT_EVENT',
+        payload: { targetEventId: last.id, newPayload: { ...last.payload, batRuns: -1 } },
+      },
+    ]),
+  ).toThrow();
+  expect(loadMatch(local.repo, cfg.matchId).events).toEqual(state.events);
+  const corrected = appendCommands(local.repo, state, [
+    reopen,
+    {
+      type: 'EDIT_EVENT',
+      payload: {
+        targetEventId: last.id,
+        newPayload: { ...last.payload, batRuns: 4, isBoundary: true },
+      },
+    },
+  ]);
+  expect(result(corrected)).toMatchObject({ kind: 'RUNS', margin: 8 });
+  expect(result(loadMatch(local.repo, cfg.matchId))).toEqual(result(corrected));
+  expect(
+    local.db
+      .all<{ result_json: string }>('select result_json from team_match_results')
+      .map((r) => JSON.parse(r.result_json).margin),
+  ).toEqual([8, 8]);
 });

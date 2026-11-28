@@ -16,11 +16,13 @@ appId: app.pitchpro.mobile
 - tapOn: 'Redo'
 - assertVisible: '1/1 .*'
 - tapOn: 'Undo'
-- tapOn: '1'
+- tapOn:
+    id: 'score-run-1'
 - repeat:
     times: 5
     commands:
-      - tapOn: '0'
+      - tapOn:
+          id: 'score-run-0'
 - tapOn: 'Kiran · 1.0'
 - tapOn: 'Undo'
 - assertVisible: 'Next bowler'
@@ -35,12 +37,14 @@ appId: app.pitchpro.mobile
     direction: DOWN
     timeout: 30000
 - tapOn: '.*to Ravi, 1'
-- tapOn: '3'
+- tapOn:
+    id: 'score-run-3'
 - assertVisible: '3/0 .*'
 - repeat:
     times: 6
     commands:
-      - tapOn: '0'
+      - tapOn:
+          id: 'score-run-0'
 - scrollUntilVisible:
     element: 'Start innings'
     direction: DOWN
@@ -49,12 +53,15 @@ appId: app.pitchpro.mobile
 - repeat:
     times: 6
     commands:
-      - tapOn: '0'
+      - tapOn:
+          id: 'score-run-0'
 - tapOn: 'Ravi · 1.0'
 - repeat:
     times: 5
     commands:
-      - tapOn: '0'
-- tapOn: '4'
+      - tapOn:
+          id: 'score-run-0'
+- tapOn:
+    id: 'score-run-4'
 - assertVisible: 'Team B won by .*'
 - tapOn: 'Home'

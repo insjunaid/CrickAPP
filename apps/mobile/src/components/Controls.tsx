@@ -30,12 +30,14 @@ export function Chip({
   label,
   onPress,
   accessibilityLabel,
+  onLongPress,
   selected = false,
   disabled = false,
 }: {
   label: string;
   onPress: () => void;
   accessibilityLabel?: string;
+  onLongPress?: () => void;
   selected?: boolean;
   disabled?: boolean;
 }) {
@@ -50,6 +52,7 @@ export function Chip({
       accessibilityState={{ selected, disabled }}
       disabled={disabled}
       onPress={onPress}
+      onLongPress={onLongPress}
       style={({ pressed }) => ({
         justifyContent: 'center',
         alignItems: 'center',

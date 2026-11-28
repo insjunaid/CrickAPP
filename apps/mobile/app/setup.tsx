@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import Animated, { FlipInXDown } from 'react-native-reanimated';
 import { GULLY, BOX_CRICKET, ICC_STANDARD, fresh } from 'engine';
-import { configSchema, rulesSchema, type MatchConfig, type MatchRules } from 'shared';
+import { configSchema, type MatchConfig, type MatchRules } from 'shared';
 import { Page, Label, Row, Chip, Field, Sheet } from '../src/components/Controls';
-import { CustomDismissals } from '../src/components/CustomDismissals';
+import { RulesEditor } from '../src/components/RulesEditor';
 import { Openers } from '../src/components/Openers';
 import { useLocal } from '../src/db/client';
 import { startMatch, loadMatch } from '../src/db/matches';
@@ -34,11 +34,25 @@ export default function Setup() {
       previous?.teams.map((t) => t.squad.map((p) => p.playerId)) ?? [[], []],
     ),
     [side, setSide] = useState(0),
+    [rolePlayer, showRolePlayer] = useState(''),
     [input, setInput] = useState('');
-  const [roles, setRoles] = useState<Record<string, string[]>>({}),
+  const [roles, setRoles] = useState<Record<string, string[]>>(() =>
+      Object.fromEntries(
+        (previous?.teams ?? []).flatMap((t) =>
+          t.squad.map((p) => [
+            t.teamId + p.playerId,
+            [
+              ...(p.isCaptain ? ['C'] : []),
+              ...(p.isViceCaptain ? ['VC'] : []),
+              ...(p.isKeeper ? ['WK'] : []),
+            ],
+          ]),
+        ),
+      ),
+    ),
     [commonFlags, flags] = useState<
       Record<string, { batsForBoth: boolean; bowlsForBoth: boolean; homeTeamId: string }>
-    >({});
+    >(() => Object.fromEntries((previous?.commonPlayers ?? []).map((p) => [p.playerId, p])));
   const [rules, setRules] = useState<MatchRules>(previous?.rules ?? GULLY),
     [edit, setEdit] = useState(false),
     [overs, setOvers] = useState(String(previous?.oversPerInnings ?? 6));
@@ -215,6 +229,10 @@ export default function Setup() {
               <Row key={p.id}>
                 <Chip
                   label={p.name}
+                  onLongPress={() => {
+                    if (!selected) selectSquad([...squads[side]!, p.id]);
+                    showRolePlayer(k);
+                  }}
                   selected={selected}
                   onPress={() =>
                     selectSquad(
@@ -224,7 +242,15 @@ export default function Setup() {
                     )
                   }
                 />
+                {selected && (
+                  <Chip
+                    label={r.join(' · ') || 'Roles'}
+                    accessibilityLabel={'Roles for ' + p.name}
+                    onPress={() => showRolePlayer(rolePlayer === k ? '' : k)}
+                  />
+                )}
                 {selected &&
+                  rolePlayer === k &&
                   ['C', 'VC', 'WK'].map((role) => (
                     <Chip
                       key={role}
@@ -303,43 +329,7 @@ export default function Setup() {
             <Chip label="Edit rules" onPress={() => setEdit(true)} />
           </Row>
           <Sheet title="Match rules" visible={edit} onClose={() => setEdit(false)}>
-            {Object.entries(rules).map(([key, value]) => {
-              const label = key.replace(/([A-Z])/g, ' $1');
-              if (typeof value === 'boolean')
-                return (
-                  <Chip
-                    key={key}
-                    label={label}
-                    selected={value}
-                    onPress={() => setRules({ ...rules, [key]: !value })}
-                  />
-                );
-              if (typeof value === 'number' || value === null)
-                return (
-                  <Field
-                    key={key}
-                    label={label}
-                    value={value?.toString() ?? ''}
-                    onChange={(v) => setRules({ ...rules, [key]: v === '' ? null : Number(v) })}
-                  />
-                );
-              return null;
-            })}
-            <CustomDismissals
-              rules={rules.customDismissals}
-              change={(customDismissals) => setRules({ ...rules, customDismissals })}
-            />
-            <Label>Tie breaker</Label>
-            <Row>
-              {rulesSchema.shape.tieBreaker.options.map((v) => (
-                <Chip
-                  key={v}
-                  label={v}
-                  selected={rules.tieBreaker === v}
-                  onPress={() => setRules({ ...rules, tieBreaker: v })}
-                />
-              ))}
-            </Row>
+            <RulesEditor rules={rules} change={setRules} />
           </Sheet>
         </>
       )}

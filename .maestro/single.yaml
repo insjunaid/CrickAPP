@@ -5,5 +5,6 @@ appId: app.pitchpro.mobile
     env:
       FORMAT: 'Single batting'
       OVERS: '2'
-- tapOn: '6'
+- tapOn:
+    id: 'score-run-6'
 - assertVisible: '6/0 .*'
