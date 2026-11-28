@@ -40,6 +40,8 @@ control("Edit Ravi")
 control("Edit Adan")
 Path("android-evidence/squad.png").write_bytes(adb("exec-out","screencap","-p"))
 adb("shell","am","force-stop","app.pitchpro.mobile")
+# Re-establish the dev-client transport before launching the stopped process.
+subprocess.run(["bash", ".github/scripts/metro-ready.sh"], check=True)
 adb("shell","am","start","-W","-a","android.intent.action.VIEW","-d","'pitchpro://expo-development-client/?url=http%3A%2F%2F127.0.0.1%3A8081&__expo_disable_onboarding=1&__expo_disable_fab=1&__expo_disable_auto_launch=1'","app.pitchpro.mobile")
 tap("Squad")
 control("Edit Ravi")
