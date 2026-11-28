@@ -101,6 +101,7 @@ export class SquadRepository {
     );
   }
   members(id: string) {
+    const active = new Set(this.listPlayers().map((p) => p.id));
     const aliases = aliasMap(this.db);
     return [
       ...new Set(
@@ -109,7 +110,8 @@ export class SquadRepository {
             'select player_id from team_players where team_id=? and deleted_at is null',
             id,
           )
-          .map((r) => aliases.get(r.player_id) ?? r.player_id),
+          .map((r) => aliases.get(r.player_id) ?? r.player_id)
+          .filter((id) => active.has(id)),
       ),
     ];
   }

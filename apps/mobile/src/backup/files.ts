@@ -17,17 +17,19 @@ export function copies() {
         .sort((a, b) => b.name.localeCompare(a.name))
     : [];
 }
-export const readBackup = async (uri: string) => decode(await new File(uri).bytes(), digest);
+export const readBackup = async (uri: string) =>
+  decode(await new File(uri).bytes(), digest, Constants.expoConfig?.version ?? '0.1.0');
 async function write(repo: SquadRepository, dir: Directory, name: string) {
   const now = Date.now(),
     bytes = await encode(
       snapshot(repo.db, repo.device, Constants.expoConfig?.version ?? '0.1.0', now),
       digest,
     );
-  dir.create({ intermediates: true, idempotent: true });
+
   const temp = new File(dir, repo.newId() + '.partial'),
     final = new File(dir, name);
   try {
+    dir.create({ intermediates: true, idempotent: true });
     temp.create();
     temp.write(bytes);
     temp.move(final);
@@ -39,7 +41,13 @@ async function write(repo: SquadRepository, dir: Directory, name: string) {
 }
 export async function shareBackup(repo: SquadRepository) {
   if (!(await Sharing.isAvailableAsync())) throw Error('Sharing is unavailable on this device.');
-  const dir = new Directory(Paths.cache, 'exports', repo.newId());
+  const exports = new Directory(Paths.cache, 'exports');
+  if (exports.exists)
+    for (const old of exports.list()) {
+      const stamp = Number(old.name.split('_')[0]);
+      if (old instanceof Directory && stamp > 0 && Date.now() - stamp > day) old.delete();
+    }
+  const dir = new Directory(exports, Date.now() + '_' + repo.newId());
   try {
     const file = await write(
       repo,
@@ -51,8 +59,9 @@ export async function shareBackup(repo: SquadRepository) {
       UTI: 'app.pitchpro.backup',
     });
     setSetting(repo.db, 'lastExport', String(Date.now()));
-  } finally {
+  } catch (error) {
     if (dir.exists) dir.delete();
+    throw error;
   }
 }
 let pending: Promise<void> | undefined;
@@ -70,6 +79,7 @@ export function autoBackup(repo: SquadRepository) {
     await write(repo, folder(), new Date().toISOString().replaceAll(':', '-') + '.pitchpro');
     for (const old of copies().slice(5)) old.delete();
     setSetting(repo.db, 'lastAuto', String(Date.now()));
+    repo.db.run("delete from settings where key='backupError'");
   })().finally(() => {
     pending = undefined;
   });

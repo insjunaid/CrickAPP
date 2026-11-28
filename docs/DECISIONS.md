@@ -20,3 +20,4 @@
 | 2026-11-27 | Keep the original match configuration and event IDs when merging players. Resolve aliases for roster display and rebuild performance rows transactionally. | Historical scorecards remain reproducible, and undo restores the separate career records. |
 | 2026-11-27 | Back up the source tables in a SHA-256 checked ZIP, including avatar image data. Exclude derived caches and device-local settings. | An offline restore can rebuild stats and show photos on another device while retaining its own device identity. |
 | 2026-11-27 | Check for a rolling backup after local writes and on foreground, with one successful copy per 24 hours and five retained copies. | Guest squads are protected before a first match is completed, and match completion uses the same backup schedule. |
+| 2026-11-28 | Retain a shared export in the app cache until a later export cleans copies older than 24 hours. | Android recipients can open the file after the system share sheet closes. |

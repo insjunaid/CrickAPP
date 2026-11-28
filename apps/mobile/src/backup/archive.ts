@@ -84,7 +84,11 @@ function verifyRows(data: Backup) {
     }
   }
 }
-export async function decode(bytes: Uint8Array, digest: Digest): Promise<Backup> {
+export async function decode(
+  bytes: Uint8Array,
+  digest: Digest,
+  installedVersion?: string,
+): Promise<Backup> {
   let json: string, checksum: string;
   try {
     const archive = unzipSync(bytes, {
@@ -100,6 +104,16 @@ export async function decode(bytes: Uint8Array, digest: Digest): Promise<Backup>
   const { schemaVersion } = z.object({ schemaVersion: z.int() }).parse(raw);
   if (schemaVersion > 2) throw Error('Update the app to restore this backup.');
   const data = schema.parse(raw);
+  if (installedVersion) {
+    const parts = (v: string) => v.split('.').map((n) => Number.parseInt(n, 10));
+    const source = parts(data.appVersion),
+      local = parts(installedVersion);
+    for (let i = 0; i < 3; i++) {
+      const diff = (source[i] ?? 0) - (local[i] ?? 0);
+      if (diff > 0) throw Error('Update the app to restore this backup.');
+      if (diff < 0) break;
+    }
+  }
   if (data.schemaVersion === 1) {
     for (const row of data.tables.players ?? []) row.nickname ??= null;
     data.schemaVersion = 2;

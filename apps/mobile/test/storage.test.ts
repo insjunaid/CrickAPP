@@ -186,3 +186,30 @@ it('a replace with a conflicting event rolls back local records and caches', () 
   expect(() => restore(db, backup, 'Replace', 'REPLACE')).toThrow();
   expect(db.all('select * from performances')).toEqual(before);
 });
+it('archived players leave roster pickers and archived teams can be restored', () => {
+  const { repo } = open(),
+    [a, b] = repo.quickAdd('Ravi,Adan');
+  const team = repo.saveTeam({ name: 'Lions', short_name: 'LIO', color: '#123456' }, [a!, b!]);
+  repo.archive('players', a!);
+  expect(repo.members(team)).toEqual([b]);
+  repo.archive('players', a!, true);
+  expect(repo.members(team)).toContain(a);
+  repo.archive('teams', team);
+  expect(repo.listTeams()).toEqual([]);
+  repo.archive('teams', team, true);
+  expect(repo.listTeams()).toHaveLength(1);
+});
+it('EC-076 reopening a migrated database preserves the event log and replayable scores', () => {
+  const { db, repo } = seeded(),
+    before = snapshot(db, repo.device, '0.1.0', 1),
+    figures = db.all('select * from performances');
+  migrate(db);
+  rebuild(db);
+  expect(snapshot(db, repo.device, '0.1.0', 1)).toEqual(before);
+  expect(db.all('select * from performances')).toEqual(figures);
+});
+it('a backup from a newer app prompts for an update before restoring', async () => {
+  const { db, repo } = open();
+  const bytes = await encode(snapshot(db, repo.device, '0.2.0', 1), digest);
+  await expect(decode(bytes, digest, '0.1.0')).rejects.toThrow('Update the app');
+});

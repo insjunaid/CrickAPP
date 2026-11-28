@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react';
+import { ActivityIndicator } from 'react-native';
+import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { settings } from '../../src/db/schema';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Picker from 'expo-document-picker';
 import { Page, Label, Chip, Field, Row, Segmented, Toast } from '../../src/components/Controls';
@@ -7,7 +10,7 @@ import { setting } from '../../src/db/storage';
 import { readBackup, shareBackup, copies } from '../../src/backup/files';
 import { restore, type Backup } from '../../src/backup/archive';
 export default function BackupScreen() {
-  const { repo } = useLocal(),
+  const { repo, orm } = useLocal(),
     router = useRouter(),
     { file } = useLocalSearchParams<{ file?: string }>();
   const [preview, setPreview] = useState<Backup | null>(null),
@@ -38,7 +41,9 @@ export default function BackupScreen() {
       router.setParams({ file: '' });
     }
   }, [file, router]);
+  useLiveQuery(orm.select().from(settings));
   const latest = setting(repo.db, 'lastExport');
+  const copyError = setting(repo.db, 'backupError');
   return (
     <Page>
       <Label title>Backup</Label>
@@ -116,7 +121,10 @@ export default function BackupScreen() {
           onPress={() => void work(() => inspect(f.uri))}
         />
       ))}
-      {busy && <Label>Working…</Label>}
+      {copyError && <Toast message={'Automatic backup: ' + copyError} />}
+      {busy && (
+        <ActivityIndicator accessibilityRole="progressbar" accessibilityLabel="Processing backup" />
+      )}
       {message && <Toast message={message} />}
     </Page>
   );
