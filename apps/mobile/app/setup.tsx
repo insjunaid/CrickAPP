@@ -4,6 +4,7 @@ import Animated, { FlipInXDown } from 'react-native-reanimated';
 import { GULLY, BOX_CRICKET, ICC_STANDARD, fresh } from 'engine';
 import { configSchema, rulesSchema, type MatchConfig, type MatchRules } from 'shared';
 import { Page, Label, Row, Chip, Field, Sheet } from '../src/components/Controls';
+import { CustomDismissals } from '../src/components/CustomDismissals';
 import { Openers } from '../src/components/Openers';
 import { useLocal } from '../src/db/client';
 import { startMatch, loadMatch } from '../src/db/matches';
@@ -290,6 +291,10 @@ export default function Setup() {
                 );
               return null;
             })}
+            <CustomDismissals
+              rules={rules.customDismissals}
+              change={(customDismissals) => setRules({ ...rules, customDismissals })}
+            />
             <Label>Tie breaker</Label>
             <Row>
               {rulesSchema.shape.tieBreaker.options.map((v) => (

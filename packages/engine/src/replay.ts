@@ -163,7 +163,7 @@ export function historyTargets(state: MatchState) {
     } else redo.length = 0;
   }
   return {
-    undo: state.events.findLast((e) => undoable.has(e.type) && !inactive.has(e.id))?.id,
+    undo: [...state.events].reverse().find((e) => undoable.has(e.type) && !inactive.has(e.id))?.id,
     redo: redo.at(-1),
   };
 }

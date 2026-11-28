@@ -21,3 +21,7 @@
 | 2026-11-27 | Back up the source tables in a SHA-256 checked ZIP, including avatar image data. Exclude derived caches and device-local settings. | An offline restore can rebuild stats and show photos on another device while retaining its own device identity. |
 | 2026-11-27 | Check for a rolling backup after local writes and on foreground, with one successful copy per 24 hours and five retained copies. | Guest squads are protected before a first match is completed, and match completion uses the same backup schedule. |
 | 2026-11-28 | Retain a shared export in the app cache until a later export cleans copies older than 24 hours. | Android recipients can open the file after the system share sheet closes. |
+
+
+| 2026-11-29 | Persist match, squad snapshots, toss and opening selection in one SQLite transaction. Validate each subsequent command against the engine and check the expected last event before appending. | A restart restores the committed score and a stale scorer cannot overwrite a later delivery. |
+| 2026-11-29 | Corrections append an edit, with a reopen event in the same transaction for completed matches. | Invalid downstream deliveries roll back the entire correction. |

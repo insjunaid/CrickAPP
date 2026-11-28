@@ -6,6 +6,7 @@ import {
   chooseBatter,
   current,
   dismiss,
+  inningsPlan,
   nextTeam,
   opponent,
   refresh,
@@ -22,7 +23,7 @@ function start(m: Match, p: EventOf<'INNINGS_START'>['payload']) {
   const prev = current(m);
   if (!m.toss || (prev && !prev.end) || p.battingTeamId !== nextTeam(m))
     return failure('INNINGS_ORDER', 'Check toss and batting order');
-  const superOver = m.innings.length >= 2 || m.config.format === 'SUPER_OVER_ONLY';
+  const { superOver, quota, target } = inningsPlan(m);
   if (
     Boolean(p.isSuperOver) !== superOver ||
     (prev && m.innings.length % 2 === 0 && m.config.rules.tieBreaker === 'BOWL_OUT')
@@ -38,7 +39,6 @@ function start(m: Match, p: EventOf<'INNINGS_START'>['payload']) {
     rules.singleBatting !== (p.nonStrikerId === null)
   )
     return failure('OPENERS', 'Choose eligible openers');
-  const chase = m.innings.length % 2 === 1;
   const pen = m.penalties[p.battingTeamId] ?? 0;
   const i: Innings = {
     battingSquad: squad,
@@ -46,7 +46,7 @@ function start(m: Match, p: EventOf<'INNINGS_START'>['payload']) {
     fieldingTeamId,
     superOver,
     bpo: rules.ballsPerOver,
-    quota: (superOver ? 1 : m.config.oversPerInnings) * rules.ballsPerOver,
+    quota,
     maxWickets: 0,
     runs: pen,
     wickets: 0,
@@ -67,7 +67,7 @@ function start(m: Match, p: EventOf<'INNINGS_START'>['payload']) {
     partnerships: [],
     fielding: [],
     newPartnership: true,
-    target: chase ? prev!.runs + 1 : null,
+    target,
     revised: false,
     end: null,
   };

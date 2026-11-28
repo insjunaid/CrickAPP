@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import {
+  historyTargets,
   applyEvent,
   awards,
   commentary,
@@ -188,4 +189,18 @@ it('empty state exposes setup prompts and no scorecard', () => {
       g.event('INNINGS_START', { strikerId: c, nonStrikerId: b, battingTeamId: B, bowlerId: x }),
     ).ok,
   ).toBe(false);
+});
+
+it('offers the latest active action and clears redo when scoring branches', () => {
+  const g = new Game(),
+    first = g.ball(),
+    second = g.ball();
+  expect(historyTargets(g.state)).toEqual({ undo: second, redo: undefined });
+  g.undo(second);
+  expect(historyTargets(g.state)).toEqual({ undo: first, redo: second });
+  g.add('REDO', { targetEventId: second });
+  expect(historyTargets(g.state)).toEqual({ undo: second, redo: undefined });
+  g.undo(second);
+  const third = g.ball({ batRuns: 2 });
+  expect(historyTargets(g.state)).toEqual({ undo: third, redo: undefined });
 });

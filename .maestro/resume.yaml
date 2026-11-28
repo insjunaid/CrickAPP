@@ -1,0 +1,5 @@
+appId: app.pitchpro.mobile
+---
+- tapOn: 'Resume · Team A vs Team B'
+- assertVisible: '6/0 .*'
+- tapOn: 'Home'

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { nextTeam, opponent, roster, type Match } from 'engine';
+import { inningsPlan, nextTeam, opponent, roster, type Match } from 'engine';
 import type { EventOf } from 'shared';
 import { Row, Label, Chip } from './Controls';
 export function Openers({
@@ -65,7 +65,7 @@ export function Openers({
             strikerId: striker,
             nonStrikerId: single ? null : partner,
             bowlerId: bowler!,
-            isSuperOver: match.innings.length >= 2 || match.config.format === 'SUPER_OVER_ONLY',
+            isSuperOver: inningsPlan(match).superOver,
           })
         }
       />

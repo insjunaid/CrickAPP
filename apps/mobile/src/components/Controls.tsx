@@ -29,11 +29,13 @@ export function Label({
 export function Chip({
   label,
   onPress,
+  accessibilityLabel,
   selected = false,
   disabled = false,
 }: {
   label: string;
   onPress: () => void;
+  accessibilityLabel?: string;
   selected?: boolean;
   disabled?: boolean;
 }) {
@@ -44,7 +46,7 @@ export function Chip({
     <Pressable
       accessible
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={accessibilityLabel ?? label}
       accessibilityState={{ selected, disabled }}
       disabled={disabled}
       onPress={onPress}

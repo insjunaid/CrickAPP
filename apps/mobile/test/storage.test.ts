@@ -9,6 +9,8 @@ import { zipSync, strToU8, unzipSync } from 'fflate';
 import { v7 } from 'uuid';
 import { migrate, type Connection } from '../src/db/storage';
 import { SquadRepository } from '../src/db/squad';
+import { startMatch, appendCommands, loadMatch } from '../src/db/matches';
+import { scorecard, result } from 'engine';
 import { rebuild } from '../src/db/cache';
 import { snapshot, encode, decode, restore } from '../src/backup/archive';
 import type { MatchConfig, MatchEvent } from 'shared';
@@ -212,4 +214,69 @@ it('a backup from a newer app prompts for an update before restoring', async () 
   const { db, repo } = open();
   const bytes = await encode(snapshot(db, repo.device, '0.2.0', 1), digest);
   await expect(decode(bytes, digest, '0.1.0')).rejects.toThrow('Update the app');
+});
+
+it('commits the six-over ledger through scoring commands and resumes from disk', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'pitchpro-match-'));
+  clean.push(() => rmSync(dir, { recursive: true, force: true }));
+  const path = join(dir, 'match.db');
+  let local = open(path);
+  const fixture: {
+    config: MatchConfig;
+    events: MatchEvent[];
+    names: Record<string, string>;
+    expectedScorecard: unknown;
+    expectedResult: Record<string, unknown>;
+  } = JSON.parse(
+    readFileSync(
+      new URL('../../../packages/engine/test/fixtures/gully-six-overs.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  const cfg = fixture.config;
+  for (const t of cfg.teams) {
+    local.db.run(
+      'insert into teams(id,name,short_name,color,created_at,updated_at,device_id,version) values(?,?,?,?,1,1,?,1)',
+      t.teamId,
+      fixture.names[t.teamId]!,
+      'TEAM',
+      '#334455',
+      local.repo.device,
+    );
+    for (const p of t.squad)
+      local.db.run(
+        'insert or ignore into players(id,name,avatar_color,created_at,updated_at,device_id,version) values(?,?,?,1,1,?,1)',
+        p.playerId,
+        fixture.names[p.playerId]!,
+        '#334455',
+        local.repo.device,
+      );
+  }
+  const [toss, opening, ...rest] = fixture.events;
+  if (toss?.type !== 'TOSS' || opening?.type !== 'INNINGS_START') throw Error('Invalid ledger');
+  expect(() =>
+    startMatch(local.repo, cfg, 'Final', toss.payload, {
+      ...opening.payload,
+      bowlerId: opening.payload.strikerId,
+    }),
+  ).toThrow();
+  expect(local.db.all('select * from matches')).toEqual([]);
+  let state = startMatch(local.repo, cfg, 'Final', toss.payload, opening.payload);
+  const stale = state;
+  for (const [index, command] of rest.entries()) {
+    state = appendCommands(local.repo, state, [command]);
+    if (index === 13) {
+      expect(() => appendCommands(local.repo, stale, [command])).toThrow('Match changed');
+      local.close();
+      local = open(path);
+      const resumed = loadMatch(local.repo, cfg.matchId);
+      expect(resumed.events).toEqual(state.events);
+      expect(resumed.match).toEqual(state.match);
+      state = resumed;
+    }
+  }
+  expect(scorecard(state)).toEqual(fixture.expectedScorecard);
+  expect(result(state)).toMatchObject(fixture.expectedResult);
+  expect(local.db.all('select * from match_events')).toHaveLength(fixture.events.length);
+  expect(local.db.all('select * from team_match_results')).toHaveLength(2);
 });

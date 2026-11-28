@@ -10,4 +10,4 @@ export * from './analysis';
 export { eligibleBowlers, eligibleFielders } from './innings';
 export { allowedDismissals } from './delivery';
 
-export { available, canReturn, bowlers, roster, nextTeam, opponent } from './innings';
+export { inningsPlan, available, canReturn, bowlers, roster, nextTeam, opponent } from './innings';

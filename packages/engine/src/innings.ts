@@ -149,3 +149,11 @@ export function nextTeam(m: Match) {
   if (i) return m.innings.length % 2 === 0 ? i.teamId : i.fieldingTeamId;
   return m.toss!.decision === 'BAT' ? m.toss!.winnerTeamId : opponent(m, m.toss!.winnerTeamId);
 }
+
+export function inningsPlan(m: Match) {
+  const previous = current(m);
+  const superOver = m.innings.length >= 2 || m.config.format === 'SUPER_OVER_ONLY';
+  const quota = (superOver ? 1 : m.config.oversPerInnings) * m.config.rules.ballsPerOver;
+  const target = previous && m.innings.length % 2 === 1 ? previous.runs + 1 : null;
+  return { superOver, quota, target };
+}

@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useKeepAwake } from 'expo-keep-awake';
 import {
+  inningsPlan,
   available,
   canReturn,
   bowlers,
@@ -131,6 +132,12 @@ function Live({ initial }: { initial: MatchState }) {
     error('');
     edit('');
   }
+  function chooseEdit(id: string) {
+    edit(id);
+    modify('');
+    credit('BAT');
+    open('Replace delivery');
+  }
   function undo() {
     if (history.undo) commit({ type: 'UNDO', payload: { targetEventId: history.undo } });
   }
@@ -256,6 +263,12 @@ function Live({ initial }: { initial: MatchState }) {
         {opener && (
           <>
             <Label title>{i ? 'Innings break' : 'Choose openers'}</Label>
+            {inningsPlan(m).target !== null && (
+              <Label>
+                {names[i!.fieldingTeamId]} need {inningsPlan(m).target} off {inningsPlan(m).quota}{' '}
+                balls
+              </Label>
+            )}
             <Openers
               match={m}
               names={names}
@@ -306,7 +319,23 @@ function Live({ initial }: { initial: MatchState }) {
                 .map((b) => [b.overs, b.maidens, b.runs, b.wickets].join('-'))
                 .join('') || '0.0-0-0-0'}
             </Label>
-            <Label>This over · {s?.thisOver.join('  ') || '—'}</Label>
+            <Row>
+              <Label>This over</Label>
+              {s?.thisOver.length ? (
+                i.deliveries
+                  .slice(-s.thisOver.length)
+                  .map((d) => (
+                    <Chip
+                      key={d.id}
+                      label={d.label === '0' ? '•' : d.label}
+                      onPress={() => chooseEdit(d.id)}
+                      accessibilityLabel={'Edit ball ' + d.over + '.' + d.ball}
+                    />
+                  ))
+              ) : (
+                <Label>—</Label>
+              )}
+            </Row>
             {s?.freeHit && <Label title>FREE HIT</Label>}
             {(prompts.includes('NEED_NEW_BATTER') || prompts.includes('RETURN_RETIRED_OR_END')) && (
               <>
@@ -427,16 +456,7 @@ function Live({ initial }: { initial: MatchState }) {
             .slice()
             .reverse()
             .map((n) => (
-              <Chip
-                key={n.eventId}
-                label={n.text}
-                onPress={() => {
-                  edit(n.eventId);
-                  modify('');
-                  credit('BAT');
-                  open('Replace delivery');
-                }}
-              />
+              <Chip key={n.eventId} label={n.text} onPress={() => chooseEdit(n.eventId)} />
             ))}
         {sheet === 'Replace delivery' && (
           <>
