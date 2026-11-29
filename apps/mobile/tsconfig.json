@@ -1,4 +1,5 @@
 {
   "extends": ["expo/tsconfig.base", "../../tsconfig.base.json"],
+  "compilerOptions":{"customConditions":[]},
   "include": ["app", "src", "expo-env.d.ts", ".expo/types/**/*.ts", "test"]
 }

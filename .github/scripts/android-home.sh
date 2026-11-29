@@ -21,3 +21,10 @@ bash .github/scripts/metro-ready.sh
 adb shell am start -W -a android.intent.action.VIEW -d "'pitchpro://expo-development-client/?url=http%3A%2F%2F127.0.0.1%3A8081&__expo_disable_onboarding=1&__expo_disable_fab=1&__expo_disable_auto_launch=1'" app.pitchpro.mobile
 maestro test --debug-output android-evidence/maestro .maestro/resume.yaml
 maestro test --debug-output android-evidence/maestro .maestro/gully.yaml
+maestro test .maestro/result-home.yaml
+mkdir -p android-evidence/analysis
+for theme in sunlight dark; do
+  if [ "$theme" = dark ]; then maestro test .maestro/dark-home.yaml; fi
+  maestro test -e THEME="$theme" --test-output-dir android-evidence/analysis --debug-output android-evidence/maestro .maestro/analysis.yaml
+done
+adb shell dumpsys gfxinfo app.pitchpro.mobile >android-evidence/analysis/gfxinfo.txt
