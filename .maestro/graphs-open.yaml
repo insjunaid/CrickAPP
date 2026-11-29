@@ -1,0 +1,5 @@
+appId: app.pitchpro.mobile
+---
+- tapOn: 'Result · Team A vs Team B'
+- tapOn: 'Graphs'
+- assertVisible: 'Manhattan'

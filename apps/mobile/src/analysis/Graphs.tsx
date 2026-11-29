@@ -1,4 +1,5 @@
 import { useMemo, useState, useRef } from 'react';
+import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { View } from 'react-native';
 import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
 import {
@@ -45,6 +46,7 @@ export function Graphs({
     [tip, setTip] = useState(''),
     [batter, pick] = useState('');
   const font = useFont(Inter_400Regular, 11);
+  const chartX = useRef<((pixel: number) => number) | undefined>(undefined);
   const press = useRef(0),
     height = 200,
     pad = 12;
@@ -186,7 +188,9 @@ export function Graphs({
             )[0];
             if (nearest) setTip(names[nearest.batter] + ' · ' + nearest.runs + ' runs');
           } else if (points.length) {
-            const target = points[0]!.x + frac * (points.at(-1)!.x - points[0]!.x);
+            const target =
+              chartX.current?.(e.nativeEvent.locationX) ??
+              points[0]!.x + frac * (points.at(-1)!.x - points[0]!.x);
             setTip(
               points.reduce((p, q) => (Math.abs(q.x - target) <= Math.abs(p.x - target) ? q : p))
                 .label,
@@ -194,7 +198,12 @@ export function Graphs({
           }
         }}
       >
-        <View pointerEvents="none" style={{ flex: 1 }}>
+        <Animated.View
+          key={kind + index}
+          entering={FadeIn.duration(180).reduceMotion(ReduceMotion.System)}
+          pointerEvents="none"
+          style={{ flex: 1 }}
+        >
           {kind === 'Worm' ? (
             <Canvas style={{ flex: 1 }}>
               {worms[0] && (
@@ -262,6 +271,9 @@ export function Graphs({
                   lineColor: colors.border,
                   tickCount: { x: Math.min(points.length, 5), y: 4 },
                 }}
+                onScaleChange={(xScale) => {
+                  chartX.current = (pixel) => xScale.invert(pixel);
+                }}
                 data={points}
                 xKey="x"
                 yKeys={['y']}
@@ -298,18 +310,26 @@ export function Graphs({
               </CartesianChart>
             )
           )}
-        </View>
+        </Animated.View>
       </View>
       {kind === 'Worm' ? (
-        <Label>
-          {pair
-            .map(
-              (_, n) =>
-                (n ? 'Blue · ' : 'Primary · ') + names[state.match.innings[pairStart + n]!.teamId],
-            )
-            .join('    ')}{' '}
-          · Runs by legal ball
-        </Label>
+        <>
+          <Row>
+            {pair.map((_, n) => (
+              <Row key={n}>
+                <View
+                  style={{
+                    height: 3,
+                    width: 18,
+                    backgroundColor: n ? colors.four : colors.primary,
+                  }}
+                />
+                <Label>{names[state.match.innings[pairStart + n]!.teamId]}</Label>
+              </Row>
+            ))}
+          </Row>
+          <Label muted>Runs by legal ball</Label>
+        </>
       ) : kind === 'Wagon wheel' ? (
         <Label>
           {shots.length

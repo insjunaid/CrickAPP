@@ -27,5 +27,6 @@ for theme in sunlight dark; do
   if [ "$theme" = dark ]; then maestro test .maestro/dark-home.yaml; fi
   maestro test -e THEME="$theme" --test-output-dir android-evidence/analysis --debug-output android-evidence/maestro .maestro/analysis.yaml
 done
-adb shell dumpsys gfxinfo app.pitchpro.mobile >android-evidence/analysis/gfxinfo.txt
+maestro test .maestro/graphs-open.yaml
+python3 .github/scripts/chart-frames.py
 python3 .github/scripts/check-exports.py
