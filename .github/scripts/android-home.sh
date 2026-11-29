@@ -29,4 +29,5 @@ for theme in sunlight dark; do
 done
 maestro test .maestro/graphs-open.yaml
 python3 .github/scripts/chart-frames.py
-python3 .github/scripts/check-exports.py
+python3 -m pip install --quiet --target "$RUNNER_TEMP/pitchpro-image-check" Pillow
+PYTHONPATH="$RUNNER_TEMP/pitchpro-image-check" python3 .github/scripts/check-exports.py
