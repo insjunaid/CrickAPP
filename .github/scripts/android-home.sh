@@ -33,6 +33,9 @@ adb shell am start -W -a android.intent.action.VIEW -d "'pitchpro://expo-develop
 run_flow .maestro/resume.yaml
 run_flow .maestro/gully.yaml
 adb wait-for-device
+# Release Maestro's instrumentation before uiautomator requests the same service.
+adb shell am force-stop dev.mobile.maestro
+adb shell am force-stop dev.mobile.maestro.test
 adb shell am force-stop app.pitchpro.mobile
 bash .github/scripts/metro-ready.sh
 adb shell am start -W -a android.intent.action.VIEW -d "'pitchpro://expo-development-client/?url=http%3A%2F%2F127.0.0.1%3A8081&__expo_disable_onboarding=1&__expo_disable_fab=1&__expo_disable_auto_launch=1'" app.pitchpro.mobile
