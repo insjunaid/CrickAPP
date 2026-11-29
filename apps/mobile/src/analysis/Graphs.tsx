@@ -1,6 +1,16 @@
 import { useMemo, useState, useRef } from 'react';
 import { View } from 'react-native';
-import { Canvas, Path, Skia, Circle, Line as FieldLine, vec } from '@shopify/react-native-skia';
+import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
+import {
+  useFont,
+  Text as AxisText,
+  Canvas,
+  Path,
+  Skia,
+  Circle,
+  Line as FieldLine,
+  vec,
+} from '@shopify/react-native-skia';
 import { CartesianChart, Bar, Line } from 'victory-native';
 import { analysis, type MatchState } from 'engine';
 import { Row, Chip, Label } from '../components/Controls';
@@ -34,6 +44,7 @@ export function Graphs({
     [width, resize] = useState(280),
     [tip, setTip] = useState(''),
     [batter, pick] = useState('');
+  const font = useFont(Inter_400Regular, 11);
   const press = useRef(0),
     height = 200,
     pad = 12;
@@ -99,7 +110,7 @@ export function Graphs({
           pad + ((width - 2 * pad) * p.balls) / maxBall,
           height - pad - ((height - 2 * pad) * p.runs) / maxRun,
         );
-      return { path: path.detach(), maxBall };
+      return { path: path.detach(), maxBall, maxRun };
     });
   }, [model, pairStart, width]);
   const shots = a.wagon.filter((p) => !batter || p.batter === batter),
@@ -186,6 +197,29 @@ export function Graphs({
         <View pointerEvents="none" style={{ flex: 1 }}>
           {kind === 'Worm' ? (
             <Canvas style={{ flex: 1 }}>
+              {worms[0] && (
+                <>
+                  <FieldLine
+                    p1={vec(pad, height - pad)}
+                    p2={vec(width - pad, height - pad)}
+                    color={colors.border}
+                  />
+                  <AxisText
+                    font={font}
+                    x={pad}
+                    y={pad + 2}
+                    text={String(worms[0].maxRun) + ' runs'}
+                    color={colors.textMuted}
+                  />
+                  <AxisText
+                    font={font}
+                    x={width - 76}
+                    y={height - 1}
+                    text={String(worms[0].maxBall) + ' balls'}
+                    color={colors.textMuted}
+                  />
+                </>
+              )}
               {worms.map((j, n) => (
                 <Path
                   key={n}
@@ -222,6 +256,12 @@ export function Graphs({
           ) : (
             points.length > 0 && (
               <CartesianChart
+                axisOptions={{
+                  font,
+                  labelColor: colors.textMuted,
+                  lineColor: colors.border,
+                  tickCount: { x: Math.min(points.length, 5), y: 4 },
+                }}
                 data={points}
                 xKey="x"
                 yKeys={['y']}
@@ -287,6 +327,15 @@ export function Graphs({
             : 'No deliveries recorded.'}
         </Label>
       )}
+      {kind === 'Wagon wheel' &&
+        a.battingRates
+          .filter((p) => !batter || p.id === batter)
+          .map((p) => (
+            <Label key={p.id}>
+              {names[p.id]} · Dots {p.dotPercent?.toFixed(1) ?? '—'}% · Boundary runs{' '}
+              {p.boundaryPercent?.toFixed(1) ?? '—'}%
+            </Label>
+          ))}
       {!!tip && <Label>{tip}</Label>}
       <Label muted>{names[inn.teamId]} · Tap for details or swipe to change innings</Label>
     </>

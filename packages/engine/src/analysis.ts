@@ -29,6 +29,11 @@ export function analysis(s: MatchState) {
       extras: i.extras,
       partnerships: i.partnerships,
       fow: i.fow,
+      battingRates: i.batting.map((b) => ({
+        id: b.id,
+        dotPercent: rate(b.dots, b.balls, 100),
+        boundaryPercent: rate(4 * b.fours + 6 * b.sixes, b.runs, 100),
+      })),
       wagon: i.deliveries.flatMap((d) =>
         d.payload.shot ? [{ batter: d.striker, runs: d.payload.batRuns, ...d.payload.shot }] : [],
       ),

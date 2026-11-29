@@ -1,5 +1,5 @@
 import { useRef, useState, type ComponentRef } from 'react';
-import { View, Text, useWindowDimensions } from 'react-native';
+import { View, Text, useWindowDimensions, PixelRatio, Platform } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 import { printToFileAsync } from 'expo-print';
 import { isAvailableAsync, shareAsync } from 'expo-sharing';
@@ -20,9 +20,15 @@ export function ShareCard({ report }: { report: Report }) {
     setError('');
     try {
       if (!(await isAvailableAsync())) throw Error('Sharing is unavailable on this device.');
+      const scale = Platform.OS === 'ios' ? PixelRatio.get() : 1;
       const uri = pdf
         ? (await printToFileAsync({ html: scorecardHtml(report) })).uri
-        : await captureRef(ref, { format: 'png', result: 'tmpfile', width: 1080, height: 1350 });
+        : await captureRef(ref, {
+            format: 'png',
+            result: 'tmpfile',
+            width: 1080 / scale,
+            height: 1350 / scale,
+          });
       await shareAsync(uri, {
         mimeType: pdf ? 'application/pdf' : 'image/png',
         UTI: pdf ? 'com.adobe.pdf' : 'public.png',

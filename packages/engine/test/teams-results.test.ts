@@ -305,3 +305,21 @@ it('single-batting format and standalone super-over format enforce their setup',
   expect(g.i).toMatchObject({ superOver: true, quota: 6, maxWickets: 2 });
   expect(applyEvent(g.state, g.event('CHANGE_OVERS', { oversPerInnings: 2 })).ok).toBe(false);
 });
+
+it('awards a particular recorded stand and replays legacy player-only nominations', () => {
+  const g = new Game();
+  g.ball({ batRuns: 2 });
+  g.add('MATCH_END', { kind: 'CONCEDED', winnerTeamId: A });
+  const partnership = { innings: 0, stand: 0 };
+  g.add('AWARD_OVERRIDE', { award: 'BEST_PARTNERSHIP', playerId: a, partnership });
+  expect(awards(g.state).winners.BEST_PARTNERSHIP).toEqual([a, b]);
+  for (const invalid of [
+    { award: 'POTM' as const, playerId: a, partnership },
+    { award: 'BEST_PARTNERSHIP' as const, playerId: x, partnership },
+    { award: 'BEST_PARTNERSHIP' as const, playerId: a, partnership: { innings: 8, stand: 0 } },
+  ]) {
+    expect(() => g.add('AWARD_OVERRIDE', invalid)).toThrow();
+  }
+  g.add('AWARD_OVERRIDE', { award: 'BEST_PARTNERSHIP', playerId: b });
+  expect(awards(g.state).winners.BEST_PARTNERSHIP).toBe(b);
+});
