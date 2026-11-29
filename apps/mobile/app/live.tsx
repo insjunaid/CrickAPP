@@ -25,7 +25,7 @@ import {
   type BallPayload,
 } from 'engine';
 import { useLocal } from '../src/db/client';
-import {setting,setSetting} from '../src/db/storage';
+import { setting, setSetting } from '../src/db/storage';
 import { loadMatch, appendCommands, type Command } from '../src/db/matches';
 import { useTheme } from '../src/theme/ThemeProvider';
 import { RulesEditor } from '../src/components/RulesEditor';
@@ -84,7 +84,8 @@ function Live({ initial }: { initial: MatchState }) {
     [editing, edit] = useState('');
   const [rulesDraft, setRulesDraft] = useState(initial.match.config.rules),
     [targetDraft, setTargetDraft] = useState('');
-  const [captureShots,setCapture]=useState(()=>setting(repo.db,'wagonCapture')==='on'),[fieldSize,setFieldSize]=useState(260);
+  const [captureShots, setCapture] = useState(() => setting(repo.db, 'wagonCapture') === 'on'),
+    [fieldSize, setFieldSize] = useState(260);
   const [toast, notify] = useState('');
   useEffect(() => {
     if (toast) {
@@ -121,7 +122,8 @@ function Live({ initial }: { initial: MatchState }) {
       const command = cmds.at(-1);
       const before = nextPrompts(state),
         after = nextPrompts(next);
-      if(captureShots && command?.type==='BALL'&&command.payload.batRuns>0)open('Shot location');
+      if (captureShots && command?.type === 'BALL' && command.payload.batRuns > 0)
+        open('Shot location');
       else if (after.includes('NEED_NEW_BOWLER') && !before.includes('NEED_NEW_BOWLER'))
         open('Next bowler');
       else open('');
@@ -279,7 +281,32 @@ function Live({ initial }: { initial: MatchState }) {
                 </Label>
               </View>
             )}
-            <Row><Chip label="Full scorecard" onPress={()=>router.push({pathname:'/analysis',params:{id:m.config.matchId,tab:'Scorecard'}})}/><Chip label="Match analysis" onPress={()=>router.push({pathname:'/analysis',params:{id:m.config.matchId}})}/><Chip label="Share result card" onPress={()=>router.push({pathname:'/analysis',params:{id:m.config.matchId,tab:'Share'}})}/></Row>
+            <Row>
+              <Chip
+                label="Full scorecard"
+                onPress={() =>
+                  router.push({
+                    pathname: '/analysis',
+                    params: { id: m.config.matchId, tab: 'Scorecard' },
+                  })
+                }
+              />
+              <Chip
+                label="Match analysis"
+                onPress={() =>
+                  router.push({ pathname: '/analysis', params: { id: m.config.matchId } })
+                }
+              />
+              <Chip
+                label="Share result card"
+                onPress={() =>
+                  router.push({
+                    pathname: '/analysis',
+                    params: { id: m.config.matchId, tab: 'Share' },
+                  })
+                }
+              />
+            </Row>
             <Chip
               label="Rematch"
               onPress={() =>
@@ -468,7 +495,13 @@ function Live({ initial }: { initial: MatchState }) {
         )}
         {sheet === 'More' && (
           <>
-            <Chip label="Match analysis" onPress={()=>{close();router.push({pathname:'/analysis',params:{id:m.config.matchId}});}}/>
+            <Chip
+              label="Match analysis"
+              onPress={() => {
+                close();
+                router.push({ pathname: '/analysis', params: { id: m.config.matchId } });
+              }}
+            />
             {[
               'Scorecard',
               'Edit ball',
@@ -687,12 +720,54 @@ function Live({ initial }: { initial: MatchState }) {
             onPress={() => commit({ type: 'MATCH_END', payload: { kind: 'ABANDONED' } })}
           />
         )}
-        {sheet==='Shot location'&&<><Label>Tap where the ball went</Label><Pressable accessible accessibilityRole="button" accessibilityLabel="Shot location on field" onLayout={e=>setFieldSize(e.nativeEvent.layout.width)} onPress={e=>{
- const delivery=latest.current.match.innings.at(-1)?.deliveries.at(-1);if(!delivery)return;
- const point=(px:number)=>Math.max(0,Math.min(1,px/fieldSize));
- const cmd:Command={type:'EDIT_EVENT',payload:{targetEventId:delivery.id,newPayload:{...delivery.payload,shot:{x:point(e.nativeEvent.locationX),y:point(e.nativeEvent.locationY)}}}};
- if(outcome)commit({type:'REOPEN_MATCH',payload:{}},cmd);else commit(cmd);
- }} style={{width:'90%',aspectRatio:1,alignSelf:'center',borderRadius:999,borderWidth:3,borderColor:colors.primary,backgroundColor:colors.surfaceRaised,alignItems:'center',justifyContent:'center'}}><View pointerEvents="none" style={{width:12,height:42,backgroundColor:colors.textMuted}}/></Pressable><Chip label="Skip location" onPress={close}/></>}
+        {sheet === 'Shot location' && (
+          <>
+            <Label>Tap where the ball went</Label>
+            <Pressable
+              accessible
+              accessibilityRole="button"
+              accessibilityLabel="Shot location on field"
+              onLayout={(e) => setFieldSize(e.nativeEvent.layout.width)}
+              onPress={(e) => {
+                const delivery = latest.current.match.innings.at(-1)?.deliveries.at(-1);
+                if (!delivery) return;
+                const point = (px: number) => Math.max(0, Math.min(1, px / fieldSize));
+                const cmd: Command = {
+                  type: 'EDIT_EVENT',
+                  payload: {
+                    targetEventId: delivery.id,
+                    newPayload: {
+                      ...delivery.payload,
+                      shot: {
+                        x: point(e.nativeEvent.locationX),
+                        y: point(e.nativeEvent.locationY),
+                      },
+                    },
+                  },
+                };
+                if (outcome) commit({ type: 'REOPEN_MATCH', payload: {} }, cmd);
+                else commit(cmd);
+              }}
+              style={{
+                width: '90%',
+                aspectRatio: 1,
+                alignSelf: 'center',
+                borderRadius: 999,
+                borderWidth: 3,
+                borderColor: colors.primary,
+                backgroundColor: colors.surfaceRaised,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <View
+                pointerEvents="none"
+                style={{ width: 12, height: 42, backgroundColor: colors.textMuted }}
+              />
+            </Pressable>
+            <Chip label="Skip location" onPress={close} />
+          </>
+        )}
         {sheet === 'Match settings' && (
           <>
             <Field label="Overs per innings" value={qty} onChange={amount} />
@@ -703,7 +778,14 @@ function Live({ initial }: { initial: MatchState }) {
                 onChange={setTargetDraft}
               />
             )}
-            <Chip label="Capture wagon-wheel locations" selected={captureShots} onPress={()=>{setSetting(repo.db,'wagonCapture',captureShots?'off':'on');setCapture(!captureShots);}}/>
+            <Chip
+              label="Capture wagon-wheel locations"
+              selected={captureShots}
+              onPress={() => {
+                setSetting(repo.db, 'wagonCapture', captureShots ? 'off' : 'on');
+                setCapture(!captureShots);
+              }}
+            />
             <RulesEditor rules={rulesDraft} change={setRulesDraft} />
             <Chip
               label="Save settings"

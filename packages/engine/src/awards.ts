@@ -152,7 +152,14 @@ export function awards(
       MOST_DOTS: best(bowling, (a, b) => b.dots - a.dots),
       BEST_PARTNERSHIP: bestPart?.batters ?? [],
       ...overrides,
-      ...(s.match.partnershipAward?{BEST_PARTNERSHIP:s.match.innings[s.match.partnershipAward.innings]!.partnerships[s.match.partnershipAward.stand]!.batters}:{}),
+      ...(s.match.partnershipAward
+        ? {
+            BEST_PARTNERSHIP:
+              s.match.innings[s.match.partnershipAward.innings]!.partnerships[
+                s.match.partnershipAward.stand
+              ]!.batters,
+          }
+        : {}),
     },
     breakdown: all,
   };

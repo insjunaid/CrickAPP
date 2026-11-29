@@ -89,7 +89,14 @@ export const eventSchema = z.discriminatedUnion('type', [
       winnerTeamId: id.optional(),
     }),
   ),
-  event('AWARD_OVERRIDE', z.strictObject({ award, playerId: id, partnership: z.strictObject({innings:count,stand:count}).optional() })),
+  event(
+    'AWARD_OVERRIDE',
+    z.strictObject({
+      award,
+      playerId: id,
+      partnership: z.strictObject({ innings: count, stand: count }).optional(),
+    }),
+  ),
   event('BOWL_OUT_ATTEMPT', z.strictObject({ teamId: id, bowlerId: id, hit: z.boolean() })),
   event('UNDO', target),
   event('REDO', target),

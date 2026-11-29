@@ -86,7 +86,7 @@ export interface Match {
   subs: EventOf<'SUB_FIELDER'>['payload'][];
   override: EventOf<'MATCH_END'>['payload'] | null;
   awards: Partial<Record<EventOf<'AWARD_OVERRIDE'>['payload']['award'], string>>;
-  partnershipAward?: {innings:number;stand:number};
+  partnershipAward?: { innings: number; stand: number };
   attempts: EventOf<'BOWL_OUT_ATTEMPT'>['payload'][];
 }
 export class MatchState {

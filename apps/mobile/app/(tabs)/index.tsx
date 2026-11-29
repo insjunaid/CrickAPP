@@ -53,7 +53,12 @@ export default function Home() {
             <Chip
               key={m.id}
               label={(m.completed_at ? 'Result · ' : 'Resume · ') + m.title}
-              onPress={() => router.push({ pathname: m.completed_at?'/analysis':'/live', params: { id: m.id } })}
+              onPress={() =>
+                router.push({
+                  pathname: m.completed_at ? '/analysis' : '/live',
+                  params: { id: m.id },
+                })
+              }
             />
           ))}
           <Chip label="Start match" onPress={() => router.push('/setup')} />

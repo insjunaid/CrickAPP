@@ -89,11 +89,15 @@ export function reduce(m: Match, e: Ordinary) {
         !m.subs.some((p) => p.playerId === e.payload.playerId))
     )
       return failure('AWARD', 'Select a match participant after completion');
-    const stand=e.payload.partnership;
-    if(stand){
-      if(e.payload.award!=='BEST_PARTNERSHIP'||!m.innings[stand.innings]?.partnerships[stand.stand]?.batters.includes(e.payload.playerId)) return failure('AWARD','Select a recorded partnership');
-      m.partnershipAward=stand;
-    }else if(e.payload.award==='BEST_PARTNERSHIP')delete m.partnershipAward;
+    const stand = e.payload.partnership;
+    if (stand) {
+      if (
+        e.payload.award !== 'BEST_PARTNERSHIP' ||
+        !m.innings[stand.innings]?.partnerships[stand.stand]?.batters.includes(e.payload.playerId)
+      )
+        return failure('AWARD', 'Select a recorded partnership');
+      m.partnershipAward = stand;
+    } else if (e.payload.award === 'BEST_PARTNERSHIP') delete m.partnershipAward;
     m.awards[e.payload.award] = e.payload.playerId;
     return;
   }
