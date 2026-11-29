@@ -10,7 +10,8 @@ import { v7 } from 'uuid';
 import { migrate, type Connection } from '../src/db/storage';
 import { SquadRepository } from '../src/db/squad';
 import { startMatch, appendCommands, loadMatch } from '../src/db/matches';
-import { scorecard, result } from 'engine';
+import { scorecard, result, career } from 'engine';
+import { playerRows } from '../src/db/career';
 import { rebuild } from '../src/db/cache';
 import { snapshot, encode, decode, restore } from '../src/backup/archive';
 import type { MatchConfig, MatchEvent } from 'shared';
@@ -92,6 +93,48 @@ function seeded() {
   rebuild(db);
   return { ...local, cfg };
 }
+it('50 persisted scorebooks rebuild the common player career from the event logs', () => {
+  const { db, cfg, repo } = seeded(),
+    events = loadMatch(repo, cfg.matchId).events;
+  for (let day = 1; day < 50; day++) {
+    const matchId = v7();
+    db.run(
+      'insert into matches(id,title,config_json,created_at,updated_at,version,device_id) values(?,?,?,?,?,1,?)',
+      matchId,
+      'Gully final',
+      JSON.stringify({ ...cfg, matchId }),
+      day * 86400000,
+      day * 86400000,
+      repo.device,
+    );
+    for (const e of events)
+      db.run(
+        'insert into match_events values(?,?,?,?,?,?,?)',
+        v7(),
+        matchId,
+        e.seq,
+        e.type,
+        JSON.stringify(e.payload),
+        e.createdAt,
+        e.deviceId,
+      );
+  }
+  db.transaction(() => rebuild(db));
+  const id = cfg.commonPlayers[0]!.playerId;
+  expect(career(playerRows(db, {}, id))).toMatchObject({
+    matches: 50,
+    innings: 100,
+    runs: 900,
+    balls: 1800,
+    sr: 50,
+  });
+  expect(career(playerRows(db, { teamId: cfg.teams[0].teamId }, id))).toMatchObject({
+    matches: 50,
+    innings: 50,
+    runs: 600,
+    balls: 900,
+  });
+}, 30000);
 it('players, photos, teams and memberships survive closing and reopening a WAL database', () => {
   const dir = mkdtempSync(join(tmpdir(), 'pitchpro-squad-'));
   clean.push(() => rmSync(dir, { recursive: true, force: true }));

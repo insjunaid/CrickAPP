@@ -1,4 +1,4 @@
-import { replay, performances, result } from 'engine';
+import { replay, matchCareer } from 'engine';
 import { configSchema, eventSchema } from 'shared';
 import type { Connection } from './storage';
 import type { matches, match_events } from './schema';
@@ -21,12 +21,15 @@ export function aliasMap(db: Connection) {
   return resolved;
 }
 // Caller holds the write transaction so readers see all old or all new cache rows.
-export function rebuild(db: Connection) {
+export function rebuild(db: Connection, matchId?: string) {
   const aliases = aliasMap(db);
-  db.run('delete from performances');
-  db.run('delete from team_match_results');
+  const params = matchId ? [matchId] : [];
+  const condition = matchId ? ' where match_id=?' : '';
+  db.run('delete from performances' + condition, ...params);
+  db.run('delete from team_match_results' + condition, ...params);
   for (const m of db.all<typeof matches.$inferSelect>(
-    'select * from matches where deleted_at is null',
+    'select * from matches where deleted_at is null' + (matchId ? ' and id=?' : ''),
+    ...params,
   )) {
     const cfg = configSchema.parse(JSON.parse(m.config_json));
     if (cfg.matchId !== m.id) throw Error('Match configuration ID mismatch.');
@@ -48,11 +51,12 @@ export function rebuild(db: Connection) {
       );
     const state = replay(cfg, events);
     if (!state.ok) throw Error(state.reason);
-    for (const p of performances(state.state, true))
+    const career = matchCareer(state.state, m.started_at ?? m.created_at, aliases);
+    for (const p of career.players)
       db.run(
         'insert into performances(match_id,player_id,team_id,innings,is_super_over,runs,balls,wickets,figures_json) values(?,?,?,?,?,?,?,?,?)',
         m.id,
-        aliases.get(p.playerId) ?? p.playerId,
+        p.playerId,
         p.teamId,
         p.innings,
         Number(p.superOver),
@@ -61,14 +65,7 @@ export function rebuild(db: Connection) {
         p.bowl?.wickets ?? 0,
         JSON.stringify(p),
       );
-    const outcome = result(state.state);
-    if (outcome)
-      for (const t of cfg.teams)
-        db.run(
-          'insert into team_match_results values(?,?,?)',
-          m.id,
-          t.teamId,
-          JSON.stringify(outcome),
-        );
+    for (const t of career.teams)
+      db.run('insert into team_match_results values(?,?,?)', m.id, t.teamId, JSON.stringify(t));
   }
 }

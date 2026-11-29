@@ -5,6 +5,11 @@ import { failure, type Match, type Innings } from './types';
 const onNoBall = ['RUN_OUT', 'OBSTRUCTING', 'HIT_TWICE'];
 const onWide = ['RUN_OUT', 'OBSTRUCTING', 'STUMPED', 'HIT_WICKET'];
 const bowlerCredit = ['BOWLED', 'CAUGHT', 'LBW', 'STUMPED', 'HIT_WICKET'];
+export function creditsBowler(rules: Match['config']['rules'], kind: string) {
+  return (
+    rules.customDismissals.find((d) => d.code === kind)?.creditBowler ?? bowlerCredit.includes(kind)
+  );
+}
 export function allowedDismissals(m: Match, i: Innings, delivery: BallPayload['delivery']) {
   const r = m.config.rules;
   return [
@@ -109,7 +114,7 @@ export function recordBall(m: Match, i: Innings, e: EventOf<'BALL'>) {
   let credited = false;
   if (w) {
     const custom = r.customDismissals.find((d) => d.code === w.kind);
-    credited = custom?.creditBowler ?? bowlerCredit.includes(w.kind);
+    credited = creditsBowler(r, w.kind);
     bowler.wickets += Number(credited);
     const isSub = (id: string) =>
       m.subs.some((s) => s.teamId === i.fieldingTeamId && s.playerId === id);

@@ -5,7 +5,8 @@ import { drizzle } from 'drizzle-orm/expo-sqlite';
 import * as SecureStore from 'expo-secure-store';
 import { getRandomBytes } from 'expo-crypto';
 import { v7 } from 'uuid';
-import { migrate, type Connection } from './storage';
+import { migrate, setting, setSetting, type Connection } from './storage';
+import { rebuild } from './cache';
 import * as schema from './schema';
 import { SquadRepository } from './squad';
 import { autoBackup } from '../backup/files';
@@ -29,6 +30,11 @@ function open() {
   };
   try {
     migrate(db);
+    if (setting(db, 'careerCacheVersion') !== '1')
+      db.transaction(() => {
+        rebuild(db);
+        setSetting(db, 'careerCacheVersion', '1');
+      });
     let device = SecureStore.getItem('pitchpro.device');
     if (!device) {
       device = newId();

@@ -131,7 +131,7 @@ export function appendCommands(repo: SquadRepository, state: MatchState, command
       completed ? repo.now() : null,
       id,
     );
-    if (completed || result(state)) rebuild(repo.db);
+    if (completed || result(state)) rebuild(repo.db, id);
     return next;
   });
 }

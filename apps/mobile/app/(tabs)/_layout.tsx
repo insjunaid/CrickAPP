@@ -17,6 +17,15 @@ export default function TabLayout() {
     >
       <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: () => null }} />
       <Tabs.Screen name="squad" options={{ title: 'Squad', tabBarIcon: () => null }} />
+      <Tabs.Screen
+        name="career"
+        listeners={{
+          tabPress: () => {
+            if (process.env.EXPO_PUBLIC_CAREER_TIMING === '1') performance.mark('career-tab-press');
+          },
+        }}
+        options={{ title: 'Career', tabBarIcon: () => null }}
+      />
       <Tabs.Screen name="backup" options={{ title: 'Backup', tabBarIcon: () => null }} />
     </Tabs>
   );
