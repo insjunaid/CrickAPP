@@ -24,7 +24,7 @@ maestro test --debug-output android-evidence/maestro .maestro/gully.yaml
 maestro test .maestro/result-home.yaml
 mkdir -p android-evidence/analysis
 for theme in sunlight dark; do
-  if [ "$theme" = dark ]; then maestro test .maestro/dark-home.yaml; fi
+  maestro test -e MODE="${theme^}" .maestro/select-theme.yaml
   maestro test -e THEME="$theme" --test-output-dir android-evidence/analysis --debug-output android-evidence/maestro .maestro/analysis.yaml
 done
 maestro test .maestro/graphs-open.yaml

@@ -24,3 +24,13 @@ document = app("cat",pdf)
 assert document.startswith(b"%PDF-")
 (destination/"scorecard.pdf").write_bytes(document)
 print("Verified 1080 x 1350 PNG and native PDF from the Android share flow.")
+
+# Restarting the dev client resets its theme. Check the pixels, not the filename.
+from PIL import Image
+for theme, background in [('dark',(10,14,19)),('sunlight',(255,255,255))]:
+    for screen in ['summary','scorecard','overs','graphs','awards','share']:
+        capture = next(destination.rglob(f'{screen}-{theme}.png'))
+        with Image.open(capture) as screenshot:
+            colors = screenshot.convert('RGB').getcolors(screenshot.width*screenshot.height)
+            count = dict((rgb,n) for n,rgb in colors).get(background,0)
+            assert count > screenshot.width*screenshot.height*.01, (screen,theme,count)
