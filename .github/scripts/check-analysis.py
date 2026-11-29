@@ -47,7 +47,7 @@ def capture(screen,theme):
         time.sleep(1)
     raise RuntimeError(f"No complete PNG for {screen}")
 
-click("Home")
+control("Start match", timeout=150)
 for theme in ("sunlight","dark"):
     click(theme.title())
     click("Result · Team A vs Team B")
