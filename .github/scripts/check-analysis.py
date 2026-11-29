@@ -1,4 +1,4 @@
-﻿"""Exercise native analysis views and capture the exact rendered frame via adb."""
+"""Exercise native analysis views and capture the exact rendered frame via adb."""
 import re
 import struct
 import subprocess
@@ -70,10 +70,14 @@ for theme in ("sunlight","dark"):
         click(button)
         deadline=time.monotonic()+30
         while time.monotonic()<deadline:
-            focus=adb("shell","dumpsys","window","windows").decode(errors="replace")
-            if any(("ChooserActivity" in line or "IntentResolver" in line) and
-                   ("mCurrentFocus" in line or "mFocusedApp" in line or "mObscuringWindow" in line)
-                   for line in focus.splitlines()):
+            activities=adb("shell","dumpsys","activity","activities").decode(errors="replace")
+            top=[line for line in activities.splitlines() if "ResumedActivity" in line or "topResumedActivity" in line]
+            if any("ChooserActivity" in line or "IntentResolver" in line for line in top):
+                break
+            adb("shell","uiautomator","dump","/sdcard/chooser.xml")
+            xml=adb("shell","cat","/sdcard/chooser.xml")
+            (out/"chooser.xml").write_bytes(xml)
+            if any("intentresolver" in node.get("package","").lower() or "chooser" in node.get("resource-id","").lower() for node in ET.fromstring(xml).iter("node")):
                 break
             time.sleep(.25)
         else:
