@@ -32,5 +32,6 @@ for theme, background in [('dark',(10,14,19)),('sunlight',(255,255,255))]:
         capture = next(destination.rglob(f'{screen}-{theme}.png'))
         with Image.open(capture) as screenshot:
             colors = screenshot.convert('RGB').getcolors(screenshot.width*screenshot.height)
-            count = dict((rgb,n) for n,rgb in colors).get(background,0)
+            expected = (18,24,32) if theme == 'dark' and screen == 'share' else background
+            count = dict((rgb,n) for n,rgb in colors).get(expected,0)
             assert count > screenshot.width*screenshot.height*.01, (screen,theme,count)

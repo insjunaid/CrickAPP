@@ -1,5 +1,4 @@
 import { useMemo, useState, useRef } from 'react';
-import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import { View } from 'react-native';
 import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
 import {
@@ -198,12 +197,7 @@ export function Graphs({
           }
         }}
       >
-        <Animated.View
-          key={kind + index}
-          entering={FadeIn.duration(180).reduceMotion(ReduceMotion.System)}
-          pointerEvents="none"
-          style={{ flex: 1 }}
-        >
+        <View pointerEvents="none" style={{ flex: 1 }}>
           {kind === 'Worm' ? (
             <Canvas style={{ flex: 1 }}>
               {worms[0] && (
@@ -310,7 +304,7 @@ export function Graphs({
               </CartesianChart>
             )
           )}
-        </Animated.View>
+        </View>
       </View>
       {kind === 'Worm' ? (
         <>
