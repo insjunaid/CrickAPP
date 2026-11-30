@@ -6,6 +6,7 @@ export default function TabLayout() {
   } = useTheme();
   return (
     <Tabs
+      detachInactiveScreens={false}
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,

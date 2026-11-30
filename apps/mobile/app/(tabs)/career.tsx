@@ -2,7 +2,7 @@ import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { View } from 'react-native';
 import { addDatabaseChangeListener } from 'expo-sqlite';
 import { File, Paths } from 'expo-file-system';
-import { useFocusEffect, router } from 'expo-router';
+import { useFocusEffect, useIsFocused, router } from 'expo-router';
 import {
   career,
   teamCareer,
@@ -53,13 +53,7 @@ function Stats({ items }: { items: Record<string, string | number> }) {
   );
 }
 function LayoutMeasurement() {
-  const [focused, setFocused] = useState(false);
-  useFocusEffect(
-    useCallback(() => {
-      setFocused(true);
-      return () => setFocused(false);
-    }, []),
-  );
+  const focused = useIsFocused();
   return focused ? (
     <View
       style={{ position: 'absolute', width: 1, height: 1 }}
