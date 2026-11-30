@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
+import { useState, useMemo, useCallback, useRef, useEffect, memo } from 'react';
 import { View } from 'react-native';
 import { addDatabaseChangeListener } from 'expo-sqlite';
 import { File, Paths } from 'expo-file-system';
@@ -72,20 +72,7 @@ function LayoutMeasurement() {
   ) : null;
 }
 export default function Careers() {
-  const { repo } = useLocal(),
-    {
-      theme: { colors },
-    } = useTheme();
-  const [mode, setMode] = useState<'Players' | 'Teams' | 'Leaders'>('Players'),
-    [tab, setTab] = useState<(typeof tabs)[number]>('Overview'),
-    [id, select] = useState(''),
-    [team, setTeam] = useState('');
-  const [board, setBoard] = useState<Board>('Runs'),
-    [minimums, setMinimums] = useState(defaultMinimums),
-    [f, setF] = useState<CareerFilters>({}),
-    [sheet, setSheet] = useState(''),
-    [search, setSearch] = useState(''),
-    [version, reload] = useState(0);
+  const [version, reload] = useState(0);
   const stale = useRef(false);
   useEffect(() => {
     const sub = addDatabaseChangeListener((e) => {
@@ -113,6 +100,29 @@ export default function Careers() {
       }
     }, []),
   );
+  const retry = useCallback(() => reload((v) => v + 1), []);
+  return <CareerContent version={version} retry={retry} />;
+}
+const CareerContent = memo(function CareerContent({
+  version,
+  retry,
+}: {
+  version: number;
+  retry: () => void;
+}) {
+  const { repo } = useLocal(),
+    {
+      theme: { colors },
+    } = useTheme();
+  const [mode, setMode] = useState<'Players' | 'Teams' | 'Leaders'>('Players'),
+    [tab, setTab] = useState<(typeof tabs)[number]>('Overview'),
+    [id, select] = useState(''),
+    [team, setTeam] = useState('');
+  const [board, setBoard] = useState<Board>('Runs'),
+    [minimums, setMinimums] = useState(defaultMinimums),
+    [f, setF] = useState<CareerFilters>({}),
+    [sheet, setSheet] = useState(''),
+    [search, setSearch] = useState('');
   const data = useMemo(() => {
     try {
       const players = repo.listPlayers(),
@@ -179,7 +189,7 @@ export default function Careers() {
     return (
       <Page>
         <Label>{data.error}</Label>
-        <Chip label="Retry" onPress={() => reload((v) => v + 1)} />
+        <Chip label="Retry" onPress={retry} />
       </Page>
     );
   const { player, side, c, rows, record, playerNames, teamNames, schedule, teamResults } = data;
@@ -533,4 +543,4 @@ export default function Careers() {
       )}
     </Page>
   );
-}
+});
