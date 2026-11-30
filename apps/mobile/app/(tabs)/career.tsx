@@ -27,7 +27,7 @@ import {
 } from '../../src/components/Controls';
 import { useLocal } from '../../src/db/client';
 import { Distribution, EconomyTrend } from '../../src/components/CareerChart';
-import { playerRows, teamRows } from '../../src/db/career';
+import { careerDirectory, playerRows, teamRows } from '../../src/db/career';
 import { useTheme } from '../../src/theme/ThemeProvider';
 
 const tabs = ['Overview', 'Batting', 'Bowling', 'Fielding', 'Matches', 'Teams', 'Vs'] as const;
@@ -125,14 +125,13 @@ const CareerContent = memo(function CareerContent({
     [search, setSearch] = useState('');
   const data = useMemo(() => {
     try {
-      const players = repo.listPlayers(),
-        teams = repo.listTeams(),
-        player = players.find((p) => p.id === id) ?? players[0],
+      const { players, teams, player } = careerDirectory(repo.db, id),
         side = teams.find((t) => t.id === team) ?? teams[0];
       const schedule = teamRows(repo.db, { includeAbandoned: true }),
-        results = schedule.filter((r) =>
-          qualifies(r, mode === 'Teams' ? { ...f, teamId: side?.id ?? '' } : f),
-        );
+        teamResults =
+          mode === 'Teams' && side
+            ? schedule.filter((r) => qualifies(r, { ...f, teamId: side.id }))
+            : [];
       const rows =
         mode === 'Players' && !player
           ? []
@@ -141,8 +140,7 @@ const CareerContent = memo(function CareerContent({
               mode === 'Teams' && side ? { ...f, teamId: side.id } : f,
               mode === 'Players' ? player?.id : undefined,
             );
-      const teamResults = results.filter((r) => r.teamId === side?.id),
-        c = career(mode === 'Players' ? rows : []),
+      const c = career(mode === 'Players' ? rows : []),
         record = teamCareer(teamResults);
       const playerNames = new Map(players.map((p) => [p.id, p.name])),
         teamNames = new Map(teams.map((t) => [t.id, t.name]));
@@ -164,7 +162,6 @@ const CareerContent = memo(function CareerContent({
         player,
         side,
         rows,
-        results,
         teamResults,
         schedule,
         c,
@@ -201,13 +198,16 @@ const CareerContent = memo(function CareerContent({
     setTab('Overview');
     setSheet('');
   }
-  const matchIds = [
-    ...new Set(
-      [...rows]
-        .sort((a, b) => b.date - a.date || b.matchId.localeCompare(a.matchId))
-        .map((p) => p.matchId),
-    ),
-  ];
+  const matchIds =
+    tab === 'Matches'
+      ? [
+          ...new Set(
+            [...rows]
+              .sort((a, b) => b.date - a.date || b.matchId.localeCompare(a.matchId))
+              .map((p) => p.matchId),
+          ),
+        ]
+      : [];
   return (
     <Page>
       <Label title>Career stats</Label>
