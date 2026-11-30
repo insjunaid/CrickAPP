@@ -15,14 +15,14 @@ export function Distribution({ values }: { values: Record<string, number> }) {
     <Row>
       <Canvas style={{ width: 92, height: 92 }}>
         {entries.map(([k, n], i) => {
-          const path = Skia.Path.Make(),
+          const path = Skia.PathBuilder.Make(),
             arc = (360 * n) / sum;
-          path.addArc({ x: 10, y: 10, width: 72, height: 72 }, angle, arc);
+          path.addArc(Skia.XYWHRect(10, 10, 72, 72), angle, arc);
           angle += arc;
           return (
             <Path
               key={k}
-              path={path}
+              path={path.detach()}
               color={palette[i % palette.length]!}
               style="stroke"
               strokeWidth={12}
@@ -56,7 +56,7 @@ export function EconomyTrend({ values }: { values: number[] }) {
   } = useTheme();
   if (!values.length) return <Label muted>No bowling innings.</Label>;
   const max = Math.max(1, ...values),
-    path = Skia.Path.Make();
+    path = Skia.PathBuilder.Make();
   const points = values.map((n, i) => ({
     x: 6 + (i * 248) / Math.max(1, values.length - 1),
     y: 64 - (58 * n) / max,
@@ -65,7 +65,7 @@ export function EconomyTrend({ values }: { values: number[] }) {
   return (
     <>
       <Canvas style={{ width: 260, height: 72 }}>
-        <Path path={path} color={colors.primary} style="stroke" strokeWidth={2} />
+        <Path path={path.detach()} color={colors.primary} style="stroke" strokeWidth={2} />
         {points.map((p, i) => (
           <Circle key={i} cx={p.x} cy={p.y} r={3} color={colors.primary} />
         ))}

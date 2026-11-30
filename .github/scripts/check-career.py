@@ -61,6 +61,10 @@ def node(label):
         time.sleep(.4)
     raise RuntimeError("Missing career control: "+label)
 
+def tap(label):
+    x,y,r,b=map(int,re.findall(r"\d+",node(label).attrib["bounds"]))
+    adb("shell","input","tap",str((x+r)//2),str((y+b)//2))
+
 with tempfile.TemporaryDirectory() as folder:
     path=Path(folder)/"pitchpro.db"
     seed(path)
@@ -68,8 +72,7 @@ with tempfile.TemporaryDirectory() as folder:
     with path.open("rb") as source:
         subprocess.run(["adb","shell","-T",f"run-as {package} sh -c 'cat > files/SQLite/pitchpro.db'"],stdin=source,check=True)
 adb("shell","am","start","-W","-a","android.intent.action.VIEW","-d","'pitchpro://expo-development-client/?url=http%3A%2F%2F127.0.0.1%3A8081&__expo_disable_onboarding=1&__expo_disable_fab=1&__expo_disable_auto_launch=1'",package)
-x,y,r,b=map(int,re.findall(r"\d+",node("Career").attrib["bounds"]))
-adb("shell","input","tap",str((x+r)//2),str((y+b)//2))
+tap("Career")
 node("900")
 node("50")
 (out/"profile.png").write_bytes(adb("exec-out","screencap","-p"))
@@ -79,5 +82,13 @@ if not timings: raise RuntimeError("Career layout measurement missing")
 ms=float(timings[-1])
 (out/"timing.json").write_text(json.dumps({"matches":50,"runs":900,"tabPressToContentLayoutMs":ms}))
 print(f"50-match first profile layout: {ms} ms",flush=True)
+tap("Batting")
+node("100")
+tap("Vs")
+node("Dismissals")
+tap("Leaders")
+node("1. C · 900")
+tap("Teams")
+node("Played")
 if ms>=150: raise RuntimeError("Career screen exceeded 150 ms")
 

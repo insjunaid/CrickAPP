@@ -64,11 +64,16 @@ export default function Careers() {
     [f, setF] = useState<CareerFilters>({}),
     [sheet, setSheet] = useState(''),
     [search, setSearch] = useState(''),
-    [version, reload] = useState(0);
+    [version, reload] = useState(
+      () => repo.db.all<{ n: number }>('select total_changes() as n')[0]!.n,
+    );
+  const [focused, setFocused] = useState(false);
   useFocusEffect(
     useCallback(() => {
-      reload((v) => v + 1);
-    }, []),
+      reload(repo.db.all<{ n: number }>('select total_changes() as n')[0]!.n);
+      setFocused(true);
+      return () => setFocused(false);
+    }, [repo]),
   );
   const data = useMemo(() => {
     try {
@@ -89,7 +94,7 @@ export default function Careers() {
               mode === 'Players' ? player?.id : undefined,
             );
       const teamResults = results.filter((r) => r.teamId === side?.id),
-        c = career(rows),
+        c = career(mode === 'Players' ? rows : []),
         record = teamCareer(teamResults);
       const playerNames = new Map(players.map((p) => [p.id, p.name])),
         teamNames = new Map(teams.map((t) => [t.id, t.name]));
@@ -192,6 +197,7 @@ export default function Careers() {
                 items={{ Matches: c.matches, Runs: c.runs, Wickets: c.wickets, POTMs: c.potms }}
               />
               <View
+                key={focused ? 'visible' : 'preloaded'}
                 collapsable={false}
                 onLayout={() => {
                   if (
