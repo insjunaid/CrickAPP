@@ -24,7 +24,7 @@ export default function TabLayout() {
             if (process.env.EXPO_PUBLIC_CAREER_TIMING === '1') performance.mark('career-tab-press');
           },
         }}
-        options={{ title: 'Career', tabBarIcon: () => null }}
+        options={{ title: 'Career', lazy: false, tabBarIcon: () => null }}
       />
       <Tabs.Screen name="backup" options={{ title: 'Backup', tabBarIcon: () => null }} />
     </Tabs>

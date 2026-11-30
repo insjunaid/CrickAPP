@@ -1,5 +1,6 @@
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { View } from 'react-native';
+import { addDatabaseChangeListener } from 'expo-sqlite';
 import { File, Paths } from 'expo-file-system';
 import { useFocusEffect, router } from 'expo-router';
 import {
@@ -51,6 +52,31 @@ function Stats({ items }: { items: Record<string, string | number> }) {
     </Row>
   );
 }
+function LayoutMeasurement() {
+  const [focused, setFocused] = useState(false);
+  useFocusEffect(
+    useCallback(() => {
+      setFocused(true);
+      return () => setFocused(false);
+    }, []),
+  );
+  return focused ? (
+    <View
+      style={{ position: 'absolute', width: 1, height: 1 }}
+      collapsable={false}
+      onLayout={() => {
+        if (
+          process.env.EXPO_PUBLIC_CAREER_TIMING === '1' &&
+          performance.getEntriesByName('career-tab-press').length
+        ) {
+          const measurement = performance.measure('career-content-layout', 'career-tab-press');
+          new File(Paths.cache, 'career-layout-ms.txt').write(String(measurement.duration));
+          performance.clearMarks('career-tab-press');
+        }
+      }}
+    />
+  ) : null;
+}
 export default function Careers() {
   const { repo } = useLocal(),
     {
@@ -65,16 +91,33 @@ export default function Careers() {
     [f, setF] = useState<CareerFilters>({}),
     [sheet, setSheet] = useState(''),
     [search, setSearch] = useState(''),
-    [version, reload] = useState(
-      () => repo.db.all<{ n: number }>('select total_changes() as n')[0]!.n,
-    );
-  const [focused, setFocused] = useState(false);
+    [version, reload] = useState(0);
+  const stale = useRef(false);
+  useEffect(() => {
+    const sub = addDatabaseChangeListener((e) => {
+      if (
+        [
+          'matches',
+          'teams',
+          'players',
+          'team_players',
+          'player_aliases',
+          'tournaments',
+          'performances',
+          'team_match_results',
+        ].includes(e.tableName)
+      )
+        stale.current = true;
+    });
+    return () => sub.remove();
+  }, []);
   useFocusEffect(
     useCallback(() => {
-      reload(repo.db.all<{ n: number }>('select total_changes() as n')[0]!.n);
-      setFocused(true);
-      return () => setFocused(false);
-    }, [repo]),
+      if (stale.current) {
+        stale.current = false;
+        reload((v) => v + 1);
+      }
+    }, []),
   );
   const data = useMemo(() => {
     try {
@@ -198,27 +241,7 @@ export default function Careers() {
                 items={{ Matches: c.matches, Runs: c.runs, Wickets: c.wickets, POTMs: c.potms }}
               />
               <View>
-                {focused && process.env.EXPO_PUBLIC_CAREER_TIMING === '1' && (
-                  <View
-                    style={{ position: 'absolute', width: 1, height: 1 }}
-                    collapsable={false}
-                    onLayout={() => {
-                      if (
-                        process.env.EXPO_PUBLIC_CAREER_TIMING === '1' &&
-                        performance.getEntriesByName('career-tab-press').length
-                      ) {
-                        const measurement = performance.measure(
-                          'career-content-layout',
-                          'career-tab-press',
-                        );
-                        new File(Paths.cache, 'career-layout-ms.txt').write(
-                          String(measurement.duration),
-                        );
-                        performance.clearMarks('career-tab-press');
-                      }
-                    }}
-                  />
-                )}
+                {process.env.EXPO_PUBLIC_CAREER_TIMING === '1' && <LayoutMeasurement />}
                 <ChartCard title="Last five innings">
                   <Row>
                     {[...c.form].reverse().map((p) => (

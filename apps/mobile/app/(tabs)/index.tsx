@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 import { Chip } from '../../src/components/Controls';
 import { useLocal } from '../../src/db/client';
 import { BackupReminder } from '../../src/components/BackupReminder';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { tokens, type ThemeName } from 'ui';
 import { en } from '../../src/i18n/en';
@@ -28,78 +28,94 @@ export default function Home() {
           'select id,title,completed_at from matches where deleted_at is null order by updated_at desc',
         ),
       );
-      const idle = requestIdleCallback(() => router.prefetch('/career'), { timeout: 500 });
-      return () => cancelIdleCallback(idle);
     }, [repo]),
   );
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: colors.bg }]}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <BackupReminder />
-        <View style={styles.masthead}>
-          <View accessible={false} style={[styles.crease, { backgroundColor: colors.primary }]} />
-          <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>
-            PitchPro
-          </Text>
-        </View>
-        <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>
-          {en.matches}
-        </Text>
-        <View
-          style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
-        >
-          {!matches.length && (
-            <Text style={[styles.empty, { color: colors.textMuted }]}>{en.emptyMatches}</Text>
-          )}
-          {matches.map((m) => (
-            <Chip
-              key={m.id}
-              label={(m.completed_at ? 'Result · ' : 'Resume · ') + m.title}
-              onPress={() =>
-                router.push({
-                  pathname: m.completed_at ? '/analysis' : '/live',
-                  params: { id: m.id },
-                })
-              }
-            />
-          ))}
-          <Chip label="Start match" onPress={() => router.push('/setup')} />
-        </View>
-        <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>
-          {en.appearance}
-        </Text>
-        <View
-          style={styles.modes}
-          accessibilityRole="radiogroup"
-          accessibilityLabel={en.appearance}
-        >
-          {modes.map((mode) => {
-            const selected = name === mode;
-            return (
-              <Pressable
-                key={mode}
-                accessibilityRole="radio"
-                accessibilityLabel={en.themes[mode]}
-                accessibilityState={{ checked: selected }}
-                onPress={() => setTheme(mode)}
-                style={({ pressed }) => [
-                  styles.mode,
-                  {
-                    minHeight: targets.control,
-                    backgroundColor: selected ? colors.primary : colors.surface,
-                    borderColor: selected ? colors.primary : colors.border,
-                    opacity: pressed ? 0.8 : 1,
-                  },
-                ]}
-              >
-                <Text style={[styles.label, { color: selected ? colors.onPrimary : colors.text }]}>
-                  {en.themes[mode]}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-      </ScrollView>
+      <FlatList
+        contentContainerStyle={styles.content}
+        data={matches}
+        keyExtractor={(m) => m.id}
+        initialNumToRender={6}
+        windowSize={3}
+        maxToRenderPerBatch={6}
+        renderItem={({ item: m }) => (
+          <Chip
+            label={(m.completed_at ? 'Result · ' : 'Resume · ') + m.title}
+            onPress={() =>
+              router.push({
+                pathname: m.completed_at ? '/analysis' : '/live',
+                params: { id: m.id },
+              })
+            }
+          />
+        )}
+        ListHeaderComponent={
+          <View style={{ gap: space.gap }}>
+            <BackupReminder />
+            <View style={styles.masthead}>
+              <View
+                accessible={false}
+                style={[styles.crease, { backgroundColor: colors.primary }]}
+              />
+              <Text accessibilityRole="header" style={[styles.title, { color: colors.text }]}>
+                PitchPro
+              </Text>
+            </View>
+            <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>
+              {en.matches}
+            </Text>
+            <View
+              style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
+            >
+              {!matches.length && (
+                <Text style={[styles.empty, { color: colors.textMuted }]}>{en.emptyMatches}</Text>
+              )}
+              <Chip label="Start match" onPress={() => router.push('/setup')} />
+            </View>
+          </View>
+        }
+        ListFooterComponent={
+          <View style={{ gap: space.gap }}>
+            <Text accessibilityRole="header" style={[styles.heading, { color: colors.text }]}>
+              {en.appearance}
+            </Text>
+            <View
+              style={styles.modes}
+              accessibilityRole="radiogroup"
+              accessibilityLabel={en.appearance}
+            >
+              {modes.map((mode) => {
+                const selected = name === mode;
+                return (
+                  <Pressable
+                    key={mode}
+                    accessibilityRole="radio"
+                    accessibilityLabel={en.themes[mode]}
+                    accessibilityState={{ checked: selected }}
+                    onPress={() => setTheme(mode)}
+                    style={({ pressed }) => [
+                      styles.mode,
+                      {
+                        minHeight: targets.control,
+                        backgroundColor: selected ? colors.primary : colors.surface,
+                        borderColor: selected ? colors.primary : colors.border,
+                        opacity: pressed ? 0.8 : 1,
+                      },
+                    ]}
+                  >
+                    <Text
+                      style={[styles.label, { color: selected ? colors.onPrimary : colors.text }]}
+                    >
+                      {en.themes[mode]}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+        }
+      />
     </SafeAreaView>
   );
 }
