@@ -68,15 +68,21 @@ def tap(label):
 with tempfile.TemporaryDirectory() as folder:
     path=Path(folder)/"pitchpro.db"
     seed(path)
-    adb("shell","run-as",package,"mkdir","-p","files/SQLite")
+    # Seed this fresh CI emulator under the installed release app's UID.
+    home="/data/user/0/"+package
+    ident=adb("shell","su","0","stat","-c","%u",home).decode().strip()
+    if not ident.isdigit() or int(ident)<10000: raise RuntimeError("Invalid app UID")
+    adb("shell","su","0","mkdir","-p",home+"/files/SQLite")
     with path.open("rb") as source:
-        subprocess.run(["adb","shell","-T",f"run-as {package} sh -c 'cat > files/SQLite/pitchpro.db'"],stdin=source,check=True)
-adb("shell","am","start","-W","-a","android.intent.action.VIEW","-d","'pitchpro://expo-development-client/?url=http%3A%2F%2F127.0.0.1%3A8081&__expo_disable_onboarding=1&__expo_disable_fab=1&__expo_disable_auto_launch=1'",package)
+        subprocess.run(["adb","shell","-T",f"su 0 sh -c 'cat > {home}/files/SQLite/pitchpro.db'"],stdin=source,check=True)
+    adb("shell","su","0","chown","-R",ident+":"+ident,home+"/files")
+    adb("shell","su","0","restorecon","-R",home+"/files")
+adb("shell","am","start","-W","-n",package+"/.MainActivity")
 tap("Career")
 node("900")
 node("50")
 (out/"profile.png").write_bytes(adb("exec-out","screencap","-p"))
-ms=float(adb("exec-out","run-as",package,"cat","cache/career-layout-ms.txt"))
+ms=float(adb("exec-out","su","0","cat",home+"/cache/career-layout-ms.txt"))
 (out/"timing.json").write_text(json.dumps({"matches":50,"runs":900,"tabPressToContentLayoutMs":ms}))
 print(f"50-match first profile layout: {ms} ms",flush=True)
 tap("Batting")
