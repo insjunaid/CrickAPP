@@ -28,7 +28,7 @@ export default function Home() {
           'select id,title,completed_at from matches where deleted_at is null order by updated_at desc',
         ),
       );
-      const idle = requestIdleCallback(() => router.prefetch('/career'));
+      const idle = requestIdleCallback(() => router.prefetch('/career'), { timeout: 500 });
       return () => cancelIdleCallback(idle);
     }, [repo]),
   );

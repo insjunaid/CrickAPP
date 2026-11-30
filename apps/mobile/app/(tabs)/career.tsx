@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback } from 'react';
 import { View } from 'react-native';
+import { File, Paths } from 'expo-file-system';
 import { useFocusEffect, router } from 'expo-router';
 import {
   career,
@@ -196,23 +197,28 @@ export default function Careers() {
               <Stats
                 items={{ Matches: c.matches, Runs: c.runs, Wickets: c.wickets, POTMs: c.potms }}
               />
-              <View
-                key={focused ? 'visible' : 'preloaded'}
-                collapsable={false}
-                onLayout={() => {
-                  if (
-                    process.env.EXPO_PUBLIC_CAREER_TIMING === '1' &&
-                    performance.getEntriesByName('career-tab-press').length
-                  ) {
-                    const measurement = performance.measure(
-                      'career-content-layout',
-                      'career-tab-press',
-                    );
-                    console.info('CAREER_LAYOUT_MS', measurement.duration);
-                    performance.clearMarks('career-tab-press');
-                  }
-                }}
-              >
+              <View>
+                {focused && process.env.EXPO_PUBLIC_CAREER_TIMING === '1' && (
+                  <View
+                    style={{ position: 'absolute', width: 1, height: 1 }}
+                    collapsable={false}
+                    onLayout={() => {
+                      if (
+                        process.env.EXPO_PUBLIC_CAREER_TIMING === '1' &&
+                        performance.getEntriesByName('career-tab-press').length
+                      ) {
+                        const measurement = performance.measure(
+                          'career-content-layout',
+                          'career-tab-press',
+                        );
+                        new File(Paths.cache, 'career-layout-ms.txt').write(
+                          String(measurement.duration),
+                        );
+                        performance.clearMarks('career-tab-press');
+                      }
+                    }}
+                  />
+                )}
                 <ChartCard title="Last five innings">
                   <Row>
                     {[...c.form].reverse().map((p) => (
