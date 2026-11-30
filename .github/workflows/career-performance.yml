@@ -21,6 +21,7 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
+          cache-dependency-path: pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter mobile exec expo prebuild --platform android --no-install
       - name: Build release APK with an embedded offline bundle
