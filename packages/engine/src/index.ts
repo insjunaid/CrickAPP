@@ -9,6 +9,7 @@ export * from './awards';
 export * from './analysis';
 export * from './career';
 export * from './leaderboard';
+export * from './tournament';
 export { eligibleBowlers, eligibleFielders } from './innings';
 export { allowedDismissals } from './delivery';
 

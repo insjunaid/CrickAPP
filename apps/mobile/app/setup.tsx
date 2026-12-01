@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { availableFixtures } from '../src/db/tournaments';
+import { useState, useMemo } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import Animated, { FlipInXDown } from 'react-native-reanimated';
 import { GULLY, BOX_CRICKET, ICC_STANDARD, fresh } from 'engine';
@@ -12,26 +13,30 @@ const steps = ['Type', 'Teams', 'Squads', 'Settings', 'Toss', 'Openers'];
 const presets = { Gully: GULLY, Box: BOX_CRICKET, ICC: ICC_STANDARD };
 export default function Setup() {
   const { repo } = useLocal();
-  const { rematch } = useLocalSearchParams<{ rematch?: string }>();
+  const { rematch, fixture: requested } = useLocalSearchParams<{
+    rematch?: string;
+    fixture?: string;
+  }>();
   const [previous] = useState(() => (rematch ? loadMatch(repo, rematch).initialConfig : null));
-  const [fixtureId, selectFixture] = useState('');
-  const fixtures = repo.db.all<{
-    id: string;
-    tournament_id: string;
-    team_a_id: string;
-    team_b_id: string;
-  }>(
-    'select f.id,f.tournament_id,f.team_a_id,f.team_b_id from fixtures f join teams a on a.id=f.team_a_id join teams b on b.id=f.team_b_id where f.match_id is null and f.deleted_at is null and a.deleted_at is null and b.deleted_at is null order by f.match_no',
-  );
+  const [fixtureId, selectFixture] = useState(requested ?? '');
+  const fixtures = useMemo(() => availableFixtures(repo), [repo]);
   const fixture = fixtures.find((f) => f.id === fixtureId);
   const [matchId] = useState(repo.newId),
-    [step, stepTo] = useState(0),
+    [step, stepTo] = useState(fixture ? 1 : 0),
     [err, error] = useState('');
-  const [format, setFormat] = useState<MatchConfig['format']>(previous?.format ?? 'LIMITED_OVERS');
-  const [teams, setTeams] = useState(previous?.teams.map((t) => t.teamId) ?? ['', '']),
+  const [format, setFormat] = useState<MatchConfig['format']>(
+    previous?.format ?? (fixture?.rules.singleBatting ? 'SINGLE_BATTING' : 'LIMITED_OVERS'),
+  );
+  const [teams, setTeams] = useState(
+      fixture
+        ? [fixture.team_a_id, fixture.team_b_id]
+        : (previous?.teams.map((t) => t.teamId) ?? ['', '']),
+    ),
     [titles, setTitles] = useState(['Team A', 'Team B']),
     [squads, setSquads] = useState<string[][]>(
-      previous?.teams.map((t) => t.squad.map((p) => p.playerId)) ?? [[], []],
+      fixture
+        ? [repo.members(fixture.team_a_id), repo.members(fixture.team_b_id)]
+        : (previous?.teams.map((t) => t.squad.map((p) => p.playerId)) ?? [[], []]),
     ),
     [side, setSide] = useState(0),
     [rolePlayer, showRolePlayer] = useState(''),
@@ -53,9 +58,9 @@ export default function Setup() {
     [commonFlags, flags] = useState<
       Record<string, { batsForBoth: boolean; bowlsForBoth: boolean; homeTeamId: string }>
     >(() => Object.fromEntries((previous?.commonPlayers ?? []).map((p) => [p.playerId, p])));
-  const [rules, setRules] = useState<MatchRules>(previous?.rules ?? GULLY),
+  const [rules, setRules] = useState<MatchRules>(fixture?.rules ?? previous?.rules ?? GULLY),
     [edit, setEdit] = useState(false),
-    [overs, setOvers] = useState(String(previous?.oversPerInnings ?? 6));
+    [overs, setOvers] = useState(String(fixture?.overs ?? previous?.oversPerInnings ?? 6));
   const [venue, setVenue] = useState<MatchConfig['venueType']>(previous?.venueType ?? 'GULLY'),
     [ball, setBall] = useState<MatchConfig['ballType']>(previous?.ballType ?? 'TENNIS');
   const [winner, win] = useState(0),
@@ -163,6 +168,9 @@ export default function Setup() {
                 label={names[f.team_a_id] + ' vs ' + names[f.team_b_id]}
                 onPress={() => {
                   selectFixture(f.id);
+                  setRules(f.rules);
+                  setOvers(String(f.overs));
+                  setFormat(f.rules.singleBatting ? 'SINGLE_BATTING' : 'LIMITED_OVERS');
                   setTeams([f.team_a_id, f.team_b_id]);
                   setSquads([repo.members(f.team_a_id), repo.members(f.team_b_id)]);
                   setEdit(false);

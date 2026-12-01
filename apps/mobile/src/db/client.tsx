@@ -81,6 +81,10 @@ export function DatabaseProvider({ children }: PropsWithChildren) {
           'teams',
           'matches',
           'team_match_results',
+          'tournaments',
+          'tournament_teams',
+          'fixtures',
+          'venues',
           'team_players',
           'player_aliases',
         ].includes(e.tableName)

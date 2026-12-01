@@ -2,6 +2,7 @@ import { applyEvent, replay, result, type MatchState } from 'engine';
 import { configSchema, type MatchConfig, type MatchEvent, type EventOf } from 'shared';
 import type { SquadRepository } from './squad';
 import type { match_events } from './schema';
+import { tournamentView } from './tournaments';
 import { rebuild } from './cache';
 
 export type Command = {
@@ -75,16 +76,20 @@ export function startMatch(
       repo.device,
     );
     if (cfg.fixtureId) {
-      const linked = repo.db.all<{ id: string }>(
-        'select id from fixtures where id=? and tournament_id=? and team_a_id=? and team_b_id=? and match_id is null and deleted_at is null',
-        cfg.fixtureId,
-        cfg.tournamentId ?? null,
-        cfg.teams[0].teamId,
-        cfg.teams[1].teamId,
+      const linked = tournamentView(repo, cfg.tournamentId ?? '').schedule.find(
+        (g) => g.fixture.id === cfg.fixtureId,
       );
-      if (!linked.length) throw Error('This fixture is no longer available.');
+      if (
+        !linked ||
+        linked.status !== 'Scheduled' ||
+        linked.a !== cfg.teams[0].teamId ||
+        linked.b !== cfg.teams[1].teamId
+      )
+        throw Error('This fixture is no longer available.');
       repo.db.run(
-        'update fixtures set match_id=?,updated_at=?,version=version+1,device_id=? where id=?',
+        'update fixtures set team_a_id=?,team_b_id=?,match_id=?,updated_at=?,version=version+1,device_id=? where id=?',
+        linked.a,
+        linked.b,
         cfg.matchId,
         now,
         repo.device,

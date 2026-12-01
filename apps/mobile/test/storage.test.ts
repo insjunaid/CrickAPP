@@ -10,7 +10,15 @@ import { v7 } from 'uuid';
 import { migrate, type Connection } from '../src/db/storage';
 import { SquadRepository } from '../src/db/squad';
 import { startMatch, appendCommands, loadMatch } from '../src/db/matches';
-import { scorecard, result, career } from 'engine';
+import { scorecard, result, career, ICC_STANDARD, defaultPoints, tieCriteria } from 'engine';
+import {
+  createTournament,
+  tournamentView,
+  tournamentStats,
+  availableFixtures,
+  editFixture,
+  withdraw,
+} from '../src/db/tournaments';
 import { playerRows } from '../src/db/career';
 import { rebuild } from '../src/db/cache';
 import { snapshot, encode, decode, restore } from '../src/backup/archive';
@@ -52,6 +60,175 @@ function open(file = ':memory:') {
   const repo = new SquadRepository(db, v7(), () => v7());
   return { db, repo, close };
 }
+it('eight-team offline cup matches every reference workbook row and advances the recorded semifinal winners', () => {
+  const { repo } = open(),
+    ids: string[] = [];
+  for (let n = 1; n <= 8; n++) {
+    const players = repo.quickAdd('Opener ' + n + ',Partner ' + n);
+    ids.push(repo.saveTeam({ name: 'Team ' + n, short_name: 'T' + n, color: '#19755B' }, players));
+  }
+  const id = createTournament(repo, {
+    name: 'Reference cup',
+    format: 'GROUPS_KO',
+    ids: [0, 4, 1, 5, 2, 6, 3, 7].map((i) => ids[i]!),
+    double: false,
+    overs: 1,
+    rules: ICC_STANDARD,
+    points: defaultPoints,
+    order: tieCriteria,
+    start: null,
+    end: null,
+    venueNames: ['Oval'],
+  });
+  const sheets = unzipSync(readFileSync(new URL('./fixtures/reference-cup.xlsx', import.meta.url)));
+  function numbers(sheet: number, row: number, cols: string) {
+    const xml = new TextDecoder().decode(sheets['xl/worksheets/sheet' + sheet + '.xml']);
+    return [...cols].map((c) => {
+      const cell = xml.match(new RegExp('<x:c r="' + c + row + '"[^>]*>([\\s\\S]*?)</x:c>'))?.[1];
+      if (!cell) throw Error('Missing ' + c + row);
+      return Number(cell.match(/<x:v>(.*?)<\/x:v>/)![1]);
+    });
+  }
+  function play(
+    first: number,
+    second: number,
+    firstRuns: number,
+    secondRuns: number,
+    firstBalls: number,
+    secondBalls: number,
+    bpo: number,
+    allOut: boolean,
+    abandoned = false,
+  ) {
+    const a = ids[first - 1]!,
+      b = ids[second - 1]!,
+      fixture = availableFixtures(repo).find(
+        (g) => [g.team_a_id, g.team_b_id].includes(a) && [g.team_a_id, g.team_b_id].includes(b),
+      )!;
+    expect(fixture).toBeDefined();
+    const cfg: MatchConfig = {
+      matchId: v7(),
+      fixtureId: fixture.id,
+      tournamentId: id,
+      format: 'LIMITED_OVERS',
+      rules: { ...ICC_STANDARD, ballsPerOver: bpo, tieBreaker: 'TIE' },
+      oversPerInnings: 1,
+      teams: [fixture.team_a_id, fixture.team_b_id].map((teamId) => ({
+        teamId,
+        squad: repo.members(teamId).map((playerId) => ({ playerId })),
+      })) as MatchConfig['teams'],
+      venueType: 'GROUND',
+      ballType: 'LEATHER',
+      commonPlayers: [],
+    };
+    const openers = (t: string, o: string) => ({
+      battingTeamId: t,
+      strikerId: repo.members(t)[0]!,
+      nonStrikerId: repo.members(t)[1]!,
+      bowlerId: repo.members(o)[0]!,
+      isSuperOver: false,
+    });
+    let state = startMatch(
+      repo,
+      cfg,
+      'Reference cup',
+      { winnerTeamId: a, decision: 'BAT' },
+      openers(a, b),
+    );
+    if (abandoned) {
+      appendCommands(repo, state, [{ type: 'MATCH_END', payload: { kind: 'ABANDONED' } }]);
+      return;
+    }
+    function bat(runs: number, balls: number, out: boolean) {
+      let left = runs;
+      for (let n = 0; n < balls; n++) {
+        const remaining = balls - n - 1,
+          batRuns = Math.max(0, left - 6 * Math.max(0, remaining - Number(out)));
+        left -= batRuns;
+        const striker = state.match.innings.at(-1)!.striker!;
+        state = appendCommands(repo, state, [
+          {
+            type: 'BALL',
+            payload: {
+              delivery: 'LEGAL',
+              batRuns,
+              isBoundary: [4, 6].includes(batRuns),
+              byes: 0,
+              legByes: 0,
+              wideRunsRan: 0,
+              ...(out && !remaining ? { wicket: { kind: 'BOWLED', outBatterId: striker } } : {}),
+            },
+          },
+        ]);
+      }
+    }
+    bat(firstRuns, firstBalls, false);
+    state = appendCommands(repo, state, [{ type: 'INNINGS_START', payload: openers(b, a) }]);
+    bat(secondRuns, secondBalls, allOut);
+    expect(result(state)).toBeTruthy();
+  }
+  for (let r = 5; r <= 16; r++) {
+    const [a, b, x, y, bx, by, , , bpo, , out, w] = numbers(2, r, 'ABCDEFGHIJKL') as [
+      number,
+      number,
+      number,
+      number,
+      number,
+      number,
+      number,
+      number,
+      number,
+      number,
+      number,
+      number,
+    ];
+    play(a, b, x, y, bx, by, bpo, !!out, w === -1);
+  }
+  const cup = tournamentView(repo, id);
+  cup.table.forEach((t, i) => {
+    const expected = numbers(1, 5 + i, 'ABCDEFGHIJKL');
+    expect([
+      ids.indexOf(t.id) + 1,
+      t.played,
+      t.wins,
+      t.losses,
+      t.ties,
+      t.nr,
+      t.points,
+      t.runsFor,
+      t.oversFor,
+      t.runsAgainst,
+      t.oversAgainst,
+    ]).toEqual(expected.slice(0, 11));
+    expect(t.nrr).toBeCloseTo(expected[11]!, 10);
+  });
+  expect(cup.schedule.filter((g) => g.round === 'Semi-final').map((g) => [g.a, g.b])).toEqual([
+    [ids[2], ids[5]],
+    [ids[4], ids[1]],
+  ]);
+  play(3, 6, 8, 6, 6, 6, 6, false);
+  play(5, 2, 10, 8, 6, 6, 6, false);
+  play(3, 5, 12, 10, 6, 6, 6, false);
+  const done = tournamentView(repo, id);
+  expect(done).toMatchObject({ champion: ids[2], done: true });
+  expect(tournamentStats(repo, id, done.totals).winners['Player of the tournament']).toBeTruthy();
+  const manual = createTournament(repo, {
+    name: 'Manual',
+    format: 'CUSTOM',
+    ids: ids.slice(0, 3),
+    double: false,
+    overs: 4,
+    rules: ICC_STANDARD,
+    points: defaultPoints,
+    order: tieCriteria,
+    start: null,
+    end: null,
+    venueNames: [],
+  });
+  editFixture(repo, manual, null, ids[0]!, ids[1]!, 123, null);
+  withdraw(repo, manual, ids[0]!);
+  expect(tournamentView(repo, manual).table[0]).toMatchObject({ id: ids[1], points: 2 });
+}, 30000);
 function seeded() {
   const local = open(),
     { db, repo } = local;

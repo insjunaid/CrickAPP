@@ -1,0 +1,26 @@
+appId: app.pitchpro.mobile
+---
+- tapOn: 'Tournaments.*'
+- tapOn: 'Create tournament'
+- tapOn: 'Tournament name'
+- inputText: 'Weekend Cup'
+- hideKeyboard
+- scrollUntilVisible:
+    element: 'Team A'
+    direction: DOWN
+- tapOn: 'Team A'
+- scrollUntilVisible:
+    element: 'Team B'
+    direction: DOWN
+- tapOn: 'Team B'
+- scrollUntilVisible:
+    element: 'Create'
+    direction: DOWN
+- tapOn: 'Create'
+- assertVisible: 'Weekend Cup'
+- assertVisible: 'Score now'
+- tapOn: 'Table'
+- assertVisible: 'Standings'
+- tapOn: 'Fixtures'
+- tapOn: 'Score now'
+- assertVisible: 'Teams'
