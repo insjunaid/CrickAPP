@@ -1,4 +1,4 @@
-import { zipSync, unzipSync, strToU8, strFromU8 } from 'fflate';
+import { Zip, ZipDeflate, ZipPassThrough, unzipSync, strToU8, strFromU8 } from 'fflate';
 import { z } from 'zod';
 import { createSelectSchema } from 'drizzle-zod';
 import { getTableColumns } from 'drizzle-orm';
@@ -60,7 +60,34 @@ export function snapshot(
 }
 export async function encode(backup: Backup, digest: Digest) {
   const data = JSON.stringify(backup);
-  return zipSync({ 'backup.json': strToU8(data), 'sha256.txt': strToU8(await digest(data)) });
+  const checksum = strToU8(await digest(data));
+  const bytes = strToU8(data),
+    chunks: Uint8Array[] = [];
+  const archive = new Zip((error, chunk) => {
+    if (error) throw error;
+    chunks.push(chunk);
+  });
+  const ledger = new ZipDeflate('backup.json', { level: 3 });
+  archive.add(ledger);
+  // Compression runs on the JS thread in Hermes. Yield between blocks so large
+  // offline scorebooks can be backed up while navigation and scoring continue.
+  const block = 32 * 1024;
+  for (let start = 0; start < bytes.length; start += block) {
+    const end = Math.min(start + block, bytes.length);
+    ledger.push(bytes.subarray(start, end), end === bytes.length);
+    if (end < bytes.length) await new Promise<void>((resolve) => setTimeout(resolve, 0));
+  }
+  const hash = new ZipPassThrough('sha256.txt');
+  archive.add(hash);
+  hash.push(checksum, true);
+  archive.end();
+  const result = new Uint8Array(chunks.reduce((n, c) => n + c.length, 0));
+  let offset = 0;
+  for (const chunk of chunks) {
+    result.set(chunk, offset);
+    offset += chunk.length;
+  }
+  return result;
 }
 function verifyRows(data: Backup) {
   if (Object.keys(data.tables).length !== names.length || names.some((t) => !data.tables[t]))

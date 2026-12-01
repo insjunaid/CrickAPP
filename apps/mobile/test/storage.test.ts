@@ -276,6 +276,14 @@ function seeded() {
   rebuild(db);
   return { ...local, cfg };
 }
+it('round-trips a guest backup larger than a compression block', async () => {
+  const { repo, db } = open();
+  const name = 'Boundary '.repeat(10000);
+  repo.quickAdd(name);
+  const backup = snapshot(db, repo.device, '0.1.0', 1);
+  const restored = await decode(await encode(backup, digest), digest);
+  expect(restored.tables.players).toEqual(backup.tables.players);
+});
 it('50 persisted scorebooks rebuild the common player career from the event logs', () => {
   const { db, cfg, repo } = seeded(),
     events = loadMatch(repo, cfg.matchId).events;
