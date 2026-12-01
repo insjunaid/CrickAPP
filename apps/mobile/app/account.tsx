@@ -7,7 +7,7 @@ import { Page, Label, Field, Chip } from '../src/components/Controls';
 import { useLocal } from '../src/db/client';
 import { settings } from '../src/db/schema';
 import { setting, setSetting } from '../src/db/storage';
-import { safetyCopy } from '../src/backup/files';
+import { safetyCopy, removeLocalCopies } from '../src/backup/files';
 import {
   auth,
   origin,
@@ -68,7 +68,11 @@ export default function Account() {
   async function leave(remove: boolean) {
     disconnect(repo, remove);
     setSession(null);
-    await forget();
+    try {
+      if (remove) await removeLocalCopies();
+    } finally {
+      await forget();
+    }
     setMessage('Signed out.');
   }
   const button = (label: string, fn: () => Promise<void>) => (

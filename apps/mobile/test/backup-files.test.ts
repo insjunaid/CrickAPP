@@ -4,7 +4,13 @@ import { createHash } from 'node:crypto';
 import { v7 } from 'uuid';
 import type { Connection } from '../src/db/storage';
 import { SquadRepository } from '../src/db/squad';
-import { autoBackup, copies, shareBackup, showReminder } from '../src/backup/files';
+import {
+  autoBackup,
+  copies,
+  shareBackup,
+  showReminder,
+  removeLocalCopies,
+} from '../src/backup/files';
 
 const disk = vi.hoisted(() => ({
   files: new Map<string, Uint8Array>(),
@@ -133,4 +139,10 @@ it('backup reminder respects export, snooze, and permanent dismissal', () => {
   settings.clear();
   settings.set('hideReminder', '1');
   expect(showReminder(repo)).toBe(false);
+});
+it('removing phone data waits for an in-flight automatic backup and clears on-device copies', async () => {
+  const { repo } = fixture();
+  await Promise.all([autoBackup(repo), removeLocalCopies()]);
+  expect(copies()).toHaveLength(0);
+  expect(disk.files.size).toBe(0);
 });

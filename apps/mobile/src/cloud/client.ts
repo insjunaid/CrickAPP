@@ -27,18 +27,25 @@ export const auth = () => (client ??= makeClient());
 export function transport(token: string): RequestCloud {
   return async (path, body, method) => {
     if (!origin) throw Error('Cloud service is unavailable.');
-    const response = await fetch(origin + '/v1' + path, {
-      method: method ?? (body ? 'POST' : 'GET'),
-      headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
-      ...(body ? { body: JSON.stringify(body) } : {}),
-    });
-    const value = await response.json();
-    if (
-      !response.ok &&
-      !(response.status === 409 && path.endsWith('/scorer/claim') && value.ok === false)
-    )
-      throw Error(value.error ?? 'Cloud request failed.');
-    return value;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30000);
+    try {
+      const response = await fetch(origin + '/v1' + path, {
+        method: method ?? (body ? 'POST' : 'GET'),
+        headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' },
+        signal: controller.signal,
+        ...(body ? { body: JSON.stringify(body) } : {}),
+      });
+      const value = await response.json();
+      if (
+        !response.ok &&
+        !(response.status === 409 && path.endsWith('/scorer/claim') && value.ok === false)
+      )
+        throw Error(value.error ?? 'Cloud request failed.');
+      return value;
+    } finally {
+      clearTimeout(timeout);
+    }
   };
 }
 export function accountRequest(repo: SquadRepository) {

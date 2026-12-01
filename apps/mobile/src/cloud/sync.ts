@@ -104,6 +104,11 @@ export function disconnect(repo: SquadRepository, remove = false) {
     });
   else repo.db.transaction(() => clearLink(repo.db));
 }
+export function eraseGuest(repo: SquadRepository, confirmation: string) {
+  if (setting(repo.db, 'cloudOwner') || confirmation !== 'ERASE')
+    throw Error('Type ERASE in guest mode to erase this phone.');
+  restore(repo.db, empty(repo), 'Replace', 'REPLACE');
+}
 export async function sync(repo: SquadRepository, request: RequestCloud) {
   const db = repo.db,
     generation = setting(db, 'cloudGeneration');

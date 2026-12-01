@@ -65,6 +65,13 @@ export async function shareBackup(repo: SquadRepository) {
   }
 }
 let pending: Promise<void> | undefined;
+export async function removeLocalCopies() {
+  // A backup may already be compressing the scorebook when a user signs out.
+  await pending?.catch(() => {});
+  for (const dir of [folder(), new Directory(Paths.cache, 'exports')]) {
+    if (dir.exists) dir.delete();
+  }
+}
 export const safetyCopy = (repo: SquadRepository) =>
   write(repo, folder(), new Date().toISOString().replaceAll(':', '-') + '.pitchpro');
 export function autoBackup(repo: SquadRepository) {
@@ -88,6 +95,7 @@ export function autoBackup(repo: SquadRepository) {
   return pending;
 }
 export function showReminder(repo: SquadRepository) {
+  if (setting(repo.db, 'cloudOwner') && setting(repo.db, 'cloudLast')) return false;
   const last = Math.max(
     Number(setting(repo.db, 'lastExport') ?? 0),
     Number(setting(repo.db, 'lastReminder') ?? 0),

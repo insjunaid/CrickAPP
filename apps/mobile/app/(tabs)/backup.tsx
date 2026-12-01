@@ -7,13 +7,16 @@ import * as Picker from 'expo-document-picker';
 import { Page, Label, Chip, Field, Row, Segmented, Toast } from '../../src/components/Controls';
 import { useLocal } from '../../src/db/client';
 import { setting } from '../../src/db/storage';
-import { readBackup, shareBackup, copies } from '../../src/backup/files';
+import { readBackup, shareBackup, copies, removeLocalCopies } from '../../src/backup/files';
+import { eraseGuest } from '../../src/cloud/sync';
 import { restore, type Backup } from '../../src/backup/archive';
 export default function BackupScreen() {
   const { repo, orm } = useLocal(),
     router = useRouter(),
     { file } = useLocalSearchParams<{ file?: string }>();
   const [preview, setPreview] = useState<Backup | null>(null),
+    [erase, setErase] = useState(false),
+    [eraseText, setEraseText] = useState(''),
     [mode, setMode] = useState<'Merge' | 'Replace'>('Merge'),
     [confirm, setConfirm] = useState(''),
     [message, setMessage] = useState(''),
@@ -123,6 +126,43 @@ export default function BackupScreen() {
         />
       ))}
       {copyError && <Toast message={'Automatic backup: ' + copyError} />}
+      {!setting(repo.db, 'cloudOwner') && (
+        <>
+          {erase ? (
+            <>
+              <Label>Export a backup before erasing your scorebook and on-device copies.</Label>
+              <Chip
+                label="Export first"
+                disabled={busy}
+                onPress={() => void work(() => shareBackup(repo))}
+              />
+              <Field label="Type ERASE to confirm" value={eraseText} onChange={setEraseText} />
+              <Chip
+                label="Confirm erase"
+                disabled={busy || eraseText !== 'ERASE'}
+                onPress={() =>
+                  void work(async () => {
+                    eraseGuest(repo, eraseText);
+                    await removeLocalCopies();
+                    setErase(false);
+                    setEraseText('');
+                    setMessage('Local scorebook erased.');
+                  })
+                }
+              />
+              <Chip
+                label="Cancel"
+                onPress={() => {
+                  setErase(false);
+                  setEraseText('');
+                }}
+              />
+            </>
+          ) : (
+            <Chip label="Erase this phone" onPress={() => setErase(true)} />
+          )}
+        </>
+      )}
       {busy && (
         <ActivityIndicator accessibilityRole="progressbar" accessibilityLabel="Processing backup" />
       )}

@@ -10,7 +10,7 @@ import { Cloud } from '../src/cloud';
 import { migrateCloud } from '../src/migrations';
 import { cloudApp } from '../src/routes';
 import { makeAuth } from '../src/auth';
-import { link, disconnect, sync, type RequestCloud } from '../../mobile/src/cloud/sync';
+import { link, disconnect, sync, eraseGuest, type RequestCloud } from '../../mobile/src/cloud/sync';
 import { migrate, setting, type Connection } from '../../mobile/src/db/storage';
 import { SquadRepository } from '../../mobile/src/db/squad';
 import { startMatch, appendCommands, loadMatch } from '../../mobile/src/db/matches';
@@ -218,6 +218,11 @@ it('replaces guest data from the cloud, then removes the device copy on sign-out
     throw Error('Guest initiated a network call');
   });
   expect(first.listPlayers().length).toBeGreaterThan(0);
+  third.quickAdd('Local only');
+  expect(() => eraseGuest(third, '')).toThrow('ERASE');
+  expect(third.listPlayers()).toHaveLength(1);
+  eraseGuest(third, 'ERASE');
+  expect(third.listPlayers()).toHaveLength(0);
 });
 it('allows cancellation during the seven-day grace period and purges only expired cloud data', async () => {
   await request('/me', undefined, 'DELETE');
