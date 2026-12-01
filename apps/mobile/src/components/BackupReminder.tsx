@@ -20,6 +20,7 @@ export function BackupReminder() {
     <ChartCard title="Keep your stats safe">
       <Row>
         <Chip label="Export a backup" selected onPress={() => router.push('/backup')} />
+        <Chip label="Sign in" onPress={() => router.push('/account')} />
         <Chip label="Remind me later" onPress={() => dismiss(false)} />
         <Chip label="Don't show again" onPress={() => dismiss(true)} />
       </Row>

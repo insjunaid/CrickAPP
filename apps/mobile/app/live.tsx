@@ -25,6 +25,7 @@ import {
   type BallPayload,
 } from 'engine';
 import { useLocal } from '../src/db/client';
+import { syncNow } from '../src/cloud/client';
 import { setting, setSetting } from '../src/db/storage';
 import { loadMatch, appendCommands, type Command } from '../src/db/matches';
 import { useTheme } from '../src/theme/ThemeProvider';
@@ -87,6 +88,25 @@ function Live({ initial }: { initial: MatchState }) {
   const [captureShots, setCapture] = useState(() => setting(repo.db, 'wagonCapture') === 'on'),
     [fieldSize, setFieldSize] = useState(260);
   const [toast, notify] = useState('');
+  const [role, setRole] = useState(() =>
+    setting(repo.db, 'scorer/' + initial.match.config.matchId),
+  );
+  useEffect(() => {
+    const id = initial.match.config.matchId;
+    const timer = setInterval(() => {
+      const access = setting(repo.db, 'cloudOwner') ? setting(repo.db, 'scorer/' + id) : undefined;
+      setRole(access);
+      if (access === 'watch')
+        void syncNow(repo)
+          .then(() => {
+            const fresh = loadMatch(repo, id);
+            latest.current = fresh;
+            setState(fresh);
+          })
+          .catch(() => {});
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [repo, initial.match.config.matchId]);
   useEffect(() => {
     if (toast) {
       const timer = setTimeout(() => notify(''), 4000);
@@ -249,6 +269,13 @@ function Live({ initial }: { initial: MatchState }) {
     ));
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg, paddingHorizontal: 16 }}>
+      {(role === 'fork' || role === 'watch') && (
+        <Label>
+          {role === 'fork'
+            ? 'Scoring moved to another phone. Export this copy from Backup.'
+            : 'Watching live. Use More to take over scoring.'}
+        </Label>
+      )}
       <ScoreHeader
         team={i ? (names[i.teamId] ?? 'Batting') : 'Openers'}
         score={s ? s.score + '/' + s.wickets : '—'}
@@ -495,6 +522,13 @@ function Live({ initial }: { initial: MatchState }) {
         )}
         {sheet === 'More' && (
           <>
+            <Chip
+              label="Live link and scorer handover"
+              onPress={() => {
+                close();
+                router.push({ pathname: '/account', params: { match: m.config.matchId } });
+              }}
+            />
             <Chip
               label="Match analysis"
               onPress={() => {

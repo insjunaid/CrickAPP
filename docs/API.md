@@ -9,6 +9,13 @@ Base: `/v1`. JSON. Auth via Better Auth session (bearer token stored in SecureSt
 - Every endpoint is optional for the app: all core features work without calling the API
 
 ## Sync
+### Running the Phase 7 API
+Run `pnpm dev:api` with Node 24. Set `DATABASE_URL` to the pooled URL of the intended Neon branch, `BETTER_AUTH_URL` to the public API origin and `BETTER_AUTH_SECRET` to a random secret of at least 32 characters. The API applies its versioned PostgreSQL schema at startup. Without a database URL it serves the health endpoint only.
+
+Build the app with `EXPO_PUBLIC_API_URL` set to the same origin. Configure Google's callback at `/api/auth/callback/google`. For phone verification, set `SMS_WEBHOOK_URL` and `SMS_WEBHOOK_TOKEN` on the API. The delivery endpoint must accept HTTPS POST with bearer authorization and a JSON body containing `to` and `code`. Keep provider secrets on the server. Use separate credentials and databases for development and production.
+
+Run `pnpm --filter api test` for two local SQLite devices, Better Auth with test OTP delivery, and an isolated PostgreSQL database in PGlite. This suite runs without external accounts.
+
 - `POST /v1/sync/push`: `{ deviceId, rows: [{table, row}], events: MatchEvent[] }`
   → `{ accepted: string[], rejected: [{id, reason: 'NO_SCORER_LEASE'|'INVALID'|...}] }`
   - Server re-validates event streams with `packages/engine` replay (it rejects impossible streams)

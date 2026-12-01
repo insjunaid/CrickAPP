@@ -47,6 +47,7 @@ export default function BackupScreen() {
   return (
     <Page>
       <Label title>Backup</Label>
+      <Chip label="Cloud backup and account" onPress={() => router.push('/account')} />
       <Label muted>
         {latest
           ? 'Last file export · ' + new Date(Number(latest)).toLocaleString()

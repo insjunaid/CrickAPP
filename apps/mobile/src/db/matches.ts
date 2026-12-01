@@ -4,6 +4,7 @@ import type { SquadRepository } from './squad';
 import type { match_events } from './schema';
 import { tournamentView } from './tournaments';
 import { rebuild } from './cache';
+import { setting } from './storage';
 
 export type Command = {
   [K in MatchEvent['type']]: Pick<EventOf<K>, 'type' | 'payload'>;
@@ -122,6 +123,11 @@ export function startMatch(
 export function appendCommands(repo: SquadRepository, state: MatchState, commands: Command[]) {
   return repo.db.transaction(() => {
     const id = state.initialConfig.matchId;
+    if (
+      setting(repo.db, 'cloudOwner') &&
+      ['watch', 'fork'].includes(setting(repo.db, 'scorer/' + id) ?? '')
+    )
+      throw Error('Scoring moved to another phone. This copy is read-only and can be exported.');
     const last = repo.db.all<{ id: string }>(
       'select id from match_events where match_id=? order by seq desc limit 1',
       id,
@@ -131,9 +137,10 @@ export function appendCommands(repo: SquadRepository, state: MatchState, command
     const next = commands.reduce((s, cmd) => insert(repo, s, cmd), state);
     const completed = !!result(next);
     repo.db.run(
-      'update matches set updated_at=?,completed_at=?,version=version+1 where id=?',
+      'update matches set updated_at=max(updated_at,?),completed_at=?,version=version+1,device_id=? where id=?',
       repo.now(),
       completed ? repo.now() : null,
+      repo.device,
       id,
     );
     if (completed || result(state)) rebuild(repo.db, id);

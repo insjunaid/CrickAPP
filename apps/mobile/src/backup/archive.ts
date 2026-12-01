@@ -153,10 +153,12 @@ export function restore(
   data: Backup,
   mode: 'Merge' | 'Replace',
   confirmation = '',
+  hooks?: { before(): void; after(): void },
 ) {
   if (mode === 'Replace' && confirmation !== 'REPLACE') throw Error('Type REPLACE to confirm.');
   verifyRows(data);
   db.transaction(() => {
+    hooks?.before();
     if (mode === 'Replace') {
       db.run('delete from performances');
       db.run('delete from team_match_results');
@@ -198,5 +200,6 @@ export function restore(
       }
     }
     rebuild(db);
+    hooks?.after();
   });
 }

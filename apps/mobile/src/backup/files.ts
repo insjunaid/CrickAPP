@@ -65,6 +65,8 @@ export async function shareBackup(repo: SquadRepository) {
   }
 }
 let pending: Promise<void> | undefined;
+export const safetyCopy = (repo: SquadRepository) =>
+  write(repo, folder(), new Date().toISOString().replaceAll(':', '-') + '.pitchpro');
 export function autoBackup(repo: SquadRepository) {
   if (pending) return pending;
   pending = (async () => {
