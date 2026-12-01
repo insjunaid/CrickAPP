@@ -28,6 +28,7 @@ import {
 import { useLocal } from '../../src/db/client';
 import {
   createTournament,
+  scheduleReplay,
   editFixture,
   listTournaments,
   tournamentStats,
@@ -209,6 +210,12 @@ export default function Tournaments() {
                         {g.fixture.scheduled_at ? ' · ' + day(g.fixture.scheduled_at) : ''}
                         {g.fixture.venue_id ? ' · ' + store.places.get(g.fixture.venue_id) : ''}
                       </Label>
+                      {g.score && !g.winner && isKnockout(g.round) && (
+                        <Chip
+                          label="Schedule replay"
+                          onPress={() => act(() => scheduleReplay(repo, id, g.fixture.id))}
+                        />
+                      )}
                       {g.fixture.match_id ? (
                         <Chip
                           label={g.score ? 'Scorecard' : 'Resume scoring'}
@@ -232,12 +239,29 @@ export default function Tournaments() {
                               }
                             />
                           )}
-                          <Chip label="Edit fixture" onPress={() => edit(g)} />
+                          {!['Walkover A', 'Walkover B', 'Void'].includes(g.status) && (
+                            <Chip label="Edit fixture" onPress={() => edit(g)} />
+                          )}
                         </Row>
                       )}
                     </ChartCard>
                   </View>
                 ))}
+              {view.history.map((f) => (
+                <Chip
+                  key={f.id}
+                  label={
+                    f.round +
+                    ' · previous scorecard · ' +
+                    team(f.team_a_id) +
+                    ' vs ' +
+                    team(f.team_b_id)
+                  }
+                  onPress={() =>
+                    router.push({ pathname: '/analysis', params: { id: f.match_id! } })
+                  }
+                />
+              ))}
             </>
           )}
           {tab === 'Table' && (

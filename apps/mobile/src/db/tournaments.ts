@@ -179,7 +179,9 @@ export function tournamentView(r: SquadRepository, id: string) {
   );
   const aliases = aliasMap(r.db),
     totals = new Map<string, { points: number; fielding: number }>();
-  const games = stored.map((f) => {
+  const history = stored.filter((f) => f.status === 'Replayed');
+  const active = stored.filter((f) => f.status !== 'Replayed');
+  const games = stored.flatMap((f) => {
     const pair = { a: f.team_a_id, b: f.team_b_id, round: f.round, group: f.group_name ?? '' };
     const state = f.match_id ? loadMatch(r, f.match_id) : null,
       score = state ? tournamentScore(state) : null;
@@ -191,21 +193,24 @@ export function tournamentView(r: SquadRepository, id: string) {
         v.fielding += row.fielding;
         totals.set(player, v);
       }
-    return {
-      ...pair,
-      score,
-      status: score
-        ? 'Complete'
-        : state
-          ? 'Live'
-          : ['Walkover A', 'Walkover B', 'Void'].includes(f.status)
-            ? f.status
-            : fixtureStatus(pair, entries, policy.withdrawal, false),
-    } satisfies Game;
+    if (f.status === 'Replayed') return [];
+    return [
+      {
+        ...pair,
+        score,
+        status: score
+          ? 'Complete'
+          : state
+            ? 'Live'
+            : ['Walkover A', 'Walkover B', 'Void'].includes(f.status)
+              ? f.status
+              : fixtureStatus(pair, entries, policy.withdrawal, false),
+      } satisfies Game,
+    ];
   });
   const table = standings(entries, games, policy, order),
     resolved = resolveBracket(games, entries, format, policy.advance, table, policy.withdrawal);
-  const schedule = resolved.map((g, i) => ({ ...g, fixture: stored[i]!, winner: winner(g) }));
+  const schedule = resolved.map((g, i) => ({ ...g, fixture: active[i]!, winner: winner(g) }));
   const final = schedule.find((g) => g.round === 'Final');
   const done = schedule.length > 0 && schedule.every(decided) && (!final || !!final.winner);
   return {
@@ -216,10 +221,25 @@ export function tournamentView(r: SquadRepository, id: string) {
     order,
     table,
     schedule,
+    history,
     totals,
     done,
     champion: final?.winner ?? (done ? (table.find((e) => !e.withdrawn)?.id ?? null) : null),
   };
+}
+export function scheduleReplay(r: SquadRepository, id: string, fixture: string) {
+  r.db.transaction(() => {
+    const g = tournamentView(r, id).schedule.find((g) => g.fixture.id === fixture);
+    if (!g || !isKnockout(g.round) || !g.score || g.winner)
+      throw Error('Only an undecided knockout match can be replayed.');
+    r.db.run(
+      "update fixtures set status='Replayed',updated_at=?,device_id=?,version=version+1 where id=?",
+      r.now(),
+      r.device,
+      fixture,
+    );
+    insertFixture(r, id, g.fixture.match_no, g, g.fixture.venue_id);
+  });
 }
 export function tournamentStats(
   r: SquadRepository,

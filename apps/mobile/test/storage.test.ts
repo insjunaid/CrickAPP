@@ -13,6 +13,7 @@ import { startMatch, appendCommands, loadMatch } from '../src/db/matches';
 import { scorecard, result, career, ICC_STANDARD, defaultPoints, tieCriteria } from 'engine';
 import {
   createTournament,
+  scheduleReplay,
   tournamentView,
   tournamentStats,
   availableFixtures,
@@ -206,6 +207,11 @@ it('eight-team offline cup matches every reference workbook row and advances the
     [ids[2], ids[5]],
     [ids[4], ids[1]],
   ]);
+  play(3, 6, 8, 8, 6, 6, 6, false);
+  const drawn = tournamentView(repo, id).schedule.find((g) => g.round === 'Semi-final' && g.score)!;
+  expect(drawn.winner).toBeNull();
+  scheduleReplay(repo, id, drawn.fixture.id);
+  expect(tournamentView(repo, id).history[0]?.match_id).toBe(drawn.fixture.match_id);
   play(3, 6, 8, 6, 6, 6, 6, false);
   play(5, 2, 10, 8, 6, 6, 6, false);
   play(3, 5, 12, 10, 6, 6, 6, false);
