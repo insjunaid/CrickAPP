@@ -2,6 +2,7 @@
 import json
 import re
 import subprocess
+import struct
 import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -98,22 +99,27 @@ def test_EC_078_large_font_scoring_targets():
 
 def test_EC_080_live_portrait_and_home_rotation():
     control("1/0 (0.1)",resume=True)
+    def wait_for_display(landscape):
+        until=time.monotonic()+15
+        while time.monotonic()<until:
+            png=adb("exec-out","screencap","-p")
+            width,height=struct.unpack(">II",png[16:24])
+            if (width>height)==landscape:
+                (evidence/("home-landscape.png" if landscape else "scorer-portrait.png")).write_bytes(png)
+                return
+            time.sleep(.3)
+        raise AssertionError(f"Expected landscape={landscape}, got {width}x{height}")
     adb("shell","wm","user-rotation","lock","1")
     try:
-        control("1/0 (0.1)")
-        xml=ET.fromstring((evidence/"window.xml").read_bytes())
-        assert xml.get("rotation")=="0"
+        time.sleep(1.5)
+        wait_for_display(False)
         tap("Home")
-        # Navigation and the native display rotation complete independently.
-        # The Home tab stays visible even when the shorter window scrolls.
-        until=time.monotonic()+20
-        while time.monotonic()<until:
-            control("Career")
-            xml=ET.fromstring((evidence/"window.xml").read_bytes())
-            if xml.get("rotation") in ("1","3"):
-                break
-        else:
-            raise AssertionError("Home stayed in portrait: "+adb("shell","wm","user-rotation").decode())
+        control("Career")
+        # UIAutomator restores its initial frozen display rotation on disconnect.
+        # Rotate at Home and observe pixels without opening another UIAutomation session.
+        adb("shell","wm","user-rotation","lock","1")
+        wait_for_display(True)
+        control("Career")
     finally:
         adb("shell","wm","user-rotation","lock","0")
 
