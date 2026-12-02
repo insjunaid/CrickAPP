@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type PropsWithChildren } from 'react';
 import { AppState } from 'react-native';
-import { openDatabaseSync, addDatabaseChangeListener } from 'expo-sqlite';
+import { openDatabaseSync, addDatabaseChangeListener, type SQLiteDatabase } from 'expo-sqlite';
 import { drizzle } from 'drizzle-orm/expo-sqlite';
 import * as SecureStore from 'expo-secure-store';
 import { getRandomBytes } from 'expo-crypto';
@@ -14,9 +14,8 @@ import { backgroundSync, syncNow } from '../cloud/client';
 import { restoreReports } from '../diagnostics';
 import { Page, Label, Chip, Skeleton } from '../components/Controls';
 const newId = () => v7({ random: getRandomBytes(16) });
-function open() {
-  const sql = openDatabaseSync('pitchpro.db', { enableChangeListener: true });
-  const db: Connection = {
+function connection(sql: SQLiteDatabase): Connection {
+  return {
     exec: (q) => sql.execSync(q),
     all: (q, ...v) => sql.getAllSync(q, ...v),
     firstAsync: (q, ...v) => sql.getFirstAsync(q, ...v),
@@ -31,13 +30,30 @@ function open() {
       return result!;
     },
   };
+}
+function open() {
+  const sql = openDatabaseSync('pitchpro.db', { enableChangeListener: true });
+  const db = connection(sql);
   try {
     migrate(db);
-    if (setting(db, 'careerCacheVersion') !== '1')
-      db.transaction(() => {
-        rebuild(db);
-        setSetting(db, 'careerCacheVersion', '1');
+    if (setting(db, 'careerCacheVersion') !== '1') {
+      // No screen can observe intermediate cache rows during bootstrap. A dedicated
+      // SQLite handle avoids sending one native change notification per rebuilt row.
+      const bootstrap = openDatabaseSync('pitchpro.db', {
+        useNewConnection: true,
+        enableChangeListener: false,
       });
+      try {
+        const cache = connection(bootstrap);
+        cache.exec('PRAGMA foreign_keys=ON');
+        cache.transaction(() => {
+          rebuild(cache);
+          setSetting(cache, 'careerCacheVersion', '1');
+        });
+      } finally {
+        bootstrap.closeSync();
+      }
+    }
     let device = SecureStore.getItem('pitchpro.device');
     if (!device) {
       device = newId();

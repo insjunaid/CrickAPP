@@ -105,7 +105,12 @@ export async function encodeJson(data: string, digest: Digest) {
     if (end < data.length && last >= 0xd800 && last <= 0xdbff) end--;
     ledger.push(strToU8(data.slice(start, end)), end === data.length);
     start = end;
-    if (end < data.length) await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    if (end < data.length)
+      await new Promise<void>((resolve) => {
+        if (typeof requestIdleCallback === 'function')
+          requestIdleCallback(() => resolve(), { timeout: 250 });
+        else setTimeout(resolve, 0);
+      });
   }
   const hash = new ZipPassThrough('sha256.txt');
   archive.add(hash);
