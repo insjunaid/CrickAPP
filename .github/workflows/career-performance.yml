@@ -37,11 +37,7 @@ jobs:
           api-level: 35
           arch: x86_64
           target: google_apis
-          script: |
-            python3 .github/scripts/check-first-ball.py
-            adb shell pm clear app.pitchpro.mobile
-            adb shell cmd connectivity airplane-mode enable
-            python3 .github/scripts/check-career.py
+          script: bash .github/scripts/check-release.sh
       - uses: actions/upload-artifact@v7
         if: always()
         with:

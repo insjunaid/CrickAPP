@@ -98,18 +98,24 @@ def test_EC_078_large_font_scoring_targets():
 
 def test_EC_080_live_portrait_and_home_rotation():
     control("1/0 (0.1)",resume=True)
-    adb("shell","settings","put","system","accelerometer_rotation","0")
-    adb("shell","settings","put","system","user_rotation","1")
+    adb("shell","wm","user-rotation","lock","1")
     try:
         control("1/0 (0.1)")
         xml=ET.fromstring((evidence/"window.xml").read_bytes())
         assert xml.get("rotation")=="0"
         tap("Home")
-        control("Start match")
-        xml=ET.fromstring((evidence/"window.xml").read_bytes())
-        assert xml.get("rotation") in ("1","3")
+        # Navigation and the native display rotation complete independently.
+        # The Home tab stays visible even when the shorter window scrolls.
+        until=time.monotonic()+20
+        while time.monotonic()<until:
+            control("Career")
+            xml=ET.fromstring((evidence/"window.xml").read_bytes())
+            if xml.get("rotation") in ("1","3"):
+                break
+        else:
+            raise AssertionError("Home stayed in portrait: "+adb("shell","wm","user-rotation").decode())
     finally:
-        adb("shell","settings","put","system","user_rotation","0")
+        adb("shell","wm","user-rotation","lock","0")
 
 for check in [test_EC_077_scorecard_retains_full_name,test_EC_079_cancel_end_match,test_EC_078_large_font_scoring_targets,test_EC_080_live_portrait_and_home_rotation]:
     check()
