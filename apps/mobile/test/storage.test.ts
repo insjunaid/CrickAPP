@@ -22,7 +22,7 @@ import {
 } from '../src/db/tournaments';
 import { playerRows } from '../src/db/career';
 import { rebuild } from '../src/db/cache';
-import { snapshot, encode, decode, restore } from '../src/backup/archive';
+import { snapshot, snapshotJson, encodeJson, encode, decode, restore } from '../src/backup/archive';
 import type { MatchConfig, MatchEvent } from 'shared';
 const digest = async (s: string) => createHash('sha256').update(s).digest('hex');
 const clean: (() => void)[] = [];
@@ -367,6 +367,19 @@ it('EC-050 merge combines match stats and roster references and undoes within se
   repo.merge(p!, [q!]);
   const later = new SquadRepository(db, repo.device, v7, () => Date.now() + 8 * 86400000);
   expect(() => later.undoMerge(q!)).toThrow('seven-day');
+});
+it('SQLite snapshot JSON round-trips every table and preserves Unicode across compression blocks', async () => {
+  const { repo, db } = seeded();
+  const connection: Connection = {
+    ...db,
+    firstAsync: async <T>(q: string, ...v: (string | number | null)[]) =>
+      db.all<T>(q, ...v)[0] ?? null,
+  };
+  const json = await snapshotJson(connection, repo.device, '0.1.0', 1);
+  expect(JSON.parse(json)).toEqual(snapshot(db, repo.device, '0.1.0', 1));
+  const text = 'a'.repeat(32767) + '🏏';
+  const archive = unzipSync(await encodeJson(text, digest));
+  expect(new TextDecoder().decode(archive['backup.json'])).toBe(text);
 });
 it('EC-081 exported file restores identical match events and derived stats into a fresh install', async () => {
   const source = seeded(),

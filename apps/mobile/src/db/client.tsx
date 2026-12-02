@@ -18,6 +18,7 @@ function open() {
   const db: Connection = {
     exec: (q) => sql.execSync(q),
     all: (q, ...v) => sql.getAllSync(q, ...v),
+    firstAsync: (q, ...v) => sql.getFirstAsync(q, ...v),
     run: (q, ...v) => {
       sql.runSync(q, ...v);
     },
@@ -62,9 +63,14 @@ export function DatabaseProvider({ children }: PropsWithChildren) {
       return;
     }
     let timer: ReturnType<typeof setTimeout>;
+    let completedMatchChanged = false;
     const schedule = () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
+        if (completedMatchChanged) {
+          completedMatchChanged = false;
+          void syncNow(local.repo).catch(() => {});
+        }
         void autoBackup(local.repo).catch((e) =>
           local.repo.db.run(
             'insert or replace into settings(key,value) values(?,?)',
@@ -77,8 +83,7 @@ export function DatabaseProvider({ children }: PropsWithChildren) {
     schedule();
     const stopSync = backgroundSync(local.repo);
     const changes = addDatabaseChangeListener((e) => {
-      if (e.tableName === 'team_match_results' && setting(local.repo.db, 'cloudOwner'))
-        void syncNow(local.repo).catch(() => {});
+      if (e.tableName === 'team_match_results') completedMatchChanged = true;
       if (
         [
           'players',

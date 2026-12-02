@@ -58,11 +58,38 @@ export function snapshot(
     tables: Object.fromEntries(names.map((t) => [t, db.all<Row>('select * from ' + t)])),
   }));
 }
-export async function encode(backup: Backup, digest: Digest) {
-  const data = JSON.stringify(backup);
+// One read statement gives every table the same SQLite snapshot, including in WAL mode.
+const tableQueries = names.map((t) => {
+  const columns = Object.keys(getTableColumns(tables[t]));
+  const fields = columns.map((c) => "'" + c + "'," + c).join(',');
+  return "'" + t + "',json((select json_group_array(json_object(" + fields + ')) from ' + t + '))';
+});
+const snapshotQuery =
+  "select json_object('schemaVersion',2,'appVersion',?,'exportedAt',?,'deviceId',?,'tables',json_object(" +
+  tableQueries.join(',') +
+  ')) as data';
+export async function snapshotJson(
+  db: Connection,
+  deviceId: string,
+  appVersion: string,
+  exportedAt: number,
+) {
+  if (!db.firstAsync) return JSON.stringify(snapshot(db, deviceId, appVersion, exportedAt));
+  const row = await db.firstAsync<{ data: string }>(
+    snapshotQuery,
+    appVersion,
+    exportedAt,
+    deviceId,
+  );
+  if (!row) throw Error('Could not read the local scorebook.');
+  return row.data;
+}
+export function encode(backup: Backup, digest: Digest) {
+  return encodeJson(JSON.stringify(backup), digest);
+}
+export async function encodeJson(data: string, digest: Digest) {
   const checksum = strToU8(await digest(data));
-  const bytes = strToU8(data),
-    chunks: Uint8Array[] = [];
+  const chunks: Uint8Array[] = [];
   const archive = new Zip((error, chunk) => {
     if (error) throw error;
     chunks.push(chunk);
@@ -72,10 +99,13 @@ export async function encode(backup: Backup, digest: Digest) {
   // Compression runs on the JS thread in Hermes. Yield between blocks so large
   // offline scorebooks can be backed up while navigation and scoring continue.
   const block = 32 * 1024;
-  for (let start = 0; start < bytes.length; start += block) {
-    const end = Math.min(start + block, bytes.length);
-    ledger.push(bytes.subarray(start, end), end === bytes.length);
-    if (end < bytes.length) await new Promise<void>((resolve) => setTimeout(resolve, 0));
+  for (let start = 0; start < data.length;) {
+    let end = Math.min(start + block, data.length);
+    const last = data.charCodeAt(end - 1);
+    if (end < data.length && last >= 0xd800 && last <= 0xdbff) end--;
+    ledger.push(strToU8(data.slice(start, end)), end === data.length);
+    start = end;
+    if (end < data.length) await new Promise<void>((resolve) => setTimeout(resolve, 0));
   }
   const hash = new ZipPassThrough('sha256.txt');
   archive.add(hash);

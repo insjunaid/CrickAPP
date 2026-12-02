@@ -3,6 +3,7 @@ export type Row = Record<string, Value>;
 export interface Connection {
   exec(sql: string): void;
   all<T>(sql: string, ...params: Value[]): T[];
+  firstAsync?<T>(sql: string, ...params: Value[]): Promise<T | null>;
   run(sql: string, ...params: Value[]): void;
   transaction<T>(work: () => T): T;
 }

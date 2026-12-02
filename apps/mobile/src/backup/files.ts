@@ -2,7 +2,7 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { digestStringAsync, CryptoDigestAlgorithm } from 'expo-crypto';
 import * as Sharing from 'expo-sharing';
 import Constants from 'expo-constants';
-import { decode, encode, snapshot } from './archive';
+import { decode, encodeJson, snapshotJson } from './archive';
 import type { SquadRepository } from '../db/squad';
 import { setting, setSetting } from '../db/storage';
 const digest = (s: string) => digestStringAsync(CryptoDigestAlgorithm.SHA256, s);
@@ -21,8 +21,8 @@ export const readBackup = async (uri: string) =>
   decode(await new File(uri).bytes(), digest, Constants.expoConfig?.version ?? '0.1.0');
 async function write(repo: SquadRepository, dir: Directory, name: string) {
   const now = Date.now(),
-    bytes = await encode(
-      snapshot(repo.db, repo.device, Constants.expoConfig?.version ?? '0.1.0', now),
+    bytes = await encodeJson(
+      await snapshotJson(repo.db, repo.device, Constants.expoConfig?.version ?? '0.1.0', now),
       digest,
     );
 
