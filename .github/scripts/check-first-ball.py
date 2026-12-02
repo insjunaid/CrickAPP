@@ -13,13 +13,21 @@ evidence.mkdir(parents=True, exist_ok=True)
 def adb(*args):
     return subprocess.check_output(["adb", *args], timeout=40)
 
-def control(label, scroll=False, field=False):
+def control(label, scroll=False, field=False, resume=False):
     until = time.monotonic() + 20
     while time.monotonic() < until:
         adb("shell", "uiautomator", "dump", "/sdcard/first-ball.xml")
         xml = adb("shell", "cat", "/sdcard/first-ball.xml")
         (evidence / "window.xml").write_bytes(xml)
-        for node in ET.fromstring(xml).iter("node"):
+        nodes=list(ET.fromstring(xml).iter("node"))
+        # Android may recreate the Activity for a system font-size change.
+        if resume:
+            match=next((n for n in nodes if n.get("content-desc")=="Resume · Team A vs Team B"),None)
+            if match is not None:
+                x,y,r,b=map(int,re.findall(r"\d+",match.attrib["bounds"]))
+                adb("shell","input","tap",str((x+r)//2),str((y+b)//2))
+                continue
+        for node in nodes:
             if field and node.get("class") != "android.widget.EditText":
                 continue
             if label in (node.get("text"), node.get("content-desc"), node.get("resource-id","").split("/")[-1]):
@@ -81,7 +89,7 @@ def test_EC_078_large_font_scoring_targets():
     adb("shell","settings","put","system","font_scale","1.6")
     try:
         for run in [0,1,2,3,4,6]:
-            node=control("score-run-"+str(run),True)
+            node=control("score-run-"+str(run),True,resume=True)
             x,y,r,b=map(int,re.findall(r"\d+",node.attrib["bounds"]))
             assert r-x>=128 and b-y>=128, "Scoring target below 64dp at 320dpi"
         control("Undo")
@@ -89,6 +97,7 @@ def test_EC_078_large_font_scoring_targets():
         adb("shell","settings","put","system","font_scale","1")
 
 def test_EC_080_live_portrait_and_home_rotation():
+    control("1/0 (0.1)",resume=True)
     adb("shell","settings","put","system","accelerometer_rotation","0")
     adb("shell","settings","put","system","user_rotation","1")
     try:
