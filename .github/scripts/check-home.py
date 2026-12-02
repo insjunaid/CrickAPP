@@ -20,6 +20,11 @@ def wait_for_theme(name, selected):
             xml = adb("shell", "cat", "/sdcard/window.xml")
             (evidence / "window.xml").write_bytes(xml)
             nodes = list(ET.fromstring(xml).iter("node"))
+            skip = next((n for n in nodes if n.get("content-desc") == "Skip to Home"), None)
+            if skip is not None:
+                x,y,r,b=map(int,re.findall(r"\d+",skip.attrib["bounds"]))
+                adb("shell","input","tap",str((x+r)//2),str((y+b)//2))
+                continue
             home_visible = any(n.get("text") == "No matches yet" for n in nodes)
             for node in nodes:
                 if (home_visible and node.get("package") == "app.pitchpro.mobile"

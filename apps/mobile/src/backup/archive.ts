@@ -98,7 +98,7 @@ export async function encodeJson(data: string, digest: Digest) {
   archive.add(ledger);
   // Compression runs on the JS thread in Hermes. Yield between blocks so large
   // offline scorebooks can be backed up while navigation and scoring continue.
-  const block = 32 * 1024;
+  const block = 8 * 1024;
   for (let start = 0; start < data.length;) {
     let end = Math.min(start + block, data.length);
     const last = data.charCodeAt(end - 1);

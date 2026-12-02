@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import { captureException } from '@sentry/node';
 import { bodyLimit } from 'hono/body-limit';
 import { sql } from 'drizzle-orm';
 import { z } from 'zod';
@@ -9,11 +10,12 @@ import type { makeAuth } from './auth.ts';
 export function cloudApp(cloud: Cloud, auth: ReturnType<typeof makeAuth>) {
   const app = new Hono<{ Variables: { owner: string } }>();
   app.use('*', bodyLimit({ maxSize: 12 * 1024 * 1024 }));
-  app.onError((e, c) =>
-    e instanceof z.ZodError || e instanceof SyntaxError
-      ? c.json({ error: 'Invalid request' }, 400)
-      : c.json({ error: 'Request could not be completed' }, 500),
-  );
+  app.onError((e, c) => {
+    if (e instanceof z.ZodError || e instanceof SyntaxError)
+      return c.json({ error: 'Invalid request' }, 400);
+    if (process.env.SENTRY_DSN) captureException(e);
+    return c.json({ error: 'Request could not be completed' }, 500);
+  });
   app.get('/v1/health', (c) => c.json({ status: 'ok' }));
   app.get('/live/:code', async (c) => {
     if (!allowed('public', 600)) return c.text('Try again shortly', 429);

@@ -9,6 +9,7 @@ import { useLocal } from '../../src/db/client';
 import { setting } from '../../src/db/storage';
 import { readBackup, shareBackup, copies, removeLocalCopies } from '../../src/backup/files';
 import { eraseGuest } from '../../src/cloud/sync';
+import { chooseReports, reportsAvailable } from '../../src/diagnostics';
 import { restore, type Backup } from '../../src/backup/archive';
 export default function BackupScreen() {
   const { repo, orm } = useLocal(),
@@ -50,6 +51,16 @@ export default function BackupScreen() {
   return (
     <Page>
       <Label title>Backup</Label>
+      <Chip
+        label={
+          'Anonymous crash reports · ' + (setting(repo.db, 'crashReports') === 'on' ? 'On' : 'Off')
+        }
+        selected={setting(repo.db, 'crashReports') === 'on'}
+        disabled={!reportsAvailable || busy}
+        onPress={() =>
+          void work(() => chooseReports(repo.db, setting(repo.db, 'crashReports') !== 'on'))
+        }
+      />
       <Chip label="Cloud backup and account" onPress={() => router.push('/account')} />
       <Label muted>
         {latest

@@ -9,12 +9,15 @@ export function Label({
   children,
   title = false,
   muted = false,
-}: PropsWithChildren<{ title?: boolean; muted?: boolean }>) {
+  singleLine = false,
+}: PropsWithChildren<{ title?: boolean; muted?: boolean; singleLine?: boolean }>) {
   const {
     theme: { colors },
   } = useTheme();
   return (
     <Text
+      numberOfLines={singleLine ? 1 : undefined}
+      ellipsizeMode="tail"
       accessibilityRole={title ? 'header' : undefined}
       style={{
         color: muted ? colors.textMuted : colors.text,

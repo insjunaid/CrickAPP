@@ -1,13 +1,14 @@
 {
   "expo": {
     "name": "PitchPro",
-    "orientation": "portrait",
+    "orientation": "default",
     "slug": "pitchpro",
     "version": "0.1.0",
     "platforms": ["android", "ios"],
     "scheme": "pitchpro",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#0A0E13",
+    "icon": "./assets/icon.png",
     "ios": {
       "bundleIdentifier": "app.pitchpro.mobile",
       "infoPlist": {
@@ -32,6 +33,7 @@
       }
     },
     "android": {
+      "adaptiveIcon": { "foregroundImage": "./assets/mark.png", "backgroundColor": "#0A0E13" },
       "package": "app.pitchpro.mobile",
       "intentFilters": [
         {
@@ -53,12 +55,16 @@
     },
     "plugins": [
       "expo-router",
+      ["expo-screen-orientation", { "initialOrientation": "DEFAULT" }],
+      ["expo-localization", { "supportsRTL": true, "supportedLocales": ["en"] }],
       "expo-dev-client",
       "expo-font",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0A0E13"
+          "backgroundColor": "#0A0E13",
+          "image": "./assets/mark.png",
+          "imageWidth": 220
         }
       ],
       "expo-sqlite",

@@ -11,6 +11,7 @@ import * as schema from './schema';
 import { SquadRepository } from './squad';
 import { autoBackup } from '../backup/files';
 import { backgroundSync, syncNow } from '../cloud/client';
+import { restoreReports } from '../diagnostics';
 import { Page, Label, Chip, Skeleton } from '../components/Controls';
 const newId = () => v7({ random: getRandomBytes(16) });
 function open() {
@@ -81,6 +82,7 @@ export function DatabaseProvider({ children }: PropsWithChildren) {
       }, 350);
     };
     schedule();
+    void restoreReports(local.repo.db).catch(() => {});
     const stopSync = backgroundSync(local.repo);
     const changes = addDatabaseChangeListener((e) => {
       if (e.tableName === 'team_match_results') completedMatchChanged = true;

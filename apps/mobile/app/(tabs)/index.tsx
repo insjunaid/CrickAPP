@@ -6,7 +6,9 @@ import { BackupReminder } from '../../src/components/BackupReminder';
 import { Pressable, FlatList, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { tokens, type ThemeName } from 'ui';
-import { en } from '../../src/i18n/en';
+import { useMessages } from '../../src/i18n';
+import { Welcome } from '../../src/components/Welcome';
+import { setting, setSetting } from '../../src/db/storage';
 import { useTheme } from '../../src/theme/ThemeProvider';
 
 const modes: readonly ThemeName[] = ['dark', 'light', 'sunlight'];
@@ -18,6 +20,14 @@ export default function Home() {
     setTheme,
   } = useTheme();
   const { repo } = useLocal();
+  const en = useMessages();
+  const [welcome, showWelcome] = useState(
+    () =>
+      !setting(repo.db, 'welcomeDone') &&
+      !repo.db.all(
+        'select id from players union all select id from teams union all select id from matches limit 1',
+      ).length,
+  );
   const [matches, setMatches] = useState<
     { id: string; title: string; completed_at: number | null }[]
   >([]);
@@ -30,6 +40,16 @@ export default function Home() {
       );
     }, [repo]),
   );
+  if (welcome)
+    return (
+      <Welcome
+        finish={(to) => {
+          setSetting(repo.db, 'welcomeDone', '1');
+          showWelcome(false);
+          if (to !== 'home') router.push(to === 'setup' ? '/setup' : '/account');
+        }}
+      />
+    );
   return (
     <SafeAreaView style={[styles.screen, { backgroundColor: colors.bg }]}>
       <FlatList
@@ -71,7 +91,7 @@ export default function Home() {
               {!matches.length && (
                 <Text style={[styles.empty, { color: colors.textMuted }]}>{en.emptyMatches}</Text>
               )}
-              <Chip label="Start match" onPress={() => router.push('/setup')} />
+              <Chip label={en.startMatch} onPress={() => router.push('/setup')} />
             </View>
           </View>
         }

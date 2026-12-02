@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import * as Orientation from 'expo-screen-orientation';
 import * as Haptics from 'expo-haptics';
 import { Alert, Pressable, ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { useKeepAwake } from 'expo-keep-awake';
 import {
   inningsPlan,
@@ -47,6 +48,14 @@ function ball(runs: number, mod: Modifier, source: string): BallPayload {
   };
 }
 export default function LiveRoute() {
+  useFocusEffect(
+    useCallback(() => {
+      void Orientation.lockAsync(Orientation.OrientationLock.PORTRAIT_UP).catch(() => {});
+      return () => {
+        void Orientation.unlockAsync().catch(() => {});
+      };
+    }, []),
+  );
   const { repo } = useLocal(),
     { id } = useLocalSearchParams<{ id: string }>();
   const [loaded] = useState(() => {
@@ -407,7 +416,7 @@ function Live({ initial }: { initial: MatchState }) {
                     commit({ type: 'SET_STRIKER', payload: { strikerId: i.nonStriker! } })
                   }
                 >
-                  <Label>
+                  <Label singleLine>
                     {names[id]}
                     {id === i.striker ? ' *' : ''} {b?.runs} ({b?.balls}) · 4s {b?.fours} · 6s{' '}
                     {b?.sixes}

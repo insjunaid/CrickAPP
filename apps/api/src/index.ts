@@ -1,4 +1,5 @@
 import { serve } from '@hono/node-server';
+import { init } from '@sentry/node';
 import { app } from './app.ts';
 import { drizzle } from 'drizzle-orm/neon-serverless';
 import { Pool } from '@neondatabase/serverless';
@@ -8,6 +9,19 @@ import { Cloud } from './cloud.ts';
 import { migrateCloud } from './migrations.ts';
 
 async function start() {
+  if (process.env.SENTRY_DSN)
+    init({
+      dsn: process.env.SENTRY_DSN,
+      maxBreadcrumbs: 0,
+      defaultIntegrations: false,
+      tracesSampleRate: 0,
+      beforeSend: (event) => ({
+        type: event.type,
+        ...(event.event_id && { event_id: event.event_id }),
+        level: 'error',
+        message: 'PitchPro API failure',
+      }),
+    });
   if (!process.env.DATABASE_URL) return app;
   const db = drizzle(new Pool({ connectionString: process.env.DATABASE_URL }));
   await migrateCloud(db);

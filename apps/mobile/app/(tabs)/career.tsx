@@ -145,16 +145,18 @@ const CareerContent = memo(function CareerContent({
       const playerNames = new Map(players.map((p) => [p.id, p.name])),
         teamNames = new Map(teams.map((t) => [t.id, t.name]));
       const tournaments = new Map(
-        repo.db
-          .all<{ id: string; name: string }>('select id,name from tournaments')
-          .map((t) => [t.id, t.name]),
+        (sheet === 'Filters'
+          ? repo.db.all<{ id: string; name: string }>('select id,name from tournaments')
+          : []
+        ).map((t) => [t.id, t.name]),
       );
       const titles = new Map(
-        repo.db
-          .all<{ id: string; title: string }>(
-            'select id,title from matches where deleted_at is null',
-          )
-          .map((m) => [m.id, m.title]),
+        (tab === 'Matches'
+          ? repo.db.all<{ id: string; title: string }>(
+              'select id,title from matches where deleted_at is null',
+            )
+          : []
+        ).map((m) => [m.id, m.title]),
       );
       return {
         players,
@@ -181,7 +183,7 @@ const CareerContent = memo(function CareerContent({
     } catch (e) {
       return { error: String(e) };
     }
-  }, [repo, id, team, mode, board, minimums, f, version]);
+  }, [repo, id, team, mode, board, minimums, f, version, sheet, tab]);
   if ('error' in data)
     return (
       <Page>

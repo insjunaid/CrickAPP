@@ -30,7 +30,9 @@ export function ScoreHeader({
       }}
     >
       <View style={{ flexShrink: 1 }}>
-        <Label muted>{team}</Label>
+        <Label muted singleLine>
+          {team}
+        </Label>
         <Animated.Text
           key={score + ' ' + overs}
           entering={FadeInDown.duration(160).reduceMotion(ReduceMotion.System)}
@@ -63,6 +65,7 @@ export function BallButton({
       testID={'score-run-' + label}
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={() => {
         void Haptics.impactAsync(
@@ -83,7 +86,11 @@ export function BallButton({
         backgroundColor: colors.surfaceRaised,
       })}
     >
-      <Text style={{ fontFamily: tokens.font.scoreBold, fontSize: 32, color: colors.text }}>
+      <Text
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        style={{ fontFamily: tokens.font.scoreBold, fontSize: 32, color: colors.text }}
+      >
         {label}
       </Text>
     </Pressable>
@@ -107,7 +114,7 @@ export function OverStrip({
       {balls.map((b) => (
         <Animated.Text
           key={b.id}
-          entering={FadeIn.duration(200)}
+          entering={FadeIn.duration(200).reduceMotion(ReduceMotion.System)}
           style={{ color: colors[b.tone], fontFamily: tokens.font.bold }}
         >
           {b.label}

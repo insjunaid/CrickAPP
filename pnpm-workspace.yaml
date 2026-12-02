@@ -24,4 +24,5 @@ minimumReleaseAgeExclude:
   - expo@58.1.0
   - hono@4.13.23
 allowBuilds:
+  '@sentry/cli': true
   esbuild: true
